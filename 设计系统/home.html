@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unscrew UX · 可以拆开看的设计原理</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="rux.css">
+<style>
+  .topnav { position: fixed; left: 0; right: 0; background: transparent; transition: background var(--dur-2), box-shadow var(--dur-2); }
+  .topnav.scrolled { background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--shadow-topnav-scrolled); }
+
+  /* 开场：浅蓝磨砂 + 玻璃碎片 */
+  .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background: radial-gradient(var(--size-hero-before-background) circle at var(--gx, 50%) var(--gy, 45%), var(--glass-border-tone), transparent 70%); }
+  .hero .piece { color: var(--ink); background: var(--hero-piece-background-tone); -webkit-backdrop-filter: blur(var(--s-3)); backdrop-filter: blur(var(--s-3));
+    border: 1px solid var(--hero-piece-border-tone); box-shadow: var(--shadow-hero-piece); }
+  .hero.s-x .piece { }
+  .hero .stage.s-hier .piece { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .hero .stage.s-hier .piece.cta { background: var(--klein); border: 0; box-shadow: var(--shadow-hero-stage-s-hier-piece-cta); }
+  .hero .stage.s-hier .piece.tag-p { background: var(--klein-soft); }
+  .hero .stage.s-hier .piece.block { background: linear-gradient(135deg, var(--hero-stage-s-hier-piece-block-background-tone), var(--klein)); }
+  .hero .stage.s-hier .piece.dot { background: var(--hero-stage-s-hier-piece-dot-background-tone); }
+  .hero .card-shadow { background: var(--hero-card-shadow-background-tone); -webkit-backdrop-filter: blur(var(--space-conclusion-padding)) saturate(150%); backdrop-filter: blur(var(--space-conclusion-padding)) saturate(150%);
+    border: 1px solid var(--cmdk-border-tone); box-shadow: var(--shadow-hero-card-shadow); }
+  .hero .hint b { color: var(--ink); }
+  .hero .hint b em { color: var(--klein); }
+  .hero .hint span { background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border: 1px solid var(--box-border-tone); }
+  .hero .xr { --xr-bg: var(--hero-xr---xr-bg-tone); }
+  .hero .ann { background: var(--ink); }
+
+
+  /* 结尾：磨砂 + 蓝色光泽贴纸（参考 Yash 联系区） */
+  .outro { margin-top: var(--s-9); padding: var(--s-9) var(--space-hint-span-margin-top) calc(var(--s-9) + var(--space-hint-span-margin-top)); text-align: center; position: relative; }
+  .badge { display: inline-flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-5); }
+  .flower { width: var(--s-7); height: var(--s-7); display: grid; place-items: center; position: relative; font: 700 var(--journey-figure-meta) var(--font-mono); color: var(--surface); }
+  .flower svg { position: absolute; inset: 0; animation: spin var(--dur-flower-svg) linear infinite; }
+  .flower svg path { fill: var(--klein); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .flower b { position: relative; }
+  .scribble { position: relative; font-weight: 700; font-size: var(--fs-md); letter-spacing: .06em; }
+  .scribble svg { position: absolute; left: var(--space-mv-before-left-offset); bottom: var(--space-scribble-svg-bottom-offset); width: calc(100% + var(--s-2)); height: var(--space-logo-gap); }
+  .scribble svg path { stroke: var(--klein); }
+  .outro h2 { font-size: var(--fs-outro-h2); font-weight: var(--fw-strong); letter-spacing: .01em; line-height: 1.25; margin: 0 0 var(--s-6); }
+  .black-pill { display: inline-flex; align-items: center; gap: var(--space-logo-gap); background: var(--ink); color: var(--surface); font: 500 var(--journey-figure-meta) var(--font-mono); padding: var(--space-btn-small-padding) var(--space-s-hier-piece-cta-padding); border-radius: var(--s-4) var(--r-lg) var(--cursor-tip-y) var(--s-5); transform: rotate(-1deg);
+    box-shadow: var(--shadow-black-pill); text-decoration: none; transition: transform var(--dur-2) var(--ease-spring); }
+  .black-pill:hover { transform: rotate(0) scale(1.03); }
+  .black-pill kbd { background: var(--black-pill-kbd-background-tone); border-radius: var(--wall-pin-compression); padding: 0 var(--s-2); font: inherit; }
+  .tiles { display: flex; justify-content: center; gap: var(--s-6); margin: var(--s-7) 0 var(--s-8); flex-wrap: wrap; }
+  .tile { display: grid; justify-items: center; gap: var(--space-logo-gap); text-decoration: none; font: 500 var(--fs-xs) var(--font-mono); letter-spacing: .1em; color: var(--ink-2); }
+  .tile i { width: var(--s-8); height: var(--s-8); border-radius: var(--cursor-tip-y); display: grid; place-items: center; font: 700 var(--fs-logo-font-size) var(--font-sans); font-style: normal; color: var(--klein);
+    background: var(--box-border-tone); -webkit-backdrop-filter: blur(var(--space-btn-small-padding)); backdrop-filter: blur(var(--space-btn-small-padding)); border: 1px solid var(--cmdk-border-tone);
+    box-shadow: var(--shadow-tile-i); transition: transform var(--dur-2) var(--ease-spring); }
+  .tile:hover i { transform: translateY(var(--space-mv-before-left-offset)) rotate(-4deg); }
+  .tile:nth-child(2) i { transform: rotate(3deg); } .tile:nth-child(2):hover i { transform: translateY(var(--space-mv-before-left-offset)) rotate(6deg); }
+  .sticker { display: inline-flex; align-items: center; gap: var(--s-3); padding: var(--s-4) var(--space-caption-bottom); border-radius: var(--s-4); text-decoration: none;
+    font: 700 var(--fs-conclusion-font-size) var(--font-sans); letter-spacing: .04em; color: var(--surface);
+    background: linear-gradient(180deg, var(--sticker-background-tone) 0%, var(--klein) 55%, var(--sticker-background-tone-2) 100%);
+    box-shadow: var(--shadow-sticker);
+    transform: rotate(-4deg); transition: transform var(--dur-2) var(--ease-spring); }
+  .sticker:hover { transform: rotate(-1deg) translateY(var(--space-cur-dot-margin-offset)) scale(1.03); }
+  .sticker:active { transform: rotate(-2deg) scale(.97); }
+  .sticker svg { width: var(--space-conclusion-padding); height: var(--space-conclusion-padding); }
+  @media (prefers-reduced-motion: reduce) { .flower svg { animation: none; } }
+</style>
+<script src="journey.js"></script>
+<script src="home-interactions.js"></script>
+<script src="cursor.js"></script>
+</head>
+<body class="home-page">
+<header class="topnav" id="topnav">
+  <a class="logo" href="home.html"><i></i>Unscrew UX</a>
+  <nav class="pillnav" aria-label="主导航"><a href="library.html">知识库</a><a href="atlas.html">地图</a><a href="lab.html">Lab</a><a href="resources.html">资源</a></nav>
+  <button class="search-key" type="button"><kbd>/</kbd>搜索知识</button>
+</header>
+
+<main>
+  <nav class="home-progress" data-progress-nav aria-label="首页进度"><i class="ruler-track" aria-hidden="true"><i class="ruler-diamond"></i></i><a href="#hero"><span><b>01</b> 开场</span></a><a href="#areas"><span><b>02</b> 八个领域</span></a><a href="#try"><span><b>03</b> 动手拧一拧</span></a><a href="#outro"><span><b>04</b> 开始学习</span></a></nav>
+  <section class="hero" id="hero" aria-label="开场演示：拆解、组装、透视">
+    <div class="stage" id="stage" tabindex="0" role="button" aria-label="点击或按空格，让界面碎片按下一条设计原理重新组织">
+      <div class="card-shadow" id="card"></div>
+      <div class="grid-flash" id="grid"></div>
+    </div>
+    <div class="xr" id="xr" aria-hidden="true"></div>
+    <div class="hint" id="hint"><b>好设计，<em>拆开</em>看。</b><span>点一下，看设计原理怎样把碎片变成界面</span></div>
+    <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="caption" aria-live="polite">
+      <div class="step" id="step">0 / 5</div>
+      <div class="cap-text"><b id="capTitle">混乱：没有任何组织</b><span id="capBody">所有元素大小一样、散落各处。你很难看出哪里是重点、哪些属于一起。</span></div>
+      <a class="cap-link" id="capLink" href="article.html">读原理 →</a>
+    </div>
+    <a class="scroll-cue" href="#areas">向下 · 八个领域</a>
+  </section>
+
+  <div class="wrap">
+    <div id="ux44-paper" aria-hidden="true"><canvas></canvas><canvas class="ux44-paper-static" hidden></canvas><div class="ux44-shadows"></div></div>
+    <section class="section" id="areas">
+      <div class="section-head"><h2>八个领域，<span class="keep">46 篇知识</span></h2><p>按编号顺序学，或者按 / 直接搜索。每篇都写明来源、证据类型和适用边界。</p></div>
+      <ul class="keys">
+        <li><a href="#"><span class="num">00<span>3 篇</span></span><span class="name">知识地图</span><span class="desc">UI、UX 与交互设计的关系，从哪里开始学</span></a></li>
+        <li><a id="area-card-01" class="journey-card" data-journey="area" data-area-card="01" href="area-01.html"><i class="journey-pin" data-area-pin="01" aria-hidden="true"></i><span class="num"><span data-area-number="01">01</span><span>6 篇</span></span><span class="name" data-area-title="01">视觉设计基础</span><span class="desc">层级、排版、色彩、网格、间距与 Gestalt</span></a></li>
+        <li><a href="lab.html"><span class="num">02<span>9 篇</span></span><span class="name">交互设计基础</span><span class="desc">Fitts、Hick、可供性、反馈、状态与动效</span></a></li>
+        <li><a href="#"><span class="num">03<span>7 篇</span></span><span class="name">UX 与可用性</span><span class="desc">十大可用性原则、认知负荷、一致性</span></a></li>
+        <li><a href="#"><span class="num">04<span>4 篇</span></span><span class="name">信息架构与流程</span><span class="desc">分类命名、导航、用户流程</span></a></li>
+        <li><a href="#"><span class="num">05<span>7 篇</span></span><span class="name">设计模式与规范</span><span class="desc">设计系统、组件、表单、反馈模式</span></a></li>
+        <li><a href="#"><span class="num">06<span>6 篇</span></span><span class="name">研究与验证</span><span class="desc">访谈、可用性测试、证据判断</span></a></li>
+        <li><a href="#"><span class="num">07<span>4 篇</span></span><span class="name">参考资源</span><span class="desc">规范、论文、书籍索引</span></a></li>
+      </ul>
+    </section>
+
+    <section class="section" id="try">
+      <div class="section-head"><h2>动手拧一拧</h2><p>演示不是装饰：每个都对应一篇知识，并写明它没有证明什么。</p></div>
+      <div class="demos">
+        <a class="demo-card" href="article.html#s1"><span class="n">01-01</span><b>视觉层级</b><p>拧旋钮改变字号、字重和间距，看主次怎样变化，对比度实时判定。</p></a>
+        <a class="demo-card alt" href="library/02-01.html#demo"><span class="n">02-01</span><b>Fitts 定律</b><p>调目标的距离和宽度，亲手点一点，看难度指数怎样变化。</p></a>
+        <a class="demo-card alt2" href="#"><span class="soon">即将上线</span><span class="n">01-06</span><b>Gestalt 分组</b><p>改变间距、相似度和边框，看元素怎样被"看成一组"。</p></a>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="outro" id="outro" aria-labelledby="outro-title"><canvas id="door-art" aria-hidden="true"></canvas><div class="door-copy"><div class="door-lines"><span class="door-over">04 — 开始学习</span><h2 class="door-title" id="outro-title">从第一篇开始，<br>把好设计拆开看。</h2><p class="door-desc">七个阅读单元，每个单元两到四篇，按顺序读完就有一套入门框架。</p></div><a class="door-cta" href="path.html">开始七天入门路径
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 14.5c1 1.4 2.4 2 4 2s3-.6 4-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="10" r="1.3" fill="currentColor"/><circle cx="15" cy="10" r="1.3" fill="currentColor"/></svg>
+    </a></div></section>
+</main>
+<footer class="footer"><span>Unscrew UX · 开源 UI/UX 知识库 · 代码 MIT · 内容 CC BY 4.0</span><span>预览版 · <a href="https://github.com/rainman016/unscrew-ux#隐私说明" target="_blank" rel="noopener">统计说明</a></span><span class="footer-privacy">本站用 Umami 匿名统计访问和点击，不使用 Cookie，不记录姓名、账号等身份信息。</span></footer>
+
+<div class="cross h" id="crossH" aria-hidden="true"></div>
+<div class="cross v" id="crossV" aria-hidden="true"></div>
+<div class="cur" id="curRing" aria-hidden="true"><div class="cur-ring" id="ring"><i class="cursor-ticks"></i><i class="cursor-knob knob"></i></div><span class="cursor-value" id="cursorValue"></span></div>
+<div class="cur" id="curDot" aria-hidden="true"><div class="cur-dot"></div></div>
+<div class="cur" id="curTip" aria-hidden="true"><div class="cur-tip" id="tip">点击 · 接近</div></div>
+
+<script>
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const touch = !fine;
+  const hero = document.getElementById('hero');
+  const stage = document.getElementById('stage');
+  const card = document.getElementById('card');
+  const grid = document.getElementById('grid');
+  const xr = document.getElementById('xr');
+  const nav = document.getElementById('topnav');
+  const theme = getComputedStyle(document.documentElement);
+  const metric = name => parseFloat(theme.getPropertyValue(name));
+
+  addEventListener('scroll', () => { const past = scrollY > hero.offsetHeight - metric('--hero-top-clearance'); nav.classList.toggle('scrolled', past); hero.classList.toggle('is-past', past); }, { passive: true });
+  const outro = document.getElementById('outro');
+  outro.addEventListener('pointermove', e => { const r = outro.getBoundingClientRect(); outro.style.setProperty('--gx', (e.clientX - r.left) + 'px'); outro.style.setProperty('--gy', (e.clientY - r.top) + 'px'); });
+
+  /* ---------- 碎片 ---------- */
+  const steps = [
+    { tip: '点击 · 接近', title: '混乱：没有任何组织', body: '所有元素大小一样、散落各处。你很难看出哪里是重点、哪些属于一起。', link: 'article.html' },
+    { tip: '点击 · 相似', title: '接近：靠得近的，看起来是一组', body: '只移动位置，什么样式都没改，相关的信息就自动"抱团"了。这是 Gestalt 的接近原则。', link: '#' },
+    { tip: '点击 · 层级', title: '相似：长得像的，看起来是同类', body: '把同类元素做成同样的颜色和形状，标签、头像、信息各自成组。这是 Gestalt 的相似原则。', link: '#' },
+    { tip: '点击 · 对齐', title: '层级：重要的，更大更醒目', body: '标题放大加粗，次要信息退后，按钮变成焦点。视线开始有了先后顺序。', link: 'library/01-01.html#hierarchy-figure' },
+    { tip: '点击 · 整屏透视', title: '对齐：一张完整的界面出现了', body: '所有元素落进同一套网格。你的光标已经变成 X 光透镜，移到卡片上看看它背后的设计决策。', touch: '所有元素落进同一套网格。再点一下，用 X 光看看它背后的设计决策。', link: '#' },
+    { tip: '点击 · 打散重来', title: 'X 光：好设计藏在看不见的地方', body: '这些数值都是从界面上实时测出来的：字号决定层级，间距决定分组，对比度决定能否看清，点击区决定好不好点。', link: 'article.html' },
+  ];
+  const els = window.RUXFragments.elements(stage).map(d => ({ ...d, x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0, tx: 0, ty: 0, tr: 0, delay: 0, w: 0, h: 0 }));
+  const restoredStep = history.state?.ruxHeroStep;
+  let state = Number.isInteger(restoredStep) && restoredStep >= 0 && restoredStep <= 5 ? restoredStep : 0;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const byId = id => els.find(p => p.id === id);
+  const HW = () => hero.clientWidth, HH = () => hero.clientHeight;
+
+  function measure() {
+    stage.classList.add('measuring');
+    els.forEach(p => { p.w = p.el.offsetWidth; p.h = p.el.offsetHeight; });
+    stage.classList.remove('measuring');
+  }
+
+  function layoutFor(s) {
+    const W = HW(), H = HH();
+    const cw = Math.min(metric('--journey-figure-width'), W - metric('--space-topnav-padding')), ch = metric('--journey-figure-height');
+    const cx = (W - cw) / 2, cy = Math.max(metric('--hero-top-clearance'), Math.min((H - ch) / 2 - metric('--space-topnav-padding'), H - metric('--space-dots-bottom-2') - ch));
+    const pos = {};
+    if (s === 0) {
+      const inCenter = (x, y, p) => x + p.w > W * .2 && x < W * .8 && y + p.h > H * .3 && y < H * .64;
+      els.forEach(p => {
+        let x, y, n = 0;
+        do { x = rand(metric('--space-topnav-padding'), W - p.w - metric('--space-topnav-padding')); y = rand(metric('--hero-scatter-top'), H - p.h - metric('--knob-drag-distance')); n++; } while (inCenter(x, y, p) && n < 50);
+        pos[p.id] = { x, y, r: rand(-28, 28) };
+      });
+      return { pos, card: null };
+    }
+    if (s === 1 || s === 2) {
+      const groups = { head: [W * .16, H * .2], media: [W * .66, H * .18], time: [W * .12, H * .5], place: [W * .4, H * .5], tags: [W * .66, H * .46], people: [W * .2, H * .68], action: [W * .56, H * .66] };
+      const offset = {};
+      els.forEach(p => {
+        const [gx, gy] = groups[p.g]; const o = offset[p.g] || 0;
+        const horizontal = p.g === 'tags' || p.g === 'people';
+        pos[p.id] = horizontal ? { x: gx + o, y: gy, r: rand(-3, 3) } : { x: gx, y: gy + o, r: rand(-3, 3) };
+        offset[p.g] = o + (horizontal ? p.w + metric('--s-2') : p.h + metric('--space-pillnav-a-padding'));
+      });
+      return { pos, card: null };
+    }
+    const tight = s >= 4;
+    const j = () => tight ? 0 : rand(-metric('--space-logo-gap'), metric('--space-logo-gap')), jr = () => tight ? 0 : rand(-4, 4);
+    const w = id => byId(id).w;
+    const ids = window.RUXFragments.positions(cw, ch, w);
+    els.forEach(p => { const [x, y] = ids[p.id]; pos[p.id] = { x: cx + x + j(), y: cy + y + j(), r: jr() }; });
+    return { pos, card: tight ? { x: cx, y: cy, w: cw, h: ch } : null };
+  }
+
+  function apply(s) {
+    stage.dataset.step = s;
+    history.replaceState({ ...history.state, ruxHeroStep: s }, '');
+    stage.classList.toggle('s-similar', s >= 2);
+    stage.classList.toggle('s-hier', s >= 3);
+    measure();
+    const { pos, card: c } = layoutFor(s);
+    els.forEach((p, i) => { const t = pos[p.id]; p.tx = t.x; p.ty = t.y; p.tr = t.r; p.delay = performance.now() + (reduce ? 0 : i * metric('--hero-fragment-stagger')); });
+    if (c) {
+      for (const el of [card, grid]) Object.assign(el.style, { left: c.x + 'px', top: c.y + 'px', width: c.w + 'px', height: c.h + 'px' });
+      card.classList.add('on'); if (s === 4) { grid.classList.add('on'); setTimeout(() => grid.classList.remove('on'), metric('--hero-grid-flash-duration')); }
+    } else { card.classList.remove('on'); grid.classList.remove('on'); }
+    if (reduce) els.forEach(p => { p.x = p.tx; p.y = p.ty; p.r = p.tr; });
+    if (s >= 4) buildAnnotations();
+    setXray(s);
+    const st = steps[s];
+    const captionBody = (touch && st.touch) ? st.touch : st.body;
+    if (window.RUXCaption) window.RUXCaption.update(s, steps.length - 1, st.title, captionBody);
+    else {
+      document.getElementById('step').textContent = s + ' / 5';
+      document.getElementById('capTitle').textContent = st.title;
+      document.getElementById('capBody').textContent = captionBody;
+    }
+    const capLink = document.getElementById('capLink');
+    capLink.href = s === 3 ? st.link : (s === 1 || s === 2) ? 'library/01-06.html#demo' : 'area-01.html';
+    capLink.dataset.journey = s === 3 ? 'hero' : (s === 1 || s === 2) ? 'article' : 'area';
+    capLink.textContent = (s >= 1 && s <= 3) ? '读原理 →' : '查看所属领域 →';
+    document.querySelectorAll('#dots i').forEach((d, i) => d.classList.toggle('on', i === s));
+    document.getElementById('tip').textContent = st.tip;
+  }
+
+  /* ---------- X 光：标注从界面实时测量 ---------- */
+  function hexRgb(h) { h = h.trim().replace('#', ''); const n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  function lum(c) { return c.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0); }
+  function contrast(a, b) { const x = lum(hexRgb(a)), y = lum(hexRgb(b)); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+  function buildAnnotations() {
+    xr.innerHTML = '';
+    const P = Object.fromEntries(els.map(p => [p.id, { x: p.tx, y: p.ty, w: p.w, h: p.h, el: p.el }]));
+    const add = (cls, x, y, w, h, html) => {
+      const d = document.createElement('div'); d.className = cls; d.style.left = x + 'px'; d.style.top = y + 'px';
+      if (w != null) d.style.width = w + 'px'; if (h != null) d.style.height = h + 'px'; if (html) d.innerHTML = html; xr.appendChild(d);
+    };
+    stage.classList.add('measuring');
+    const cs = id => getComputedStyle(P[id].el);
+    const t = P.title, fs = parseFloat(cs('title').fontSize), fw = cs('title').fontWeight, subFs = parseFloat(cs('sub').fontSize);
+    stage.classList.remove('measuring');
+    add('box', t.x - metric('--space-chip-padding'), t.y - metric('--space-chip-padding'), t.w + metric('--space-pillnav-a-padding'), t.h + metric('--space-pillnav-a-padding'));
+    add('ann hot', t.x, t.y - metric('--s-5'), null, null, '标题 ' + Math.round(fs) + 'px / ' + fw + ' · 层级第 1 位');
+    const sb = P.sub; add('box', sb.x - metric('--space-chip-padding'), sb.y - metric('--space-chip-padding'), sb.w + metric('--space-pillnav-a-padding'), sb.h + metric('--space-pillnav-a-padding'));
+    add('ann', sb.x + sb.w + metric('--space-logo-gap'), sb.y + metric('--space-pillnav-gap'), null, null, '副标题 ' + Math.round(subFs) + 'px · 退后一级');
+    const tg1 = P.tag1, tg3 = P.tag3;
+    add('box', tg1.x - metric('--s-1'), tg1.y - metric('--s-1'), tg3.x + tg3.w - tg1.x + metric('--s-2'), tg1.h + metric('--s-2'));
+    add('ann', tg3.x + tg3.w + metric('--s-3'), tg1.y, null, null, '同色同形 · 相似原则');
+    const gap1 = Math.round(P.t1.y - (tg1.y + tg1.h));
+    add('mv', P.t1.x - metric('--space-btn-small-padding'), tg1.y + tg1.h, null, gap1, '<b>' + gap1 + '</b>');
+    const inner = Math.round(P.l1.y - (P.t1.y + P.t1.h));
+    add('ann', P.l1.x, P.l1.y + P.l1.h + metric('--s-1'), null, null, '组内 ' + inner + 'px &lt; 组间 ' + gap1 + 'px · 接近原则');
+    const colGap = Math.round(P.t2.x - (P.t1.x + P.t1.w));
+    add('mh', P.t1.x + P.t1.w, P.t1.y + P.t1.h / 2, colGap, null, '<b>' + colGap + '</b>');
+    const rs = getComputedStyle(document.documentElement);
+    const c = contrast(rs.getPropertyValue('--ink-3'), rs.getPropertyValue('--surface'));
+    add('ann', P.t2.x, P.l2.y + P.l2.h + metric('--s-1'), null, null, '辅助文字对比度 ' + c.toFixed(1) + ':1 ' + (c >= 4.5 ? '✓' : '✗'));
+    const b = P.cta;
+    add('box hit', b.x - metric('--s-1'), b.y - metric('--s-1'), b.w + metric('--s-2'), b.h + metric('--s-2'));
+    add('ann hot', b.x + b.w + metric('--space-btn-small-padding'), b.y + b.h / 2 - metric('--space-logo-gap'), null, null, '点击区 ' + Math.round(b.h) + 'px 高 ' + (b.h >= 44 ? '≥ 44 ✓' : '&lt; 44 ✗') + ' · Fitts');
+    const r = { left: parseFloat(card.style.left), top: parseFloat(card.style.top), width: parseFloat(card.style.width) };
+    add('box', r.left, r.top, r.width, parseFloat(card.style.height));
+    add('ann', r.left + r.width - metric('--space-dots-bottom-2'), r.top - metric('--s-5'), null, null, '网格 ' + metric('--s-5') + 'px · 内边距 ' + metric('--s-6') + 'px');
+  }
+
+  /* 光标与碎片只共享开场坐标；四区形态由 cursor.js 管理。 */
+  let hx=0,hy=0,inside=false;
+  function setXray(s){hero.classList.toggle('xr-full',s===5);window.RUXCursor?.step(s);}
+  hero.addEventListener('pointerenter',()=>{inside=true;});
+  hero.addEventListener('pointerleave',()=>{inside=false;});
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hx=e.clientX-r.left;hy=e.clientY-r.top;});
+
+  /* ---------- 弹簧物理 ---------- */
+  const K = 0.075, D = 0.78, repelRadius = metric('--hero-repel-radius');
+  function tick(now) {
+    if (document.documentElement.dataset.journeyFreeze) { requestAnimationFrame(tick); return; }
+    els.forEach(p => {
+      if (now >= p.delay) {
+        p.vx = (p.vx + (p.tx - p.x) * K) * D;
+        p.vy = (p.vy + (p.ty - p.y) * K) * D;
+        p.vr = (p.vr + (p.tr - p.r) * K) * D;
+      }
+      if (state === 0 && !reduce && inside) {
+        const dx = p.x + p.w / 2 - hx, dy = p.y + p.h / 2 - hy, d2 = dx * dx + dy * dy;
+        if (d2 < repelRadius * repelRadius) { const d = Math.sqrt(d2) + 1, f = (1 - d / repelRadius) * 2.2; p.vx += dx / d * f; p.vy += dy / d * f; }
+      }
+      p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      p.el.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${p.r}deg)`;
+    });
+    requestAnimationFrame(tick);
+  }
+
+  function next() {
+    document.getElementById('hint').classList.add('gone');
+    state = (state + 1) % 6;
+    if (state === 0 && !reduce) els.forEach(p => { p.vx += rand(-40, 40); p.vy += rand(-40, 40); p.vr += rand(-30, 30); });
+    if (state === 5) { hero.style.setProperty('--lx', hx + 'px'); hero.style.setProperty('--ly', hy + 'px'); }
+    apply(state);
+  }
+  stage.addEventListener('click', next);
+  stage.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); next(); } });
+  addEventListener('resize', () => apply(state));
+
+  apply(state);
+  if (restoredStep != null || reduce) {
+    els.forEach(p => { p.x = p.tx; p.y = p.ty; p.r = p.tr; });
+    if (state) document.getElementById('hint').classList.add('gone');
+  } else { els.forEach(p => { p.x = HW() / 2 - p.w / 2; p.y = HH() / 2; }); }
+  hx = HW() / 2; hy = HH() / 2;
+  requestAnimationFrame(tick);
+})();
+</script>
+<script src="backdrop-home.js"></script>
+</body>
+</html>

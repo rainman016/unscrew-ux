@@ -1,0 +1,969 @@
+/* RUX 设计变量 v0.2 · 浅蓝磨砂 + 克莱因蓝强调
+   全站唯一的颜色、字体、间距、圆角、投影、动效来源。改这里，所有页面跟着变。
+   对比度均按 WCAG 相对亮度公式核算（见《视觉与动效规范》）。 */
+:root {
+  /* UX34：速览、折叠与可调示例；复用站内色板和字号。 */
+  --ctl-h: 44px;
+  --chip-h: 36px;
+  --glance-pad: var(--s-5);
+  --glance-gap: var(--s-4);
+  --lab-pad: var(--s-5);
+  --lab-gap: var(--s-5);
+  --lab-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  --glance-columns: repeat(2, minmax(0, 1fr));
+  --ux34-single-column: minmax(0, 1fr);
+  --ux34-stroke: 1px;
+  --ux34-focus: 2px;
+  --ux34-arrow: 8px;
+  --ux34-check-width: 6px;
+  --ux34-check-height: 10px;
+  --ux34-turn: 45deg;
+  --ux34-flip: 225deg;
+  --ux34-list-layer: 2;
+  --ux34-list-max: 240px;
+  --ux34-list-indent: 1.3em;
+  --ux34-error-h: 24px;
+  --ux34-lh: 1.6;
+  --ux34-rise: 4px;
+  /* UX40：示例画面尺寸。 */
+  --lab-start-size: 16px;
+  --lab-target-max: 24px;
+  --lab-check-size: 24px;
+  --lab-error-icon-size: 20px;
+  --lab-stage-height: 112px;
+  /* ---------- 颜色 ---------- */
+  --bg: #E9EFFB;            /* 页面底色：浅蓝（其上叠加磨砂光斑与颗粒） */
+  --surface: #FFFFFF;       /* 卡片、纸面 */
+  --surface-2: #E4EBF8;     /* 凹陷区、次级面板 */
+  --line: #D3DDF0;          /* 分隔线 */
+  --ink: #0B1530;           /* 主文字 · 浅蓝底 15.6 / 光斑最深处 10.4 */
+  --ink-2: #46506A;         /* 次要文字 · 浅蓝底 7.0 / 光斑最深处 4.6 */
+  --ink-3: #515A6E;         /* 辅助文字 · 白底 6.9 / 光斑最深处 4.0，下限，不要再浅。不要直接放在页面磨砂底上 */
+  --klein: #1F3BFF;         /* 品牌色：克莱因蓝 · 白底 6.7 / 页面底 5.8，可做文字 */
+  --klein-soft: #DCE2FF;    /* 品牌浅色：标签底、选中底 */
+  --klein-light: #4A63FF;   /* 蓝色材质的高光，只做渐变，不放白字 */
+  --klein-deep: #0E22B8;    /* 蓝色材质的暗部 */
+  --on-klein: #FFFFFF;      /* 蓝底上的文字 */
+  --signal: #FFE14D;        /* 信号黄：只用在深色/蓝色底上（读数、X 光标注） */
+  --on-signal: #0A0F1F;
+  --pass: #0E7A46;          /* 达标 · 白底 5.4:1 */
+  --fail: #B72B24;          /* 不达标 · 次级面板底 > 5:1（MC02） */
+  --console: #0A0F1F;       /* 读数屏底色 */
+  --console-ink: #E6EBFF;
+  --console-dim: #9AA3BF;   /* 读数屏次要文字 · 深底 7.6:1 */
+
+  /* X 光 */
+  --xr-bg: rgba(31, 59, 255, .9);
+  --xr-line: rgba(255, 255, 255, .16);
+  --xr-ink: #FFFFFF;
+  --xr-accent: #FFE14D;
+  --xr-on-accent: #0A0F1F;
+
+  /* ---------- 字体 ---------- */
+  --font-sans: "Geist", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; /* 英文数字用 Geist，中文落到思源黑体 */
+  --font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif; /* 标题字体：思源宋体 */
+  --fw-strong: 700;                 /* 标题字重：700，不用 900 */
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, Consolas, monospace;
+  /* 字号：只用这一组 */
+  --fs-xs: 12px;   /* 标注、编号 */
+  --fs-sm: 14px;   /* 辅助说明 */
+  --fs-md: 17px;   /* 正文 */
+  --fs-lg: 21px;   /* 小标题、核心结论 */
+  --fs-xl: 28px;   /* 章节标题 */
+  --fs-2xl: 48px;  /* 页面标题 */
+  --fs-3xl: clamp(56px, 9vw, 112px); /* 开场大字 */
+  --lh-body: 1.85; /* 中文正文行高 */
+  --lh-tight: 1.2;
+
+  /* ---------- 磨砂玻璃 ---------- */
+  --glass: rgba(255, 255, 255, .62);
+  --glass-strong: rgba(255, 255, 255, .86); /* 长文纸面，保证可读 */
+  --glass-border: rgba(255, 255, 255, .8);
+  --glass-blur: blur(18px) saturate(140%);
+
+  /* ---------- 间距：4 的倍数 ---------- */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+
+  /* ---------- 圆角 ---------- */
+  --r-sm: 8px; --r-md: 14px; --r-lg: 22px; --r-pill: 999px;
+
+  /* ---------- 投影（冷色调，避免暖棕） ---------- */
+  --shadow-1: 0 1px 2px rgba(30, 60, 160, .06), 0 10px 28px -16px rgba(30, 60, 160, .35);
+  --shadow-2: 0 2px 4px rgba(30, 60, 160, .06), 0 28px 56px -28px rgba(30, 60, 160, .45);
+  --shadow-press: inset 0 2px 6px rgba(15, 25, 60, .14);
+
+  /* ---------- 动效 ---------- */
+  --dur-1: 120ms;  /* 按压、悬停反馈 */
+  --dur-2: 240ms;  /* 状态切换 */
+  --dur-3: 480ms;  /* 布局移动 */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1); /* 只用于小物件的回弹 */
+
+  /* UX26：仅知识库总览使用的等高卡片与组装动效。 */
+  --tilt-max: 3deg;
+  --tilt-perspective: 900px;
+  --tilt-reference-width: 260px;
+  --tilt-follow-duration: 60ms;
+  --assemble-duration: 720ms;
+  --assemble-stagger: 70ms;
+  --deck-dim-opacity: .86;
+  --deck-focus-lift: -6px;
+  --deck-entry-rise: 6px;
+  --deck-tick-height: 6px;
+  --deck-tick-gap: 3px;
+  --deck-tick-radius: 1px;
+  --deck-label-line-height: 1.7;
+  --xray-grid: 8px;
+  --xray-line: rgba(31,59,255,.07);
+  --xray-mark: 10px;
+  --xray-inset: 6px;
+
+  /* UX27：整块可点的导航胶囊。 */
+  --nav-link-height: 44px;
+  --nav-link-lift: -2px;
+  --nav-link-nudge: 2px;
+  --nav-link-weight: 600;
+  --nav-link-line-height: 1.3;
+  --nav-go-height: 36px;
+
+  /* UX20：表格滚动提示与键盘焦点 */
+  --table-cell-min: 7em;
+  --table-cell-min-narrow: 5em; /* 窄屏三列表可在 375 宽内放下 */
+  --table-fade-width: var(--s-5);
+  --table-scroll-shade: var(--line);
+  --table-scroll-cover: var(--surface);
+  --table-focus-width: 2px;
+  --table-focus-offset: 3px;
+
+  /* UX21：保留阅读宽度，来源按需呈现 */
+  --reader-toc-width: 220px;
+  --reader-body-width: 840px;     /* 旧 680 */
+  --reader-gutter: 20px;
+  /* UX18：知识页专用排版，不改全站字号与演示组件。 */
+  --article-body: 16px;          /* 知识页正文：17 → 16 */
+  --article-lh: 1.85;            /* 旧 1.75 */
+  --article-ls: .01em;           /* UX32 知识页正文字距，旧 normal；中文不用负字距 */
+  --article-p-gap: 1.15em;       /* UX32 正文段距，旧 1em */
+  --article-lead: 17px;          /* 核心结论：18 → 17 */
+  --article-h1: clamp(32px, 9vw, 40px); /* 页标题：48 → 40，窄屏约 34px */
+  --article-h2: 24px;            /* 节标题：26 → 24 */
+  --article-h3: 18px;            /* 小标题：20 → 18 */
+  --article-en: 15px;            /* 标题下英文名：16 → 15 */
+  --article-toc: 14px;           /* 大纲：13 → 14 */
+  --article-toc-sub: 13px;       /* 大纲二级 */
+  --article-meta: 13px;          /* 面包屑、标签胶囊、小标签 */
+  --article-tag: 12px;           /* 证据标注：11 → 12 */
+  --article-paper-pad: 56px;     /* 宽屏纸面内边距上限：64 → 56 */
+  --font-article-heading: "Geist", "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif; /* 标题英文数字用 Geist，中文落到思源宋体 */
+  --article-h1-lh: 1.25;         /* 页标题行高 */
+  --article-h2-lh: 1.35;         /* 节标题行高 */
+  --article-h3-lh: 1.5;          /* 小标题行高 */
+  --article-toc-lh: 1.6;         /* 大纲链接行高 */
+  --article-meta-lh: 1.5;        /* 核心结论与大纲的小标签行高 */
+  --article-meta-weight: 600;    /* 小标签字重 */
+  --article-heading-tracking: 0; /* 中文标题与小标签不加字距 */
+  --f-stage-distance: 200px;     /* 演示虚线默认长度，独立于大纲栏宽 */
+  --source-card-width: 420px;
+  --source-sheet-height: 50dvh;
+  --source-sheet-space: 0px;
+  --source-stroke: 1px;
+  --source-focus-width: 2px;
+  --source-focus-offset: 3px;
+  --source-edge: var(--s-3);
+  --source-gap: var(--s-2);
+  --source-rise: var(--s-1);
+  --source-open-delay: var(--dur-1);
+  --source-close-delay: 300ms;
+  --source-layer: 80;
+  --source-line-height: 1.7;
+
+  /* UX01 样板路径：共享元素、领域页与区块导航 */
+  --journey-duration: var(--dur-3); /* 480ms，跨页转场不超过 600ms */
+  --journey-peer-duration: 360ms;
+  --journey-peer-shift: 24px;
+  --progress-width: 32px;
+  --progress-tick: 12px;
+  /* UX11：滚动刻度尺，数值由页面位置驱动 */
+  --ruler-height: 240px;
+  --ruler-width: 152px;
+  --ruler-track-width: 12px;
+  --ruler-line: 1px;
+  --ruler-minor-step: 8px;
+  --ruler-minor-length: 5px;
+  --ruler-major-length: 16px;
+  --ruler-diamond-size: 7px;
+  --ruler-hit-height: 28px;
+  /* UX03 菱形钉挂墙：角度与弹簧参数集中维护 */
+  --wall-perspective: 1000px;
+  --wall-rest-range: 2deg;
+  --wall-tilt-range: 5deg;
+  --wall-open-angle: -68deg;
+  --wall-lift: -8px;
+  --wall-stiffness: .085;
+  --wall-damping: .76;
+  --wall-snap: .015;
+  --wall-shadow: 0 4px 8px rgba(30,60,160,.12), 0 16px 26px -20px rgba(30,60,160,.3);
+  --wall-yaw-ratio: -1.6deg;        /* 每度摆动带出的纵深偏转 */
+  --wall-hover-scale: 1.02;
+  --wall-shadow-shift: -1.5px;      /* 每度摆动的投影反向偏移 */
+  --wall-shadow-tone: rgba(30,60,160,.2);
+  --wall-sheen: rgba(255,255,255,.6);
+  --wall-sheen-travel: 8%;          /* 每度摆动的高光位移 */
+  --wall-shadow-lift:0 12px 24px rgba(30,60,160,.16), 0 30px 44px -20px rgba(30,60,160,.3);
+  /* UX10：钉头、纸边、贴墙上缘与离墙下缘 */
+  --wall-card-min-height: 208px;
+  --wall-pin-top: 12px;
+  --wall-pin-size: 16px;
+  --wall-pin-stem: 3px;
+  --wall-pin-depth: 10px;
+  --wall-pin-radius: 2px;
+  --wall-pin-angle: 45deg;
+  --wall-pin-highlight: #B6C6FF;
+  --wall-pin-shadow: 4px 5px 2px rgba(11,21,48,.32);
+  --wall-pin-bevel: inset 2px 2px 1px rgba(255,255,255,.85), inset -3px -3px 1px rgba(6,20,100,.6);
+  --wall-pin-dent: inset 0 1px 3px rgba(11,21,48,.17), 0 1px 0 var(--surface);
+  --wall-pin-compression: 6px;
+  --wall-pin-shaft-angle: -36deg;
+  --wall-edge: 2px;
+  --wall-paper-edge: #C7D2E8;
+  --wall-paper-pitch: -3deg;
+  --wall-paper-shadow: 0 2px 2px rgba(30,60,110,.06), 0 20px 22px -16px rgba(30,60,110,.3), 0 42px 25px -28px rgba(30,60,110,.46);
+  --wall-corner-shadow: 0 22px 12px -14px rgba(30,60,110,.38);
+  --wall-corner-width: 28%;
+  --wall-corner-bottom: 5px;
+  --wall-corner-angle: 5deg;
+  --wall-watermark-size: 104px;
+  --wall-watermark-opacity: .55;
+  --wall-entry-rise: -28px;
+  --wall-entry-swing: 9deg;
+  --wall-entry-duration: 1000ms;
+  --wall-entry-stagger: 60ms;
+  --wall-turn-duration: 500ms;
+  --wall-turn-angle: 180deg;
+  --wall-id-width: 5ch;
+  /* UX12：首页单一光标的形态、吸附与阻尼 */
+  --cursor-ring-size: 38px;
+  --cursor-pressed-size: 26px;
+  --cursor-diamond-size: 12px;
+  --cursor-point-size: 8px;
+  --cursor-near-size: 32px;
+  --cursor-tick-color: rgba(31,59,255,.24);
+  --cursor-tick-cutout: 70%;
+  --cursor-tick-line: 3deg;
+  --cursor-tick-step: 30deg;
+  --cursor-stroke: 1.5px;
+  --cursor-halo: var(--surface);
+  --cursor-halo-width: 1.5px;
+  --cursor-cross-edge: var(--ink);
+  --cursor-cross-edge-width: 1px;
+  --cursor-knob-size: 24px;
+  --cursor-knob-duration: var(--dur-2);
+  --cursor-knob-near: 48px;
+  --cursor-lens-radius: 120px;
+  --cursor-lens-halo: 0 0 0 8px rgba(255,225,77,.22), 0 24px 60px -12px rgba(10,15,31,.45);
+  --cursor-tip-x: 22px;
+  --cursor-tip-y: 18px;
+  --cursor-cross-opacity: .75;
+  --knob-start: -135deg;
+  /* 页面与 UX13 光标共用同一旋钮材质和几何，光标整体等比缩小。 */
+  --knob-size: 60px;
+  --control-height: 84px;
+  --control-label-height: 24px;
+  --control-readout-width: 4ch;
+  --knob-face: radial-gradient(circle at 35% 30%, var(--surface), #F1F3F7 50%, #D8DDE6 100%);
+  --knob-rim-width: 6px;
+  --knob-shadow: 0 1px 0 var(--surface) inset, 0 6px 14px -4px rgba(15,25,60,.35), 0 0 0 5px var(--surface-2), 0 0 0 var(--knob-rim-width) var(--line);
+  --knob-pointer-top: 6px;
+  --knob-pointer-width: 4px;
+  --knob-pointer-height: 14px;
+  --knob-pointer-radius: 2px;
+  --knob-sweep: 270deg;
+  --knob-drag-distance: 160px;
+  --knob-click-slop: 5px;
+  --mini-preview-height: 112px;
+  --mini-title-size: 28px;
+  --mini-target-size: 40px;
+  --mini-group-gap: 16px;
+  --mini-dot-size: 12px;
+  --inline-fitts-height: 280px;
+  --caption-duration: var(--dur-2);
+  --caption-line-stagger: 40ms;
+  --caption-line-shift: 16px;
+  --caption-counter-height: 24px;
+  --caption-progress-height: 2px;
+  --journey-stroke: 1px;
+  --journey-focus-stroke: 2px;
+  --journey-page-width: 1120px;
+  --journey-top: 96px;
+  --journey-nav-offset: 112px;
+  --journey-title-size: clamp(28px, 5vw, 48px);
+  --journey-pin-size: 10px;
+  --journey-pin-angle: 45deg;
+  --journey-pin-flight: -48px;
+  --journey-pin-turn: 135deg;
+  --journey-frame-size: 12px;
+  --journey-focus-duration: 900ms;  /* 同页对焦，不受跨页 600ms 限制；需停留到能被看清 */
+  --journey-focus-from: 1.18;       /* 对焦框起始外扩 */
+  --journey-focus-settle: .97;      /* 合焦时的轻微回弹 */
+  --journey-recede: .97;            /* 旧页后退的缩放 */
+  --journey-rise: 16px;             /* 新页浮上的位移 */
+  --journey-figure-width: 560px;
+  --journey-figure-height: 460px;
+  --journey-figure-ratio: 560 / 460;
+  --journey-figure-title: 40px;
+  --journey-figure-text: 17px;
+  --journey-figure-meta: 15px;
+  --journey-figure-label: 12px;
+
+  /* UX22：Gestalt 的两种标记色与中性舞台；颜色不表示达标状态。 */
+  --gestalt-mark-a: var(--ink);
+  --gestalt-mark-b: #887000;
+  --gestalt-mark-neutral: var(--ink-3);
+  --gestalt-gap: var(--s-5);
+  --gestalt-gap-change: var(--s-4);
+  --gestalt-card-height: 72px;
+  --gestalt-mark-size: var(--s-4);
+  --gestalt-square-radius: 2px;
+  --gestalt-region-pad: var(--s-1);
+  --gestalt-stroke: 1px;
+  --gestalt-stage-pad: var(--s-4);
+  --gestalt-control-height: 112px;
+  --gestalt-static-card-height: 64px;
+  --gestalt-static-gap: var(--s-2);
+  --gestalt-static-gap-change: var(--s-1);
+
+  /* 演示脚本读取的颜色 */
+  --demo-bg: #FFFFFF;
+  --demo-ink: #0A0F1F;
+
+  /* MC03：保持现有渲染值，集中管理遗留组件的样式与时长。 */
+  --body-before-background-tone: rgba(140, 178, 255, .55);
+  --body-before-background-tone-2: rgba(196, 186, 255, .45);
+  --body-before-background-tone-3: rgba(126, 170, 255, .45);
+  --body-before-background-tone-4: rgba(160, 220, 255, .45);
+  --filter-body-before: blur(40px);
+  --dur-body-before: 36000ms;
+  --shadow-glass: inset 0 1px 0 var(--glass-border), var(--shadow-1);
+  --glass-border-tone: rgba(255, 255, 255, .55);
+  --space-topnav-padding: 40px;
+  --space-logo-gap: 10px;
+  --fs-logo-font-size: 22px;
+  --size-logo-i-width: 13px;
+  --space-pillnav-gap: 2px;
+  --space-pillnav-a-padding: 6px;
+  --space-pillnav-link-compact: 7px;
+  --fs-btn-font-size: 16px;
+  --shadow-btn-primary: 0 10px 24px -12px rgba(31, 59, 255, .7);
+  --space-btn-small-padding: 14px;
+  --space-chip-padding: 3px;
+  --fs-tag-font: 11px;
+  --space-tag-padding: 7px;
+  --size-hero-min-height: 640px;
+  --shadow-hero-stage-focus-visible: inset 0 0 0 3px var(--klein);
+  --dur-card-shadow: 600ms;
+  --dur-card-shadow-2: 800ms;
+  --grid-flash-background-image-tone: rgba(31,59,255,.2);
+  --s-similar-piece-dot-background-tone: #CBD2DE;
+  --space-s-hier-piece-cta-padding: 26px;
+  --shadow-s-hier-piece-cta: 0 10px 20px -10px rgba(31,59,255,.7);
+  --s-hier-piece-block-background-tone: #7E90FF;
+  --ann-background-tone: #142AC4;
+  --ann-border-tone: rgba(255,255,255,.45);
+  --box-border-tone: rgba(255,255,255,.7);
+  --space-mv-before-left-offset: -4px;
+  --fs-mv-b-font: 10px;
+  --space-cur-dot-margin-offset: -3px;
+  --dur-cur-ring: 350ms;
+  --cur-ring-pressed-background-tone: rgba(31,59,255,.18);
+  --dur-cur-tip: 250ms;
+  --dur-hint: 400ms;
+  --space-hint-span-margin-top: 20px;
+  --dur-hint-span: 1600ms;
+  --space-dots-bottom: 118px;
+  --dots-i-background-tone: #C4CBD8;
+  --space-caption-bottom: 28px;
+  --size-caption-width: 720px;
+  --space-caption-padding: 18px;
+  --fs-step-font: 13px;
+  --fs-section-head-h2-font-size: 36px;
+  --size-keys-a-min-height: 168px;
+  --fs-keys-name-font-size: 20px;
+  --size-demo-card-min-height: 220px;
+  --fs-demo-card-b-font-size: 24px;
+  --demo-card-soon-background-tone: rgba(255,255,255,.18);
+  --fs-trust-h3-font-size: 19px;
+  --space-toc-top: 88px;
+  --shadow-paper: inset 0 1px 0 #fff, var(--shadow-1);
+  --space-conclusion-padding: 22px;
+  --fs-conclusion-font-size: 18px;
+  --fs-paper-h2-font-size: 26px;
+  --space-h-preview-padding: 30px;
+  --filter-h-preview-is-blurred: blur(5px);
+  --dur-h-preview-ev-title: 450ms;
+  --space-h-preview-ev-cta-padding: 9px;
+  --dur-knob: 200ms;
+  --size-switch-input-width: 44px;
+  --shadow-switch-input-after: 0 2px 4px rgba(0,0,0,.2);
+  --lcd-data-state-pass-color-tone: #7EE2A8;
+  --lcd-data-state-fail-color-tone: #FF9A8F;
+  --size-lab-width: 1240px;
+  --size-device-grid-template-columns: 380px;
+  --fs-device-screen-h1-font-size: 30px;
+  --f-stage-background-tone: #F6F7FA;
+  --f-stage-background-image-tone: #C9CFDB;
+  --size-f-stage-background-image: 1.2px;
+  --space-f-stage-after-margin-top: 1px;
+  --space-f-stage-after-margin-top-offset: -1px;
+  --size-f-start-width: 34px;
+  --space-f-start-margin-offset: -17px;
+  --f-start-background-tone: #F1F3F7;
+  --f-start-background-tone-2: #D2D8E2;
+  --shadow-f-start: 0 4px 10px -2px rgba(15,25,60,.35), 0 0 0 4px var(--surface-2);
+  --shadow-is-armed-f-start: 0 0 0 5px rgba(31,59,255,.22), 0 0 18px rgba(31,59,255,.6);
+  --shadow-f-target: 0 8px 18px -6px rgba(10,15,31,.45);
+  --dur-f-target-is-hit: 550ms;
+  --fs-readouts-small-font-size: 11.5px;
+  --shadow-input-type-range-tactile--webkit-slider-thumb: 0 0 0 4px #fff, 0 3px 8px rgba(15,25,60,.35);
+  --fs-hint-b: clamp(36px, 12vw, 56px);
+  --space-dots-bottom-2: 150px;
+  --cmdk-backdrop-background-tone: rgba(11, 21, 48, .28);
+  --cmdk-background-tone: rgba(255,255,255,.92);
+  --cmdk-border-tone: rgba(255,255,255,.9);
+  --shadow-cmdk: 0 40px 80px -30px rgba(30,60,160,.55);
+  --fs-cmdk-item-t-small-font-size: 12.5px;
+  --cmdk-item-mark-background-tone: rgba(255, 225, 77, .55);
+  --status-pub-background-tone: rgba(14, 122, 70, .1);
+  --space-cmdk-foot-kbd-padding: 5px;
+  --space-page-padding: 104px;
+  --dur-flash: 1800ms;
+  --lib-row-border-bottom-tone: rgba(211, 221, 240, .7);
+  --space-lib-row-scroll-margin-top: 110px;
+  --fs-lib-row-p-font-size: 13.5px;
+  --lib-row-pub-hover-background-tone: rgba(255,255,255,.5);
+  --size-atlas-grid-template-columns: 320px;
+  --node-pub-border-color-tone: rgba(31, 59, 255, .35);
+  --fs-res-item-font-size: 14.5px;
+  --paper-th-background-tone: rgba(228, 235, 248, .5);
+  --paper-formula-background-tone: rgba(228, 235, 248, .55);
+  --lab-entry-background-tone: rgba(31,59,255,.08);
+  --lab-entry-background-tone-2: rgba(31,59,255,.02);
+  --lab-entry-border-tone: rgba(31, 59, 255, .25);
+  --shadow-topnav-scrolled: inset 0 -1px 0 rgba(255,255,255,.6);
+  --size-hero-before-background: 520px;
+  --hero-piece-background-tone: rgba(255,255,255,.66);
+  --hero-piece-border-tone: rgba(255,255,255,.85);
+  --shadow-hero-piece: inset 0 1px 0 #fff, 0 12px 26px -14px rgba(30,60,160,.45);
+  --shadow-hero-stage-s-hier-piece-cta: inset 0 2px 0 rgba(255,255,255,.3), inset 0 -3px 0 rgba(0,0,0,.18), 0 12px 24px -10px rgba(31,59,255,.7);
+  --hero-stage-s-hier-piece-block-background-tone: #8DA2FF;
+  --hero-stage-s-hier-piece-dot-background-tone: #C9D5EE;
+  --hero-card-shadow-background-tone: rgba(255,255,255,.72);
+  --shadow-hero-card-shadow: inset 0 1px 0 #fff, 0 40px 80px -36px rgba(30,60,160,.5);
+  --hero-xr---xr-bg-tone: rgba(11, 21, 48, .9);
+  --dur-flower-svg: 16000ms;
+  --space-scribble-svg-bottom-offset: -10px;
+  --fs-outro-h2: clamp(34px, 5vw, 60px);
+  --shadow-black-pill: 0 14px 30px -14px rgba(11,21,48,.7);
+  --black-pill-kbd-background-tone: rgba(255,255,255,.14);
+  --shadow-tile-i: inset 0 2px 0 #fff, inset 0 -4px 0 rgba(30,60,160,.08), 0 16px 26px -14px rgba(30,60,160,.5);
+  --sticker-background-tone: #5770FF;
+  --sticker-background-tone-2: #162FE6;
+  --shadow-sticker: inset 0 2px 0 rgba(255,255,255,.35), inset 0 -4px 0 rgba(0,0,30,.22), 0 18px 34px -12px rgba(31,59,255,.65);
+  --toast-visible-duration: 2600ms;
+  /* MC03：共享示意场景坐标，以及首页脚本中的像素与毫秒常量。 */
+  --scene-subtitle-y: 62px;
+  --scene-meta-label-y: 186px;
+  --scene-people-y: 236px;
+  --scene-action-bottom: 76px;
+  --hero-top-clearance: 80px;
+  --hero-scatter-top: 90px;
+  --hero-fragment-stagger: 28ms;
+  --hero-grid-flash-duration: 1100ms;
+  --hero-repel-radius: 140px;
+
+  /* UX28：仅知识星图使用的深空、恒星谱与原生 Canvas 动效。 */
+  --space: #05070F;
+  --star-spec-0: #9BB0FF;
+  --star-spec-1: #AABFFF;
+  --star-spec-2: #CAD7FF;
+  --star-spec-3: #F8F7FF;
+  --star-spec-4: #FFF4EA;
+  --star-spec-5: #FFE4C4;
+  --star-spec-6: #FFD2A1;
+  --star-spec-7: #FFBE82;
+  --ux28-spin-speed: .05;             /* rad/s */
+  --ux28-wave-primary: 9;
+  --ux28-wave-secondary: 4;
+  --ux28-camera-follow: 4.2;
+  --ux28-yaw-follow: 8;
+  --ux28-spin-follow: 3;
+  --ux28-distance-min: 190;
+  --ux28-distance-max: 2600;
+  --ux28-distance-home: 1150;
+  --ux28-distance-opening: 1700;
+  --ux28-home-fit-breakpoint: 1440px;
+  --ux28-reticle-duration: 220ms;
+  --ux28-hit-radius: 24px;
+  --ux28-leader-length: 16px;
+  --ux28-frame-fallback: 100ms;
+  --ux28-frame-max: 50ms;
+  --ux28-card-delay: 100ms;
+  --ux28-card-reveal: 20ms;
+  --ux28-say-delay: 60ms;
+  --ux28-wheel-rate: .0013;
+  --ux28-wheel-line: 40px;
+  --ux28-wheel-reach: 160px;
+  --ux28-wheel-follow: .16;
+  --ux28-drag-slop: 5px;
+  --ux28-drag-yaw: .006;
+  --ux28-drag-pitch: .004;
+  --ux28-cluster-alpha-min: .8;
+  --ux28-name-alpha-min: 0.6;
+  --ux28-name-fade-span: 0.1;
+  --ux28-label-stroke: 4px;
+  --ux28-label-padding: 3px;
+  --ux28-label-edge: 6px;
+  --ux28-label-half-height: 10px;
+  --ux28-label-step: 22px;
+  --ux28-reason-offset: 18px;
+  --ux28-frame-margin: 28px;
+  --ux28-frame-distance-step: 1.1;
+  --ux28-frame-drift: 3;
+  --ux28-glass: rgba(10,15,31,.72);
+  --ux28-glass-blur: 16px;
+  --ux28-line: rgba(255,255,255,.12);
+  --ux28-list-line: rgba(255,255,255,.1);
+  --ux28-rail: rgba(255,255,255,.15);
+  --ux28-soft: rgba(255,255,255,.08);
+  --ux28-button-line: rgba(255,255,255,.25);
+  --ux28-route-bg: rgba(255,225,77,.08);
+  --ux28-route-line: rgba(255,225,77,.35);
+  --ux28-transparent: transparent;
+  --ux28-nebula-third: #788CFF;
+  --ux28-core: #E1E6FF;
+  --ux28-core-halo: #8CA0FF;
+  --ux28-disk-warm: #FFF0D7;
+  --ux28-disk-cool: #A5B4FF;
+  --ux28-cluster-line: #96AAFF;
+  --ux28-route: #AAB9FF;
+  --ux28-label: #E6ECFF;
+  --ux28-title-size: 28px;
+  --ux28-card-title-size: 26px;
+  --ux28-selected-size: 19px;
+  --ux28-hover-size: 16px;
+  --ux28-relation-size: 14px;
+  --ux28-reason-size: 13px;
+  --ux28-name-size: 12px;
+  --ux28-code-size: 11px;
+  --ux28-text-line-height: 1.75;
+  --ux28-route-line-height: 1.7;
+  --ux28-list-line-height: 1.6;
+  --ux28-chip-line-height: 24px;
+  --ux28-top-padding: var(--s-6);
+  --ux28-header-clearance: 155px;       /* JS 按星图实际顶部更新，仅作首帧布局回退。 */
+  --ux28-topnav-height: 80px;          /* JS 按当前顶栏实测高度更新。 */
+  --ux28-sky-min-height: 560px;
+  --ux28-mobile-height: 460px;
+  --ux28-mobile-hud-top: 430px;
+  --ux28-card-width: 330px;
+  --ux28-card-top-pad: 26px;
+  --ux28-card-bottom-pad: 22px;
+  --ux28-gap-small: 6px;
+  --ux28-chip-pad: 9px;
+  --ux28-link-gap: 18px;
+  --ux28-reticle-stroke: 1.5px;
+  --ux28-hud-bar-width: 120px;
+  --ux28-hud-bar-height: 2px;
+  --ux28-hud-dot-top: -3px;
+  --ux28-cursor-drag-size: 28px;
+  --ux28-cursor-drag-offset: -14px;
+  --ux28-focus-inset: -2px;
+  --ux28-sr-size: 1px;
+}
+
+/* UX29：只新增变量；正式总览复用 B 纸面卡。 */
+:root {
+  --ux29-stroke: 1px;
+  --ux29-cursor-stroke: 1.5px;
+  --ux29-focus-stroke: 2px;
+  --ux29-inset: 3px;
+  --ux29-dot-half: 5px;
+  --ux29-gap-small: 6px;
+  --ux29-dot-size: 10px;
+  --ux29-button-pad: 14px;
+  --ux29-demo-caption-top: 18px;
+  --ux29-preview-pad: 20px;
+  --ux29-tag-height: 22px;
+  --ux29-cursor-card-half: 28px;
+  --ux29-cursor-card-size: 56px;
+  --ux29-grid-top-mobile: 72px;
+  --ux29-svg-offset: 80px;
+  --ux29-grid-preview-h: 96px;
+  --ux29-bottom-space: 120px;
+  --ux29-side-first: 360ms;
+  --ux29-reveal: 400ms;
+  --ux29-side-third: 440ms;
+  --ux29-side-last: 480ms;
+  --ux29-output-width: 6.5em;
+  --ux29-tracking-wide: .08em;
+  --ux29-card-w: 280px;
+  --ux29-card-w-medium: 240px;
+  --ux29-card-w-small: 220px;
+  --ux29-card-w-mobile: 240px;
+  --ux29-panel-w: 320px;
+  --ux29-panel-w-small: 280px;
+  --ux29-grid-gap: 16px;
+  --ux29-grid-gap-mobile: 12px;
+  --ux29-grid-card-h: 176px;
+  --ux29-grid-card-h-mobile: 164px;
+  --ux29-step: 260ms;
+  --ux29-jump: 380ms;
+  --ux29-swap: 380ms;
+  --ux29-grid: 520ms;
+  --ux29-stagger: 6ms;
+  --ux29-grid-stagger: 14ms;
+  --ux29-stagger-cap: 180ms;
+  --ux29-demo-open: 480ms;
+  --ux29-demo-close: 400ms;
+  --ux29-panel-out: 60ms;
+  --ux29-panel-in: 160ms;
+  --ux29-wheel-settle: 80ms;
+  --ux29-card-max: 440px;
+  --ux29-card-fill: .48;
+  --ux29-tint-00: #EEF2FB;
+  --ux29-tint-01: #F1EFFB;
+  --ux29-tint-02: #E9F4F8;
+  --ux29-tint-03: #ECF5EE;
+  --ux29-tint-04: #F6F2E4;
+  --ux29-tint-05: #F8EDF0;
+  --ux29-tint-06: #F9EFE6;
+  --ux29-tint-07: #F0F1F4;
+  --ux29-pattern-line: rgba(31,59,255,.12);
+  --ux29-pattern-line-soft: rgba(31,59,255,.10);
+  --ux29-pattern-line-faint: rgba(31,59,255,.08);
+  --ux29-pattern-line-dot: rgba(31,59,255,.18);
+  --ux29-pattern-00: radial-gradient(circle at 20% 80%, var(--ux29-pattern-line) 0 22px, transparent 23px), radial-gradient(circle at 80% 30%, var(--ux29-pattern-line-faint) 0 34px, transparent 35px);
+  --ux29-pattern-01: radial-gradient(circle, var(--ux29-pattern-line-dot) 1.2px, transparent 1.7px);
+  --ux29-pattern-02: repeating-linear-gradient(45deg, var(--ux29-pattern-line) 0 1px, transparent 1px 9px);
+  --ux29-pattern-03: repeating-radial-gradient(circle at 88% 18%, var(--ux29-pattern-line) 0 1px, transparent 1px 13px);
+  --ux29-pattern-04: repeating-linear-gradient(0deg, var(--ux29-pattern-line) 0 1px, transparent 1px 10px);
+  --ux29-pattern-05: repeating-linear-gradient(45deg, var(--ux29-pattern-line-soft) 0 1px, transparent 1px 12px), repeating-linear-gradient(-45deg, var(--ux29-pattern-line-soft) 0 1px, transparent 1px 12px);
+  --ux29-pattern-06: repeating-radial-gradient(ellipse at 0% 100%, var(--ux29-pattern-line) 0 1px, transparent 1px 11px);
+  --ux29-pattern-07: repeating-linear-gradient(90deg, var(--ux29-pattern-line) 0 1px, transparent 1px 10px);
+  --ux29-pattern-dot-size: 10px;
+  --ux29-ghost-width: 44%;
+  --ux29-ghost-title-size: 17px;
+  --ux29-ghost-info-size: var(--fs-xs);
+  --ux29-ghost-opacity: .55;
+  --ux29-pat: rgba(31,59,255,.10);
+  --ux29-transparent: rgba(255,255,255,0);
+  --ux29-depth-color: var(--bg);
+  --ux29-depth-opacity: 0;
+  --ux29-depth-z: 2;
+  --ux29-hidden-clip: inset(50%);
+  --ux29-mask-ink: #000000;
+  --ux29-thumb-shadow-color: rgba(15,25,60,.35);
+  --ux29-hover-focus: .06;
+  --ux29-hover-other: .14;
+  --ux29-hover-follow: 14;
+  --ux29-edge-right: .18;
+  --ux29-edge-left: .10;
+  --ux29-edge-min: 1.2;
+  --ux29-edge-max: 4.5;
+  --ux29-edge-dwell: 200ms;
+  --ux29-strip-angle: 20deg;
+  --ux29-strip-slope: .21;
+  --ux29-strip-inset: 6px;
+  --ux29-preview-ratio: .6;
+  --ux29-card-ratio: 1.3333333333;
+  --ux29-stage-mobile-pad: 40px;
+  --ux29-lift-delay: 300ms;
+  --ux29-lift-slop: 5px;
+  --ux29-lift-scale: 1.06;
+  --ux29-lift-tilt: 8deg;
+  --ux29-lift-tilt-distance: 100px;
+  --ux29-lift-card-z: 2000;
+  --ux29-lift-shadow: var(--shadow-2), var(--shadow-2);
+  --ux29-page-pad: 40px;
+  --ux29-stage-min: 560px;
+  --ux29-stage-bottom: 100px;
+  --ux29-grid-top: 122px;
+  --ux29-motion-settle: 150ms;
+  --ux29-frame-fallback: 100ms;
+  --ux29-open-buffer: 140ms;
+  --ux29-weight-400: 400;
+  --ux29-weight-500: 500;
+  --ux29-weight-600: 600;
+  --ux29-lh-1: 1;
+  --ux29-lh-1-2: 1.2;
+  --ux29-length-180deg: 180deg;
+  --ux29-lh-1-5: 1.5;
+  --ux29-lh-1-35: 1.35;
+  --ux29-lh-1-6: 1.6;
+  --ux29-lh-1-25: 1.25;
+  --ux29-lh-1-7: 1.7;
+  --ux29-lh-1-3: 1.3;
+  --ux29-length-100vw: 100vw;
+  --ux29-length-90deg: 90deg;
+  --ux29-lh-1-4: 1.4;
+  --ux29-length-0deg: 0deg;
+}
+
+:root {
+  --ux29-ink-opacity-min: .62;
+  --ux29-tag-opacity-min: .9;
+}
+
+:root {
+  --ux29-frame-cap: 50ms;
+  --ux29-input-sample: 8ms;
+  --ux29-inertia: 150ms;
+  --ux29-drag-stop: 80ms;
+  --ux29-resize-delay: 120ms;
+  --ux29-ready-poll: 100ms;
+  --ux29-auto-duration: 19400ms;
+  --ux29-auto-tick: 100ms;
+}
+
+/* UX44 首页背景：蓝调纸雕与结尾“光的入口”。只供首页（site.css 末尾与 backdrop-home.js）使用。 */
+:root {
+  /* 纸雕四层：前三层由浅到深，最里一层用 --klein；纸上不放文字 */
+  --ux44-paper-1: #D3DFF8;
+  --ux44-paper-2: #B7CAF3;
+  --ux44-paper-3: #93ADEE;
+  --ux44-paper-shadow: #0E1C6E;                 /* 纸层之间的内阴影 */
+  --ux44-card-shadow: rgba(24, 40, 120, .24);   /* 卡片落在纸上的投影 */
+  /* 结尾夜色：天顶 → 地平线上 → 地平线下 → 地面最深处 */
+  --ux44-night-1: #070C1E;
+  --ux44-night-2: #172359;
+  --ux44-night-3: #101839;
+  --ux44-night-4: #060A18;
+  --ux44-floor-line: rgba(197, 211, 255, .065); /* 地面透视线 */
+  /* 拱门：外晕、外框线、门洞内衬上下、五层釉面（近 → 远，上下各一对）、釉面描边 */
+  --ux44-arch-halo: #8B9EFF;
+  --ux44-arch-rim: #9AAAF4;
+  --ux44-lining-1: #2C36BD;
+  --ux44-lining-2: #92A3FF;
+  --ux44-enamel-1a: #3A42FF;
+  --ux44-enamel-1b: #DAE7FF;
+  --ux44-enamel-2a: #8C94FF;
+  --ux44-enamel-2b: #FAFDFF;
+  --ux44-enamel-line: rgba(251, 249, 255, .55);
+  /* 光：光束、门后光晕三段、光毯三段、扫过的亮带、地面倒影两段、尘埃与尘埃光晕、点击时的闪光 */
+  --ux44-ray: #8EA1FF;
+  --ux44-glow-1: rgba(67, 81, 255, .53);
+  --ux44-glow-2: rgba(65, 60, 218, .18);
+  --ux44-glow-3: rgba(42, 50, 180, 0);
+  --ux44-rug-1: rgba(211, 223, 255, .98);
+  --ux44-rug-2: rgba(100, 139, 255, .76);
+  --ux44-rug-3: rgba(52, 76, 213, .31);
+  --ux44-sweep: rgba(222, 240, 255, .94);
+  --ux44-mirror-1: rgba(194, 207, 255, .28);
+  --ux44-mirror-2: rgba(127, 151, 255, 0);
+  --ux44-dust: #E5EDFF;
+  --ux44-dust-halo: rgba(185, 202, 255, .33);
+  --ux44-flash-1: #E4EAFF;
+  --ux44-flash-2: #DCE2FF;
+  /* 结尾文字（都压在 --ink 垫底上）：小标、标题渐变终点、说明 */
+  --ux44-door-over: #C4CDE6;
+  --ux44-door-title-end: #C7D1FF;
+  --ux44-door-desc: rgba(255, 255, 255, .90);
+  /* 尺寸 */
+  --ux44-outro-min-height: 540px;
+  --ux44-door-inset: clamp(24px, 7vw, 128px);
+  --ux44-door-title-size: clamp(38px, 5.3vw, 84px);
+  --ux44-door-title-size-narrow: clamp(25px, 6vw, 38px);
+  --ux44-door-title-gap: 18px;
+  --ux44-door-desc-size: clamp(14px, 1.5vw, 21px);
+  --ux44-door-backing-blur: 24px;
+  --ux44-door-backing-inset: -40px -38px -56px;
+  --ux44-door-over-inset: -5px -8px;
+  --ux44-door-cta-height: 48px;
+  --ux44-door-cta-padding: 12px 27px;
+  --ux44-door-cta-icon: 22px;
+  --ux44-try-lead: 32px;      /* 拧一拧标题上方多留给纸带的高度 */
+  --ux44-try-gap: 112px;      /* 拧一拧标题下方留给转盘的高度 */
+  --ux44-try-gap-mid: 124px;
+}
+
+/* UX44 知识库总览背景：静水镜面、大编号、进度行。只供知识库总览（site.css 末尾与 backdrop-library.js）使用。 */
+:root {
+  --ux44-lib-sky-1: #F5F8FE;
+  --ux44-lib-sky-2: #E7EDFA;
+  --ux44-lib-water-1: #C9D6F3;
+  --ux44-lib-water-2: #DCE5F7;
+  --ux44-lib-water-3: #EDF1FB;
+  --ux44-lib-glow: rgba(255, 255, 255, .75);      /* 卡片停靠处的白光 */
+  --ux44-lib-glow-0: rgba(255, 255, 255, 0);
+  --ux44-lib-card-shadow: rgba(11, 21, 48, .2);   /* 卡片脚下的落地阴影 */
+  --ux44-lib-card-shadow-0: rgba(11, 21, 48, 0);
+  --ux44-lib-number: rgba(11, 21, 48, .09);       /* 领域大编号 */
+  --ux44-lib-label-bg: rgba(237, 241, 250, .93);  /* 领域小字底 */
+  --ux44-lib-card-clear: rgba(255, 255, 255, .25); /* 两侧透卡卡面 */
+  --ux44-lib-tint-00: rgba(238, 242, 251, .25);
+  --ux44-lib-tint-01: rgba(241, 239, 251, .25);
+  --ux44-lib-tint-02: rgba(233, 244, 248, .25);
+  --ux44-lib-tint-03: rgba(236, 245, 238, .25);
+  --ux44-lib-tint-04: rgba(246, 242, 228, .25);
+  --ux44-lib-tint-05: rgba(248, 237, 240, .25);
+  --ux44-lib-tint-06: rgba(249, 239, 230, .25);
+  --ux44-lib-tint-07: rgba(240, 241, 244, .25);
+  --ux44-lib-hue-0: rgb(31, 59, 255);
+  --ux44-lib-hue-1: rgb(55, 46, 255);
+  --ux44-lib-hue-2: rgb(90, 35, 255);
+  --ux44-lib-hue-3: rgb(129, 27, 255);
+  --ux44-lib-hue-4: rgb(78, 82, 255);
+  --ux44-lib-hue-5: rgb(38, 123, 255);
+  --ux44-lib-hue-6: rgb(24, 168, 250);
+  --ux44-lib-hue-7: rgb(18, 219, 255);
+  --ux44-lib-meter-track: rgba(11, 21, 48, .09);
+  --ux44-lib-meter-shine: rgba(255, 255, 255, .68);
+  --ux44-lib-meter-tick: #58647E;
+  --ux44-lib-floor-ratio: .68;                    /* 地板线比例：队列卡底与默认地板线共用，只在这里定义 */
+  --ux44-lib-floor: calc(var(--ux44-lib-floor-ratio) * 100%); /* 地板线默认高度；队列布局由脚本改成当前卡底边 */
+  --ux44-lib-water-max: 118px;                    /* 涟漪画布最大高度 */
+  --ux44-lib-glow-radius: 330px;
+  --ux44-lib-number-left: 6vw;
+  --ux44-lib-number-lift: 4px;
+  --ux44-lib-number-gap: 12px;               /* 编号右缘与当前卡左缘的最小间距（含悬停放大量） */
+  --ux44-lib-number-size: min(45vh, 22vw);
+  --ux44-lib-meter-width: min(90%, 1250px);
+  --ux44-lib-meter-height: 60px;
+  --ux44-lib-meter-bottom: 80px;
+  --ux44-lib-meter-strip-top: 128px;
+  /* 样式里的尺寸与系数 */
+  --ux44-lib-water-mid: 50%;                      /* 水面渐变中段位置 */
+  --ux44-lib-glow-fallback-y: 80%;                /* 白光纵向位置（脚本写入前） */
+  --ux44-lib-card-shadow-offset: 2px;             /* 落地阴影相对卡底上移 */
+  --ux44-lib-card-shadow-inset: -5%;
+  --ux44-lib-card-shadow-width: 110%;
+  --ux44-lib-label-line: 1.4;
+  --ux44-lib-label-pad: 1px 5px;
+  --ux44-lib-meter-queue-drop: 14px;              /* 队列进度行相对底栏上方空隙下沉 */
+  --ux44-lib-depth-factor: .15;                   /* 透卡远近罩层系数 */
+  /* 队列横排（library.js qPose） */
+  --ux44-lib-q-scale-min: .62;
+  --ux44-lib-q-scale-step: .17;
+  --ux44-lib-q-offset-1: .995;                    /* 相邻中心距，单位：卡片基准宽 */
+  --ux44-lib-q-offset-2: .825;
+  --ux44-lib-q-offset-3: .72;
+  --ux44-lib-q-offset-rest: .70;
+  --ux44-lib-q-opacity-min: .25;
+  --ux44-lib-q-opacity-step: .22;
+  /* 画布脚本（backdrop-library.js） */
+  --ux44-lib-glow-lift: 70px;                     /* 白光中心在地板线上方 */
+  --ux44-lib-strip-anchor: .4;                    /* 卡带停靠位置占队列区宽度 */
+  --ux44-lib-count-size: var(--fs-xs);
+  --ux44-lib-count-height: 20px;                  /* 计数离屏画布高 */
+  --ux44-lib-count-rise: 14px;                    /* 计数基线距画布顶 */
+  --ux44-lib-count-pad: 4px;                      /* 计数离屏画布左右余量 */
+  --ux44-lib-meter-y: 32px;                       /* 进度轨中心线 */
+  --ux44-lib-label-offset: 2px;                   /* 非队列布局领域小字下移 */
+  --ux44-lib-meter-gap: 18px;                     /* 进度轨与小字、计数的间距 */
+  --ux44-lib-meter-inset: 9px;
+  --ux44-lib-meter-min-span: 18px;                /* 轨道短于此不画 */
+  --ux44-lib-meter-min-ratio: .005;
+  --ux44-lib-track-height: 6px;
+  --ux44-lib-fill-min: 2px;
+  --ux44-lib-shine-inset: 2px;
+  --ux44-lib-shine-lift: 2px;
+  --ux44-lib-shine-trim: 3px;
+  --ux44-lib-shine-height: 1px;
+  --ux44-lib-knob-rx: 7px;
+  --ux44-lib-knob-stretch-max: 7px;
+  --ux44-lib-knob-stretch: .4;                    /* 每单位速度拉长的像素 */
+  --ux44-lib-knob-ry: 6px;
+  --ux44-lib-knob-spot-offset: 2px;
+  --ux44-lib-knob-spot-rx: 2px;
+  --ux44-lib-knob-spot-ry: 1.5px;
+  --ux44-lib-tick-drop: 8px;
+  --ux44-lib-tick-width: 1px;
+  --ux44-lib-tick-height: 6px;
+  --ux44-lib-count-queue-drop: 5px;               /* 队列计数基线低于进度轨中心 */
+  --ux44-lib-count-lift: 12px;                    /* 其余布局计数基线高于进度轨中心 */
+  --ux44-lib-drop-count: 3;
+  --ux44-lib-drop-speed: 24px;                    /* 水滴水平初速与逐颗增量 */
+  --ux44-lib-drop-speed-step: 12px;
+  --ux44-lib-drop-rise: 8px;                      /* 水滴弹起高度系数与逐颗增量 */
+  --ux44-lib-drop-rise-step: 3px;
+  --ux44-lib-drop-spread: .7;
+  --ux44-lib-drop-arc: 4;                         /* 弹起高度倍数 */
+  --ux44-lib-drop-life: .55;                      /* 秒 */
+  --ux44-lib-drop-size: 2.8px;
+  --ux44-lib-drop-size-min: .5px;
+  --ux44-lib-drop-ry: 2.4px;
+  --ux44-lib-ripple-radius: 10px;
+  --ux44-lib-ripple-flatten: .2;                  /* 纵向压扁比 */
+  --ux44-lib-ripple-y: 29px;                      /* 涟漪圆心距水面线 */
+  --ux44-lib-ripple-speed: 190px;                 /* 半径每秒扩散 */
+  --ux44-lib-ripple-half-life: .4;                /* 秒 */
+  --ux44-lib-ripple-cutoff: .03;                  /* 低于此强度移除 */
+  --ux44-lib-ripple-area: 1;                      /* 换领域强度 */
+  --ux44-lib-ripple-card: .45;                    /* 换卡强度 */
+  --ux44-lib-ripple-gap: 250ms;                   /* 换卡两圈最短间隔 */
+  --ux44-lib-ripple-max: 9;
+  --ux44-lib-ripple-light-width: 2px;
+  --ux44-lib-ripple-light-alpha: .8;
+  --ux44-lib-ripple-tint-width: 1px;
+  --ux44-lib-ripple-tint-alpha: .16;
+  --ux44-lib-ripple-tint-offset: 3px;
+  --ux44-lib-spring-freq: 18;                     /* 进度弹簧：固有频率（刚度＝频率²）与阻尼比 */
+  --ux44-lib-spring-damping: .53;
+  --ux44-lib-spring-kick: 4;                      /* 换领域给进度条的初速 */
+}
+
+/* UX44 资源页阅读尺的细轨（site.css 末尾与 backdrop-resources.js） */
+:root {
+  --ux44-rail-line: color-mix(in srgb, var(--klein) 18%, transparent);
+  --ux44-rail-width: 1px;
+  /* Lab 点阵：强度、间距与静止点 */
+  --ux44-field-power: 1.22;
+  --ux44-field-grid: 16px;
+  --ux44-field-dot-size: 2.8px;      /* 着色器点大小；发热再加 dot-grow */
+  --ux44-field-dot-grow: 6.5px;
+  --ux44-field-dot-alpha: .26;
+  --ux44-field-still-radius: 1.1px;  /* 普通画布静帧的点半径 */
+  /* Lab 按压坑、悬停与冲击波 */
+  --ux44-field-pit: 112px;
+  --ux44-field-pit-push: 105px;
+  --ux44-field-hover: 66px;
+  --ux44-field-hover-core: 4px;
+  --ux44-field-hover-push: 11px;
+  --ux44-field-hover-heat: .1;
+  --ux44-field-spring-speed: 18;
+  --ux44-field-spring-damping: .52;
+  --ux44-field-band: 29px;
+  --ux44-field-wave-time: 950ms;
+  --ux44-field-wave-decay: .45;
+  --ux44-field-wave-max: 10;
+  --ux44-field-wave-push: 16px;
+  --ux44-field-wave-heat: .82;
+  /* 资源页阅读尺：页边分档、水银与高光 */
+  --ux44-drop-power: .75;
+  --ux44-drop-margin: 28px;          /* 页边不小于它用宽轨 */
+  --ux44-drop-offset: 19px;          /* 宽轨时轨在卡左缘外的距离 */
+  --ux44-drop-radius: 9px;
+  --ux44-drop-radius-narrow: 6px;
+  --ux44-drop-stretch: .055;
+  --ux44-drop-stretch-max: 160px;    /* 在 stretch-base 强度下的上限 */
+  --ux44-drop-stretch-base: 1.22;
+  --ux44-drop-spring-speed: 19;
+  --ux44-drop-spring-damping: .59;
+  --ux44-bead-spring-speed: 13;
+  --ux44-bead-spring-damping: .8;
+  --ux44-bead-count: 1;
+  --ux44-bead-size: .34;             /* 相对水银半径 */
+  --ux44-bead-size-step: .06;
+  --ux44-bead-size-min: 1.6px;
+  --ux44-bead-tall: 1.35;
+  --ux44-bead-carry: .15;            /* 带走水银速度的比例 */
+  --ux44-bead-lag: 50ms;
+  --ux44-bead-settle: 120ms;
+  --ux44-bead-merge: .7;
+  --ux44-bead-life: 1600ms;
+  --ux44-tint-opacity: .6;
+  --ux44-gloss-opacity: .94;
+  --ux44-gloss-x: .3;                /* 高光偏移与尺寸都相对水银半径 */
+  --ux44-gloss-y: .38;
+  --ux44-gloss-width: .26;
+  --ux44-gloss-height: .21;
+}

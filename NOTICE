@@ -1,0 +1,4 @@
+Unscrew UX 的网页从 Google Fonts 在线加载以下字体，本仓库不包含字体文件。
+- Geist、Geist Mono（Vercel）：SIL Open Font License 1.1  https://github.com/vercel/geist-font
+- Noto Sans SC、Noto Serif SC（Noto CJK）：SIL Open Font License 1.1  https://github.com/notofonts/noto-cjk
+许可全文：https://openfontlicense.org

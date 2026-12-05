@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitts 定律演示 · Unscrew UX Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="rux.css">
+<script src="demos.js" defer></script>
+</head>
+<body>
+<header class="topnav">
+  <a class="logo" href="home.html"><i></i>Unscrew UX</a>
+  <nav class="pillnav" aria-label="主导航"><a href="article.html">知识库</a><a href="#">地图</a><a href="lab.html" aria-current="page">Lab</a><a href="#">资源</a></nav>
+  <button class="search-key" type="button"><kbd>/</kbd>搜索知识</button>
+</header>
+
+<main class="lab" data-demo="fitts" data-cursor-scope="children">
+  <div class="labbar">
+    <a class="btn secondary small" href="#">← 回到原文：02-01 Fitts 定律</a>
+    <button class="btn secondary small" type="button" data-f-reset>↺ 重置</button>
+  </div>
+  <div class="device">
+    <section class="device-screen">
+      <h1><small>LAB · 02-01</small>距离、宽度与指向难度</h1>
+      <div class="f-stage" data-f-stage data-cursor-demo>
+        <button class="f-start" data-f-start type="button" aria-label="起点"></button>
+        <button class="f-target" data-f-target type="button" aria-label="目标"></button>
+        <span class="f-dim">D <span data-f-dval></span> · W <span data-f-wval></span> · <span data-f-hint>先点击起点，再点击目标</span></span>
+      </div>
+      <div class="readouts">
+        <div class="id"><b>难度指数 ID</b><span data-f-id>—</span><small>log₂(D/W + 1)，单位比特</small></div>
+        <div><b>本次用时</b><span data-f-last>—</span><small class="warn">当前设备、当前任务下的观察值，不是研究数据，也不是能力评分</small></div>
+        <div><b>D / W</b><span><span data-f-dval></span>/<span data-f-wval></span></span><small>单位：屏幕像素</small></div>
+      </div>
+      <details class="static-alt">
+        <summary>静态说明：不操作也能理解（计算示例，非实验数据）</summary>
+        <table><tr><th>距离</th><th>宽度</th><th>难度（比特）</th></tr>
+          <tr><td>160</td><td>20</td><td>3.17</td></tr><tr><td>320</td><td>20</td><td>4.09</td></tr><tr><td>640</td><td>20</td><td>5.04</td></tr></table>
+        <p style="margin:8px 0 0">距离每翻倍一次，难度只增加约 1 比特；宽度变大则难度下降。</p>
+      </details>
+    </section>
+
+    <aside class="panel">
+      <div><h2>学习问题</h2><p class="q">目标变远或变窄时，指向会难多少？距离翻倍，用时也会翻倍吗？</p></div>
+      <div>
+        <h2>参数</h2>
+        <div class="control-fields" data-cursor-demo><div class="control-field"><label class="control-label" for="ld">距离 D</label><div class="control-value"><input class="tactile" id="ld" type="range" min="80" max="900" value="320" data-f="d"><output data-f-dval></output></div></div><div class="control-field"><span class="control-label" id="lw-label">目标宽度 W</span><div class="control-value"><div class="knob" id="lw" data-knob data-f="w" data-min="8" data-max="160" data-value="40" data-unit="px" aria-labelledby="lw-label"></div><output data-knob-out data-f-wval></output></div></div></div>
+      </div>
+      <div><h2>你在看什么</h2><p class="explain" data-f-explain>调节距离或宽度，看看难度怎样变化。</p></div>
+      <div><h2>本轮记录</h2><ul class="log" data-f-log aria-live="polite"></ul></div>
+      <div><h2>这个演示没有证明</h2>
+        <ul class="notproved"><li>它不是受控实验，计时包含停顿和按键动作。</li><li>它不代表你的能力水平。</li><li>它不能算出“按钮应该多大”，尺寸要看平台规范。</li></ul>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer class="footer"><span>Unscrew UX · 开源 UI/UX 知识库 · 代码 MIT · 内容 CC BY 4.0</span><span>预览版 · <a href="https://github.com/rainman016/unscrew-ux#隐私说明" target="_blank" rel="noopener">统计说明</a></span><span class="footer-privacy">本站用 Umami 匿名统计访问和点击，不使用 Cookie，不记录姓名、账号等身份信息。</span></footer>
+</body>
+</html>
