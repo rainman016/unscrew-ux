@@ -1,23 +1,87 @@
-# Unscrew UX（拧开 UX）
+<h1 align="center">Unscrew UX（拧开 UX）</h1>
 
-可以拆开看的设计原理：一个开源的中文 UI / UX 知识网站。目前是**预览版**。
+<p align="center">可以拆开看的设计原理：一个开源的中文 UI / UX 知识网站。目前是<b>预览版</b>。</p>
 
-网址：https://rainman016.github.io/unscrew-ux/
+<p align="center"><b>在线阅读：<a href="https://rainman016.github.io/unscrew-ux/">https://rainman016.github.io/unscrew-ux/</a></b></p>
 
-## 里面有什么
-- `内容/`：知识正文（Markdown，唯一维护源）
-- `设计系统/`：样式、脚本和网站生成器
-- `原型/`：生成出的网站，公开网址发布的就是它
+<p align="center">
+  <a href="https://rainman016.github.io/unscrew-ux/"><img src="docs/images/home.webp" width="100%" alt="首页开场：标题“好设计，拆开看。”，周围散落着一张活动卡片拆出的碎片"></a>
+</p>
 
-## 自己生成网站
-需要 Python 3.12 或更新版本，只用标准库。
+## 看一看
 
-    python 设计系统/生成原型.py
-    python 设计系统/校验原型.py
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://rainman016.github.io/unscrew-ux/"><img src="docs/images/areas.webp" width="100%" alt="首页的八个领域卡片，背景是蓝色层叠纸雕"></a>
+      <br><b>八个领域</b><br>从首页进入，卡片翻过来能看到里面的篇目。
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://rainman016.github.io/unscrew-ux/library.html"><img src="docs/images/library.webp" width="100%" alt="知识库总览：卡片排成队列立在水面一样的背景上，右侧是当前篇目的简介"></a>
+      <br><b>知识库</b><br>队列、卡带、网格三种看法。
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://rainman016.github.io/unscrew-ux/library/02-01.html"><img src="docs/images/article.webp" width="100%" alt="知识页 Fitts 定律：左侧章节目录，正文开头是核心结论和速览"></a>
+      <br><b>知识页</b><br>先给核心结论，再展开机制、做法和适用条件。
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://rainman016.github.io/unscrew-ux/fitts.html"><img src="docs/images/lab.webp" width="100%" alt="Lab 演示：调节距离和目标宽度，观察指向难度指数的变化"></a>
+      <br><b>Lab 演示</b><br>改变距离和宽度，看指向难度怎样变化。
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://rainman016.github.io/unscrew-ux/atlas.html"><img src="docs/images/atlas.webp" width="100%" alt="知识星图：深色背景上，每篇知识是一颗星，按领域聚成星团"></a>
+      <br><b>知识星图</b><br>每篇知识是一颗星，顺着相互关系找下一篇。
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://rainman016.github.io/unscrew-ux/resources.html"><img src="docs/images/resources.webp" width="100%" alt="参考资源页：按证据类型分组的来源列表，左侧有一滴蓝色水银标记当前条目"></a>
+      <br><b>参考资源</b><br>各篇引用的来源汇总在一页，能回到引用它的知识页。
+    </td>
+  </tr>
+</table>
 
-然后打开 `原型/index.html`。自己部署时，请把 `设计系统/站点配置.json` 里的仓库地址和统计设置换成你自己的。
+手机上也能读：
 
-## 许可
+<p align="center">
+  <img src="docs/images/mobile.webp" width="100%" alt="手机宽度下的三个画面：八个领域、Fitts 定律知识页、Fitts 演示">
+</p>
+
+## 内容和特色
+
+- **46 篇中文知识页，分八个领域**：知识地图、视觉设计基础、交互设计基础、UX 与可用性、信息架构与流程、设计模式与规范、研究与验证、参考资源。
+- **写清依据和边界**：每篇都写明来源、证据类型和适用条件，大部分带“速览”。
+- **动手看原理**：首页开场点几下，看设计原理怎样把碎片组成界面；视觉层级、Gestalt、Fitts 定律配有可以动手调的演示。
+- **几种找内容的方式**：七天入门路径、知识库、知识星图，或按 `/` 直接搜索。
+- **结构简单**：正文是 Markdown，网页由 Python 脚本生成，只用标准库。
+
+## 本地运行
+
+仓库里带有生成好的网页，下载后直接打开 `原型/index.html` 就能看。改过内容或样式后要重新生成，需要 Python 3.12 或更新版本，只用标准库。
+
+```sh
+git clone https://github.com/rainman016/unscrew-ux.git
+cd unscrew-ux
+python 设计系统/生成原型.py
+python 设计系统/校验原型.py
+```
+
+自己部署时，请把 `设计系统/站点配置.json` 里的仓库地址和统计设置换成你自己的。
+
+## 目录结构
+
+| 位置 | 放什么 |
+|---|---|
+| `内容/` | 知识正文（Markdown，唯一维护源） |
+| `设计系统/` | 样式、脚本和网站生成器 |
+| `原型/` | 生成出的网站，公开网址发布的就是它 |
+| `docs/images/` | 本页用的截图 |
+| `.github/` | 自动发布到 GitHub Pages 的流程 |
+
+## 许可与署名
+
 - 代码（`设计系统/`，以及 `原型/` 页面里的样式和脚本）：MIT，见 `LICENSE`。
 - 内容（`内容/`，以及 `原型/` 页面里的正文文字）：CC BY 4.0，见 `LICENSE-CONTENT`。
 - 转载署名：来源：Unscrew UX（rainman016.github.io/unscrew-ux），CC BY 4.0
