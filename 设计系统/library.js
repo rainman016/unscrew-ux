@@ -30,13 +30,16 @@
   const isRead = id => visited.has(id);
   const cardLabel = c => `${c.title}，${c.knot ? '演示' : c.id}，${c.area}${!c.knot && isRead(c.id) ? '，已读' : ''}`;
   const areaTotals = new Map(), areaPositions = new Map();
-  C.forEach(c => areaTotals.set(c.code, (areaTotals.get(c.code) || 0) + 1));
+  SRC.forEach(c => areaTotals.set(c.code, (areaTotals.get(c.code) || 0) + 1));
   const cardInfo = C.map(c => {
     if (c.knot) return '演示';
     const at = (areaPositions.get(c.code) || 0) + 1;
     areaPositions.set(c.code, at);
     return `${c.area} · ${at}/${areaTotals.get(c.code)}`;
   });
+
+  // 面板进度只数知识篇目，与底部进度尺一致；扭结演示卡沿用前一篇的序号。
+  const articleNo = C.reduce((list, c) => list.concat((list[list.length - 1] || 0) + (c.knot ? 0 : 1)), []);
 
   const main = $('#main'), stage = $('#stage'), panel = $('#panel'), pbody = $('.body', panel), sr = $('#sr'), dock = $('#dock'), track = $('.track', dock), hl = $('.hl', dock);
   $('#gtitle').textContent = `${SRC.length} 篇知识，一次摊开`;
@@ -294,7 +297,7 @@
     } else syncDock(true);
   }
   function panelHTML(i) {
-    const c = C[i], prog = `<div class="prog">${String(i + 1).padStart(2, '0')} / ${n}</div>`;
+    const c = C[i], prog = `<div class="prog">${String(articleNo[i]).padStart(2, '0')} / ${SRC.length}</div>`;
     if (c.knot) return `${prog}<div class="pmeta">演示 · ${esc(c.area)}</div><h2>${esc(c.title)}</h2><p class="pen">${esc(c.en)}</p><p class="lead">${esc(c.lead)}</p>
       <div class="acts"><button type="button" class="nav-link" data-act="open">展开演示<span class="arrow" aria-hidden="true">→</span></button></div>
       <ul class="rel">${RELATED.map(([id, w]) => `<li><button type="button" data-go="${id}">${id} ${esc(C.find(x => x.id === id).title)}</button><span>${w}</span></li>`).join('')}</ul>`;
@@ -316,9 +319,9 @@
   const DB = [...track.querySelectorAll('button')];
   let dockButton, centerDock = false;
   function syncDock(countOnly) {
-    const i = focusI(), code = C[i].code, list = cards(code), at = list.findIndex(([, j]) => j === i) + 1;
+    const i = focusI(), code = C[i].code, list = cards(code), total = areaTotals.get(code), at = list.filter(([c, j]) => j <= i && !c.knot).length;
     DB.forEach(b => { const on = b.dataset.code === code; b.classList.toggle('is-current', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
-      const nEl = $('.n', b); if (nEl) nEl.textContent = on ? `${at} / ${list.length}` : ''; });
+      const nEl = $('.n', b); if (nEl) nEl.textContent = on ? `${at} / ${total}` : ''; });
     dockButton = DB.find(x => x.dataset.code === code);
     centerDock ||= !countOnly;
   }
@@ -614,7 +617,7 @@
     const el = document.activeElement;
     if (!el || el === document.body || el === document.documentElement || el.closest('[hidden], [inert]') || !el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') play.focus({ preventScroll: true });
   }
-  function stopAuto() { const wasOn = autoOn; auto.forEach(clearTimeout); auto = []; autoOn = false; $('.lbl', play).textContent = '▶ 播放演示'; bar.style.transition = 'none'; bar.style.width = '0'; if (wasOn) restoreAutoFocus(); }
+  function stopAuto() { const wasOn = autoOn; auto.forEach(clearTimeout); auto = []; autoOn = false; $('.lbl', play).textContent = '▶ 自动翻看'; bar.style.transition = 'none'; bar.style.width = '0'; if (wasOn) restoreAutoFocus(); }
   function startAuto() {
     autoOn = true; $('.lbl', play).textContent = '■ 停止';
     const ki = C.findIndex(c => c.knot), at = (s, f) => auto.push(setTimeout(f, s * 1000));

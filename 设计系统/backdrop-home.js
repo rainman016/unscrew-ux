@@ -37,46 +37,44 @@ function paperScene(wake) {
 const mix = (a,b,t) => a + (b-a)*t;
 const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
 function ribbon(layout) {
-  const {viewport,wrap,wall,try:tryBox,areaCards,tryCards,tryLines,columns} = layout;
-  const scale = (wrap[2] - wrap[0])/786, reach = 90*scale, wallBottom = wall[3];
-  const full = columns[0].split(' ').length===4 && tryCards.every(card=>card[1]===tryCards[0][1]);
-  const titleTop = Math.min(...tryLines.flat().map(line=>line[1]));
-  const titleBottom = Math.max(...tryLines.flat().map(line=>line[3]));
+  const {viewport,wrap,wall,try:box,areaCards,columns} = layout;
+  const scale = (wrap[2] - wrap[0])/786, reach = 90*scale, wallBottom = wall[3], bottom = box[3];
+  const full = columns[0].split(' ').length===4;
+  const x = exitX(viewport,areaCards[7][2],scale,full);
+  const end = [x,bottom+60*scale];
   if (!full) {
-    const bands = [[wallBottom,titleTop],[Math.max(...tryCards.map(card=>card[3])),tryBox[3]]];
-    return {scale,full,guides:bands.filter(([lo,hi])=>hi-lo>50).map(([lo,hi])=>{
-      const y = (lo+hi)/2, wave = Math.min(2*scale,(hi-lo-49)/8);
-      const ratio = Math.min(1,((hi-lo)/2 - 24 - 2*wave - 3)/(58*scale));
-      return [[-reach,y,ratio],[viewport*.25,y+wave,ratio],[viewport*.56,y-wave,ratio],[viewport*.81,y+wave*.65,ratio],[viewport+reach,y,ratio]];
-    }),discs:[]};
+    // 窄屏：卡片下方横走，转一个圆弯后竖直穿过下边界，和盖子那一段接成一条。控制点等距，样条才不起角
+    const y0 = (wallBottom+bottom)/2, r = Math.max(8, bottom-8-y0), points = [], step = 12;
+    for (let px = -reach; px < x-r-step/2; px += step) points.push([px,y0,.3]);
+    for (let i = 0, n = Math.max(3, Math.round(r*Math.PI/2/step)); i <= n; i++) { const t = i/n*Math.PI/2; points.push([x-r+r*Math.sin(t), y0+r-r*Math.cos(t), .3]); }
+    for (let py = y0+r+step; py < end[1]+step; py += step) points.push([x,py,.3]);
+    return {scale,full,discs:[],guides:[points]};
   }
-  const height = card=>card[3]-card[1], center = card=>[(card[0]+card[2])/2,(card[1]+card[3])/2];
+  const height = card=>card[3]-card[1];
   const first = areaCards[0], last = areaCards[7];
   const seam = (Math.max(...areaCards.slice(0,4).map(card=>card[3])) + Math.min(...areaCards.slice(4).map(card=>card[1])))/2;
-  const deckGap = (tryCards[0][2]+tryCards[1][0])/2, minTitleX = Math.max(...tryLines[0].map(line=>line[2]));
-  const maxTitleX = Math.min(...tryLines[1].map(line=>line[0]));
-  const crossX = clamp(deckGap,minTitleX+89*scale,maxTitleX-89*scale);
-  const run = wallBottom + (titleTop-wallBottom)*.34, narrow = .84;
-  const discs=tryCards.map(card=>({center:center(card),base:[.68*height(card),.60*height(card),.51*height(card),(card[2]-card[0])/2+10*scale]}));
+  // 三个放在视口外的空圆盘：着色器固定读三个圆心
+  const discs = [0,1,2].map(()=>({center:[-9999,-9999],base:[0,0,0,0]}));
   return {scale,full,discs,guides:[[
     [-reach,first[1]+height(first)*.65,1],
     [mix(first[0],first[2],.48),seam,1],
     [mix(areaCards[2][0],areaCards[2][2],.52),seam+1*scale,1],
     [mix(last[0],last[2],.62),last[1]+height(last)*.30,1],
-    [Math.min(viewport-3,last[2]+9*scale),last[1]+height(last)*.59,narrow],
-    [Math.min(viewport-4,last[2]+7*scale),wallBottom+21*scale,narrow],
-    [Math.max(crossX+124*scale,mix(wrap[0],wrap[2],.72)),run,narrow],
-    [crossX+67*scale,run,narrow],
-    [crossX,titleTop-30*scale,narrow],
-    [crossX,titleBottom+32*scale,narrow],
-    [deckGap,tryCards[0][1]+35*scale,1],
-    [deckGap,discs[0].center[1],1]
-  ],[
-    [...discs[2].center,1],
-    [mix(discs[2].center[0],viewport,.74),tryBox[3]-94*scale,1],
-    [viewport+reach,tryBox[3]+60*scale,1]
+    [Math.min(viewport-3,last[2]+9*scale),last[1]+height(last)*.59,.84],
+    [x,wallBottom+21*scale,.84],
+    [x,(wallBottom+bottom)/2+21*scale,.84],
+    [end[0],end[1],.84]
   ]]};
 }
+/* 纸带出墙的横坐标与各层半宽：盖子那一段从同一处接起 */
+const exitX = (viewport,right,scale,full) => full ? Math.min(viewport-4,right+7*scale) : viewport*.9;
+window.ruxWallExit = () => {
+  const areas = $('#areas'), wallGrid = areas.querySelector('.keys.wall'), cards = areas.querySelectorAll('.wall-card');
+  const root = areas.parentElement.getBoundingClientRect(), scale = root.width/786;
+  const full = getComputedStyle(wallGrid).gridTemplateColumns.split(' ').length===4;
+  const viewport = document.documentElement.clientWidth;
+  return {x:exitX(viewport,cards[7].getBoundingClientRect().right,scale,full),scale,half:widths.map(w=>w*scale*(full?.84:.3))};
+};
 function spline(points, original) {
   const output=[];
   const catmull=(a,b,c,d,t)=> b + .5*t*((c-a)+t*((2*a-5*b+4*c-d)+t*(3*b-3*c+d-a)));
@@ -94,12 +92,13 @@ function spline(points, original) {
 function paperPaths(shape) {
   return widths.map((width,layer)=>shape.guides.map(points=>{
     const offset=shape.full?(3-layer)*2*shape.scale:0;
-    const guides=points.map(([x,y,r],i)=>[x+Math.sin(i*1.7)*offset,y+Math.cos(i*1.7)*offset,r]);
+    // 出墙的最后三点不错层，接缝处四层对得齐
+    const guides=points.map(([x,y,r],i)=>{const o=i<points.length-3?offset:0;return [x+Math.sin(i*1.7)*o,y+Math.cos(i*1.7)*o,r];});
     return spline(guides,points).map(([x,y,r])=>[x,y,r*width*shape.scale]);
   }));
 }
   const field = $('#ux44-paper'), canvas = field.querySelector('canvas'), fallbackCanvas = field.querySelector('.ux44-paper-static');
-  const section = field.parentElement, areas = $('#areas'), trySection = $('#try'), shadows = field.querySelector('.ux44-shadows');
+  const section = field.parentElement, areas = $('#areas'), shadows = field.querySelector('.ux44-shadows');
   const turns = [.25,-.5,1,-1.5], opacity = [.34,.36,.42,.50];
   const tints = ['--ux44-paper-1','--ux44-paper-2','--ux44-paper-3','--klein'].map(tint), colors = tints.map(c=>ink(c,1));
   const shadowInk = tint('--ux44-paper-shadow');
@@ -108,21 +107,16 @@ function paperPaths(shape) {
     shadows.append(sprite);
     return {el,sprite,assembly:el.querySelector('.wall-assembly'),closed:false};
   });
-  const knobs = [...trySection.querySelectorAll('[data-knob]')].map(el=>({el,state:axis(0),initial:null,target:0}));
+  const knobs = [];
   const x = axis(0), y = axis(0), report = stats.paper = {draws:0,ratioSwitches:0,tilt:[0,0],angles:[],opacities:[]};
   const patternCanvas = document.createElement('canvas');
   const cache = document.createElement('canvas');
   const mask = cache.getContext('2d');
   const paperVertex = 'attribute vec2 corner;void main(){gl_Position=vec4(corner,0.,1.);}';
-  const paperFragment = "\nprecision highp float;\nuniform sampler2D ribbon0, ribbon1, ribbon2, ribbon3;\nuniform vec2 bufferSize, pixelScale, textureOrigin, textureSize, tilt, shadeShift;\nuniform float scale, strength, full;\nuniform vec2 centers[3];\nuniform vec4 radii[3], angles[3];\nuniform vec3 colors[4], shadowInk;\nvec2 ribbonSample(int layer, vec2 p) {\n  vec2 uv = (p - textureOrigin) / textureSize;\n  if (min(uv.x,uv.y) < 0. || max(uv.x,uv.y) > 1.) return vec2(0.);\n  if (layer == 0) return texture2D(ribbon0,uv).rg;\n  if (layer == 1) return texture2D(ribbon1,uv).rg;\n  if (layer == 2) return texture2D(ribbon2,uv).rg;\n  return texture2D(ribbon3,uv).rg;\n}\nfloat discDistance(vec2 delta, float radius, float amp, float lobes, float phase, float reach) {\n  if (max(abs(delta.x),abs(delta.y)) > radius + amp + reach) return reach;\n  float distance = length(delta) - radius;\n  if (abs(distance) >= amp + reach) return distance;\n  float angle = atan(delta.y,delta.x);\n  return distance - amp * cos(lobes * (angle - phase));\n}\nvoid main() {\n  vec2 p = vec2(gl_FragCoord.x,bufferSize.y-gl_FragCoord.y) / pixelScale;\n  vec4 result = vec4(0.);\n  const vec4 parallax = vec4(7.,13.,19.,26.);\n  const vec4 amp = vec4(5.,6.,6.,5.);\n  const vec4 lobes = vec4(24.,16.,12.,8.);\n  const vec4 shade = vec4(.34,.36,.42,.50);\n  float blur = 9. * scale, aa = .66 / pixelScale.x;\n  float grain = fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))-.5;\n  for (int layer=3; layer>=0; layer--) {\n    vec2 q = p + tilt * (parallax[layer]*scale);\n    vec2 shadowPoint = q - shadeShift;\n    float cover = ribbonSample(layer,q).x;\n    float feather = 0.;\n    if (full > 0.) {\n      float d = 2.*blur;\n      for (int i=0; i<3; i++) {\n        d = min(d,discDistance(q-centers[i],radii[i][layer],amp[layer]*scale,lobes[layer],angles[i][layer],aa));\n      }\n      cover = max(cover,1.-smoothstep(-aa,aa,d));\n    }\n    if (cover <= 0.) continue;\n    feather = ribbonSample(layer,shadowPoint).y;\n    if (full > 0.) {\n      float d = 2.*blur;\n      for (int i=0; i<3; i++) {\n        d = min(d,discDistance(shadowPoint-centers[i],radii[i][layer],amp[layer]*scale,lobes[layer],angles[i][layer],2.*blur));\n      }\n      feather = max(feather,1.-smoothstep(-1.8*blur,1.8*blur,d));\n    }\n    vec3 tone = mix(colors[layer],shadowInk,(1.-feather)*shade[layer]*strength);\n    tone *= 1. + .07*grain;\n    result += vec4(tone,1.) * ((1.-result.a)*cover);\n    if (result.a >= 1.) break;\n  }\n  gl_FragColor = result;\n}\n";
+  const paperFragment = "\nprecision highp float;\nuniform sampler2D ribbon0, ribbon1, ribbon2, ribbon3;\nuniform vec2 bufferSize, pixelScale, textureOrigin, textureSize, tilt, shadeShift;\nuniform float scale, strength, full, floorY;\nuniform vec2 centers[3];\nuniform vec4 radii[3], angles[3];\nuniform vec3 colors[4], shadowInk;\nvec2 ribbonSample(int layer, vec2 p) {\n  vec2 uv = (p - textureOrigin) / textureSize;\n  if (min(uv.x,uv.y) < 0. || max(uv.x,uv.y) > 1.) return vec2(0.);\n  if (layer == 0) return texture2D(ribbon0,uv).rg;\n  if (layer == 1) return texture2D(ribbon1,uv).rg;\n  if (layer == 2) return texture2D(ribbon2,uv).rg;\n  return texture2D(ribbon3,uv).rg;\n}\nfloat discDistance(vec2 delta, float radius, float amp, float lobes, float phase, float reach) {\n  if (max(abs(delta.x),abs(delta.y)) > radius + amp + reach) return reach;\n  float distance = length(delta) - radius;\n  if (abs(distance) >= amp + reach) return distance;\n  float angle = atan(delta.y,delta.x);\n  return distance - amp * cos(lobes * (angle - phase));\n}\nvoid main() {\n  vec2 p = vec2(gl_FragCoord.x,bufferSize.y-gl_FragCoord.y) / pixelScale;\n  vec4 result = vec4(0.);\n  const vec4 parallax = vec4(7.,13.,19.,26.);\n  const vec4 amp = vec4(5.,6.,6.,5.);\n  const vec4 lobes = vec4(24.,16.,12.,8.);\n  const vec4 shade = vec4(.34,.36,.42,.50);\n  float blur = 9. * scale, aa = .66 / pixelScale.x;\n  float grain = fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))-.5;\n  for (int layer=3; layer>=0; layer--) {\n    float ease = smoothstep(0., 160.*scale, floorY - p.y);\n    vec2 q = p + tilt * (parallax[layer]*scale*ease);\n    vec2 shadowPoint = q - vec2(shadeShift.x*ease, shadeShift.y);\n    float cover = ribbonSample(layer,q).x;\n    float feather = 0.;\n    if (full > 0.) {\n      float d = 2.*blur;\n      for (int i=0; i<3; i++) {\n        d = min(d,discDistance(q-centers[i],radii[i][layer],amp[layer]*scale,lobes[layer],angles[i][layer],aa));\n      }\n      cover = max(cover,1.-smoothstep(-aa,aa,d));\n    }\n    if (cover <= 0.) continue;\n    feather = ribbonSample(layer,shadowPoint).y;\n    if (full > 0.) {\n      float d = 2.*blur;\n      for (int i=0; i<3; i++) {\n        d = min(d,discDistance(shadowPoint-centers[i],radii[i][layer],amp[layer]*scale,lobes[layer],angles[i][layer],2.*blur));\n      }\n      feather = max(feather,1.-smoothstep(-1.8*blur,1.8*blur,d));\n    }\n    vec3 tone = mix(colors[layer],shadowInk,(1.-feather)*shade[layer]*strength);\n    tone *= 1. + .07*grain;\n    result += vec4(tone,1.) * ((1.-result.a)*cover);\n    if (result.a >= 1.) break;\n  }\n  gl_FragColor = result;\n}\n";
   let bufferRatio=0,hiDpi=false,lastInput=-1e9,tx=0,ty=0,gl,program,locations,textures,shape,paths,areaBox,width,height,dpr,prepared=false,powerBefore,ampBefore,stillBefore,ribbonProgram,ribbonBuffer,screenBuffer,framebuffer,coverageVertices,viewTop,viewBottom;
   const colorData = tints.flatMap(c=>c.slice(0,3).map(v=>v/255));
   const rect = el=>el.getBoundingClientRect();
-  const lines = el=>{
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    return [...range.getClientRects()];
-  };
   function attach(target,kind,source){
     const shader=gl.createShader(kind);
     gl.shaderSource(shader,source);gl.compileShader(shader);
@@ -146,7 +140,7 @@ function paperPaths(shape) {
       screenBuffer=gl.createBuffer();const corner=0;
       gl.bindBuffer(gl.ARRAY_BUFFER,screenBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
       gl.enableVertexAttribArray(corner);gl.vertexAttribPointer(corner,2,gl.FLOAT,false,0,0);
-      locations=Object.fromEntries(['bufferSize','pixelScale','textureOrigin','textureSize','tilt','shadeShift','scale','strength','full','centers[0]','radii[0]','angles[0]','colors[0]','shadowInk'].map(key=>[key,gl.getUniformLocation(program,key)]));
+      locations=Object.fromEntries(['bufferSize','pixelScale','textureOrigin','textureSize','tilt','shadeShift','scale','strength','full','floorY','centers[0]','radii[0]','angles[0]','colors[0]','shadowInk'].map(key=>[key,gl.getUniformLocation(program,key)]));
       gl.uniform3fv(locations['colors[0]'],colorData);gl.uniform3f(locations.shadowInk,shadowInk[0]/255,shadowInk[1]/255,shadowInk[2]/255);
       textures=widths.map((_,layer)=>{
         const texture=gl.createTexture();
@@ -279,23 +273,16 @@ function paperPaths(shape) {
   }
   addEventListener('scroll',()=>{scrolled=true;wake();},{passive:true});
   function measure() {
-    const wall=rect(areas), deck=rect(trySection), root=rect(section);
+    const wall=rect(areas), deck=wall, root=rect(section);
     width=document.documentElement.clientWidth;height=deck.bottom-wall.top;dpr=Math.min(devicePixelRatio||1,2);hiDpi=(devicePixelRatio||1)>1.5;
     look(wall.top);scrolled=false;
     const documentX=root.left+(root.width-width)/2;
     areaBox=[wall.left,wall.top+scrollY,wall.width,wall.height];
     function local(b){return [b.left-documentX,b.top-wall.top,b.right-documentX,b.bottom-wall.top];}
     const wallGrid=areas.querySelector('.keys.wall');
-    const cards=[...trySection.querySelectorAll('.demo-card')];
-    const deckBoxes=cards.map(el=>{
-      const b=rect(el), transform=getComputedStyle(el).transform;
-      const shift=transform==='none'?0:new DOMMatrixReadOnly(transform).f;
-      return local({left:b.left,right:b.right,top:b.top-shift,bottom:b.bottom-shift});
-    });
     const next=ribbon({
       viewport:width,wrap:local(root),wall:local(rect(wallGrid)),try:local(deck),
-      areaCards:wallCards.map(({el})=>local(rect(el))),tryCards:deckBoxes,
-      tryLines:[...trySection.querySelector('.section-head').children].map(el=>lines(el).map(local)),
+      areaCards:wallCards.map(({el})=>local(rect(el))),
       columns:[getComputedStyle(wallGrid).gridTemplateColumns]
     });
     const layoutKey=JSON.stringify([width,height,dpr,next]);
@@ -311,7 +298,7 @@ function paperPaths(shape) {
     });
     if(program){
       setRatio(dpr);
-      gl.uniform1f(locations.scale,shape.scale);gl.uniform1f(locations.full,+shape.full);
+      gl.uniform1f(locations.scale,shape.scale);gl.uniform1f(locations.full,+shape.full);gl.uniform1f(locations.floorY,height);
       const empty=Array(12).fill(0);
       gl.uniform2fv(locations['centers[0]'],shape.full?shape.discs.flatMap(d=>d.center):empty.slice(0,6));
       gl.uniform4fv(locations['radii[0]'],shape.full?shape.discs.flatMap(d=>d.base):empty);
@@ -593,7 +580,7 @@ function controller(){
   }
   function schedule(scene){
     if(scene?.section&&!visible.has(scene))return;
-    if(!raf&&!document.hidden&&visible.size){
+    if(!raf&&!stats.hold&&!document.hidden&&visible.size){
       raf=requestAnimationFrame(draw);stats.running=true;
     }
   }
@@ -608,6 +595,7 @@ function controller(){
   }
   function draw(t){
     raf=0;
+    if(stats.hold){stats.running=false;last=0;return;}
     const begin=performance.now();
     let again=false,contextCost=0,built=false;
     if(!prepared&&visible.has(paper)){
@@ -676,6 +664,7 @@ function controller(){
   watchResolution();
   addEventListener('resize',resize);document.fonts?.addEventListener('loadingdone',resize);
   for(const media of [coarse,reduced])media.addEventListener('change',refresh);
+  stats.resume=()=>schedule();
   ready=true;refresh();
 }
 if($('#ux44-paper')&&$('#door-art'))controller();})();

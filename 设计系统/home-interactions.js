@@ -61,22 +61,6 @@
     },{rootMargin:'0px 0px 10% 0px',threshold:0});
     cards.forEach(card=>observer.observe(card));
     reduce.addEventListener('change',()=>{if(reduce.matches){hanging.forEach(a=>a.cancel());hanging.clear();}});
-    document.querySelectorAll('[data-mini-demo]').forEach(card => {
-      const knob=card.querySelector('[data-knob]'), preview=card.querySelector('[data-mini-preview]'), link=card.querySelector('.mini-open');
-      const render=()=>{
-        const value=+knob.dataset.value;
-        if(card.dataset.miniDemo==='hierarchy')preview.style.setProperty('--mini-title-size',value+'px');
-        if(card.dataset.miniDemo==='fitts')preview.style.setProperty('--mini-target-size',value+'px');
-        if(card.dataset.miniDemo==='groups')preview.style.setProperty('--mini-group-gap',value+'px');
-      };
-      card.addEventListener('input',render); render();
-      let start=null, moved=false;
-      knob.addEventListener('pointerdown',e=>{if(e.button===0){start=[e.clientX,e.clientY];moved=false;}});
-      knob.addEventListener('pointermove',e=>{if(start && Math.hypot(e.clientX-start[0],e.clientY-start[1])>number('--knob-click-slop'))moved=true;});
-      knob.addEventListener('pointerup',()=>{if(start && !moved)link.click();start=null;});
-      knob.addEventListener('pointercancel',()=>{start=null;});
-      knob.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();link.click();}});
-    });
     const caption=document.querySelector('.caption');
     if (caption) {
       const counter=document.getElementById('step'), title=document.getElementById('capTitle'), body=document.getElementById('capBody');

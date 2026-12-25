@@ -1,0 +1,247 @@
+<div class="rx-demos">
+<div class="rx-sort"><div class="rx-row">周三晚课</div><div class="rx-row">周五复盘</div><div class="rx-row">周日读书会</div></div>
+<div class="rx-pull"><i class="rx-wall" aria-hidden="true"></i><i class="rx-line"></i><button type="button" class="rx-tab" aria-label="按住向左右拉，松开弹回">|||</button></div>
+<div class="rx-dim"><i class="rx-sky"></i><span>暗</span><input type="range" class="rx-range" min="0" max="100" value="22" aria-label="亮度"><span>亮</span></div>
+<div class="rx-drop"><span class="rx-slot"></span><button type="button" class="rx-tile">图片</button></div>
+<div class="rx-fav"><button type="button" class="rx-btn" aria-pressed="false">☆ 收藏</button></div>
+<div class="rx-submit"><button type="button" class="rx-btn">提交</button></div>
+<div class="rx-hold"><button type="button" class="rx-btn">按住永久清除原件<i class="rx-fill" aria-hidden="true">按住永久清除原件</i></button></div>
+<div class="rx-undo"><div class="rx-list"><div class="rx-row">周三晚课<button type="button" class="rx-x" aria-label="删除周三晚课">✕</button></div><div class="rx-row">周五复盘<button type="button" class="rx-x" aria-label="删除周五复盘">✕</button></div></div><div class="rx-toast" role="status"><span>已删除</span><button type="button" class="rx-back">撤销</button></div></div>
+<div class="rx-panel"><div class="rx-page" aria-hidden="true"><i></i><i></i><i></i><i></i></div><button type="button" class="rx-btn" aria-expanded="false">打开面板</button><div class="rx-side"><span>设置</span><span>成员</span><span>归档</span></div></div>
+<div class="rx-pop"><div class="rx-menu"><span>重命名</span><span>复制一份</span><span>移到…</span></div><button type="button" class="rx-btn" aria-expanded="false">更多</button></div>
+<div class="rx-new"><div class="rx-row">周三晚课</div><div class="rx-row">周五复盘</div><button type="button" class="rx-btn">添加一条</button></div>
+<div class="rx-skeleton"><div class="rx-card"><p><i aria-hidden="true"></i><span>周三晚课</span></p><p><i aria-hidden="true"></i><span>19:00 开始</span></p><p><i aria-hidden="true"></i><span>还剩 4 位</span></p></div><button type="button" class="rx-btn">重新加载</button></div>
+</div>
+<style>
+.rx-demos{--rx-spr:cubic-bezier(.34,1.56,.64,1);display:flex;flex-wrap:wrap;gap:24px;font:14px/1.6 system-ui,sans-serif;color:#0B1530}
+.rx-demos>div{position:relative;width:240px;height:200px;overflow:hidden;border-radius:16px;background:#E1E9FB;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.rx-demos button{font:600 14px system-ui,sans-serif;cursor:pointer;border:0}
+.rx-demos button:focus-visible,.rx-demos input:focus-visible,.rx-demos [tabindex]:focus-visible{outline:2px solid #1F3BFF;outline-offset:3px}
+.rx-demos .rx-btn{position:relative;height:40px;padding:0 20px;border-radius:20px;color:#fff;background:#0F1A3A;box-shadow:0 5px 0 #050A1C;transition:transform .15s,box-shadow .15s}
+.rx-demos .rx-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #050A1C}
+.rx-demos .rx-row{box-sizing:border-box;width:170px;height:34px;padding:0 6px 0 14px;display:flex;align-items:center;justify-content:space-between;border-radius:11px;background:#fff;box-shadow:0 3px 8px rgba(14,28,110,.2);user-select:none}
+
+.rx-demos>.rx-sort{display:block}
+.rx-sort .rx-row{position:absolute;left:35px;top:40px;cursor:grab;touch-action:none;transition:transform .35s var(--rx-spr),box-shadow .2s}
+.rx-sort .rx-row.rx-held{z-index:2;cursor:grabbing;transition:box-shadow .2s;box-shadow:0 14px 22px rgba(14,28,110,.35)}
+
+.rx-demos>.rx-pull{display:block}
+.rx-pull .rx-wall{position:absolute;left:172px;top:70px;width:3px;height:60px;border-radius:2px;background:#1F3BFF}
+.rx-pull .rx-line{position:absolute;left:30px;top:96px;height:8px;width:60px;border-radius:4px;background:#93ADEE;transform-origin:0 50%}
+.rx-demos .rx-tab{position:absolute;left:84px;top:78px;width:48px;height:44px;border-radius:11px;background:#fff;color:#5572D4;box-shadow:0 4px 10px rgba(14,28,110,.3);cursor:grab;touch-action:none}
+
+.rx-demos>.rx-dim{flex-direction:row;flex-wrap:wrap;align-content:center;gap:10px}
+.rx-dim .rx-sky{width:90px;height:90px;margin:0 75px;border-radius:50%;background:#0B1530}
+.rx-dim .rx-range{width:110px;accent-color:#5572D4}
+
+.rx-demos>.rx-drop{flex-direction:row;gap:40px}
+.rx-drop .rx-slot{order:2;width:78px;height:60px;border-radius:13px;background:#B7CAF3;box-shadow:inset 0 0 0 1.5px #5572D4}
+.rx-drop .rx-slot.rx-lit{box-shadow:0 0 0 3px #1F3BFF,0 0 0 7px #fff}
+.rx-demos .rx-tile{position:relative;z-index:1;width:70px;height:52px;border-radius:11px;background:#fff;color:#46506A;box-shadow:0 4px 10px rgba(14,28,110,.3);cursor:grab;touch-action:none;transition:transform .45s var(--rx-spr)}
+.rx-demos .rx-tile.rx-held{cursor:grabbing;transition:none}
+
+.rx-submit .rx-spin{display:inline-block;width:12px;height:12px;margin-right:8px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:rx-spin .8s linear infinite}
+@keyframes rx-spin{to{transform:rotate(360deg)}}
+
+.rx-demos .rx-hold .rx-btn{background:#fff;color:#0B1530;box-shadow:0 4px 10px rgba(14,28,110,.25);touch-action:none;user-select:none}
+.rx-hold .rx-fill{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:20px;background:#0F1A3A;color:#fff;font-style:normal;clip-path:inset(0 100% 0 0 round 20px)}
+.rx-demos .rx-hold .rx-gone{animation:rx-drop .5s ease-in forwards}
+@keyframes rx-drop{20%{transform:translateY(-8px)}to{transform:translateY(130px);opacity:0}}
+
+.rx-undo .rx-list{position:relative;width:170px;height:74px}
+.rx-undo .rx-list .rx-row{position:absolute;left:0;top:0;transition:transform .55s var(--rx-spr),opacity .3s,top .45s var(--rx-spr) .09s,visibility 0s}
+.rx-undo .rx-list .rx-row.rx-out{transform:translateX(150px) rotate(8deg);opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.5,0,.75,0),opacity .35s,visibility 0s .35s}
+.rx-demos .rx-x{width:24px;height:24px;border-radius:50%;background:none;color:#46506A}
+.rx-undo .rx-toast{display:flex;align-items:center;gap:40px;padding:5px 5px 5px 15px;border-radius:17px;background:#0F1A3A;color:#fff;font-size:12px;transform:translateY(26px) scale(.86);opacity:0;visibility:hidden;transition:transform .2s ease-in,opacity .2s,visibility 0s .2s}
+.rx-undo .rx-toast.rx-up{transform:none;opacity:1;visibility:visible;transition:transform .6s var(--rx-spr),opacity .15s}
+.rx-demos .rx-back{padding:3px 11px;border-radius:12px;background:#fff;color:#0B1530}
+
+.rx-panel .rx-page{position:relative;width:180px;padding:12px;border-radius:12px;background:#F8FAFF;box-shadow:0 4px 10px rgba(14,28,110,.18);transition:transform .55s ease}
+.rx-panel .rx-page::after{content:"";position:absolute;inset:0;border-radius:12px;background:#5E7BD0;opacity:0;transition:opacity .4s}
+.rx-panel .rx-page i{display:block;height:8px;margin-top:8px;border-radius:4px;background:#B7CAF3}
+.rx-panel .rx-page i:first-child{height:46px;margin-top:0;border-radius:8px;background:#93ADEE}
+.rx-panel .rx-page i:last-child{width:60%}
+.rx-panel.rx-open .rx-page{transform:translateX(-12px) scale(.93)}
+.rx-panel.rx-open .rx-page::after{opacity:.35}
+.rx-panel .rx-side{position:absolute;z-index:1;top:0;bottom:0;right:0;width:100px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding-left:16px;background:#fff;box-shadow:-10px 0 18px rgba(14,28,110,.25);transform:translateX(115%);visibility:hidden;transition:transform .5s cubic-bezier(.5,0,.75,0),visibility 0s .5s}
+.rx-panel .rx-side span{opacity:0;transform:translateX(18px);transition:opacity .2s,transform .2s}
+.rx-panel.rx-open .rx-side{transform:none;visibility:visible;transition:transform .8s var(--rx-spr)}
+.rx-panel.rx-open .rx-side span{opacity:1;transform:none;transition:opacity .3s,transform .7s var(--rx-spr);transition-delay:.12s}
+.rx-panel.rx-open .rx-side span:nth-child(2){transition-delay:.18s}
+.rx-panel.rx-open .rx-side span:nth-child(3){transition-delay:.24s}
+.rx-panel .rx-btn{margin-right:90px}
+
+.rx-pop .rx-menu{display:flex;flex-direction:column;width:130px;padding:6px;border-radius:14px;background:#fff;box-shadow:0 8px 16px rgba(14,28,110,.25);transform-origin:50% 120%;transform:scale(.2);opacity:0;visibility:hidden;transition:transform .2s ease-in,opacity .15s,visibility 0s .2s}
+.rx-pop .rx-menu span{padding:2px 8px;border-radius:8px}
+.rx-pop .rx-menu span:first-child{background:#DCE2FF}
+.rx-pop.rx-open .rx-menu{transform:none;opacity:1;visibility:visible;transition:transform .7s var(--rx-spr),opacity .1s}
+
+.rx-new .rx-row.rx-enter{animation:rx-enter .7s var(--rx-spr),rx-flash 1.6s}
+@keyframes rx-enter{from{opacity:0;transform:translateY(18px) scale(.92)}}
+@keyframes rx-flash{0%,60%{background:#DCE2FF}}
+
+.rx-skeleton .rx-card{width:170px;padding:14px;border-radius:14px;background:#fff}
+.rx-skeleton .rx-card p{position:relative;height:20px;margin:4px 0;line-height:20px}
+.rx-skeleton .rx-card i{position:absolute;inset:3px 0;border-radius:5px;background:#D3DFF8}
+.rx-skeleton .rx-card span{position:absolute;left:0;white-space:nowrap;clip-path:inset(0 100% 0 0)}
+.rx-skeleton .rx-card.rx-loading i{background:linear-gradient(100deg,#D3DFF8 40%,#fff 50%,#D3DFF8 60%) 0 0/300% 100%;animation:rx-shine .9s linear infinite}
+.rx-skeleton .rx-card.rx-done i{opacity:0;transition:opacity .35s}
+.rx-skeleton .rx-card.rx-done span{clip-path:inset(0);transition:clip-path .55s ease-out .06s}
+.rx-skeleton .rx-card.rx-done p:nth-child(2) i{transition-delay:.12s}
+.rx-skeleton .rx-card.rx-done p:nth-child(2) span{transition-delay:.18s}
+.rx-skeleton .rx-card.rx-done p:nth-child(3) i{transition-delay:.24s}
+.rx-skeleton .rx-card.rx-done p:nth-child(3) span{transition-delay:.3s}
+@keyframes rx-shine{from{background-position:100% 0}to{background-position:0 0}}
+
+@media (prefers-reduced-motion:reduce){
+.rx-demos *,.rx-demos *::after{transition:none!important}
+.rx-demos .rx-spin,.rx-demos .rx-hold .rx-gone,.rx-demos .rx-new .rx-row.rx-enter,.rx-demos .rx-skeleton .rx-card.rx-loading i{animation:none}
+.rx-demos .rx-spin{display:none}
+.rx-new .rx-row.rx-enter{background:#DCE2FF}
+}
+</style>
+<script>
+(function () {
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function all(root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  /* 公用弹簧：只在有东西动时占帧 */
+  function spring(x, to, paint) {
+    var v = 0, last = null;
+    if (RM.matches) { paint(to); return function () {}; }
+    var id = requestAnimationFrame(function step(t) {
+      var dt = last === null ? .016 : Math.min(.034, (t - last) / 1000); last = t;
+      for (var i = 0; i < 4; i++) { v += (300 * (to - x) - 11 * v) * dt / 4; x += v * dt / 4; }
+      if (Math.abs(to - x) < .2 && Math.abs(v) < 2) { paint(to); return; }
+      paint(x); id = requestAnimationFrame(step);
+    });
+    return function () { cancelAnimationFrame(id); };
+  }
+  function drag(el, start, move, end) {
+    var on = false, sx, sy;
+    el.addEventListener('pointerdown', function (e) { if (e.button) return; on = true; sx = e.clientX; sy = e.clientY; el.setPointerCapture(e.pointerId); start(); });
+    el.addEventListener('pointermove', function (e) { if (on) move(e.clientX - sx, e.clientY - sy); });
+    function up() { if (on) { on = false; end(); } }
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  }
+  function each(name, setup) {
+    all(document, '.rx-' + name).forEach(function (el) { if (el.getAttribute('data-rx')) return; el.setAttribute('data-rx', '1'); setup(el); });
+  }
+  function init() {
+    each('sort', function (box) {
+      var order = all(box, '.rx-row'), S = 42;
+      function lay(skip) { order.forEach(function (r, i) { if (r !== skip) r.style.transform = 'translateY(' + i * S + 'px)'; r.setAttribute('aria-label', r.textContent + '，第 ' + (i + 1) + ' 项，共 ' + order.length + ' 项，按上下键移动'); }); }
+      function moveTo(r, n) { var i = order.indexOf(r); n = clamp(n, 0, order.length - 1); if (n === i) return false; order.splice(i, 1); order.splice(n, 0, r); return true; }
+      order.slice().forEach(function (r) {
+        var y0, y;
+        r.tabIndex = 0; r.setAttribute('role', 'button');
+        r.addEventListener('keydown', function (e) { var d = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0; if (!d) return; e.preventDefault(); if (moveTo(r, order.indexOf(r) + d)) lay(); });
+        drag(r, function () { y0 = y = order.indexOf(r) * S; r.classList.add('rx-held'); },
+          function (dx, dy) { y = clamp(y0 + dy, -12, (order.length - 1) * S + 12); r.style.transform = 'translateY(' + y + 'px) scale(1.05)'; if (moveTo(r, Math.round(y / S))) lay(r); },
+          function () { r.classList.remove('rx-held'); lay(); });
+      });
+      lay();
+    });
+    each('pull', function (box) {
+      var tab = box.querySelector('.rx-tab'), line = box.querySelector('.rx-line'), x = 0, stop = function () {};
+      function paint(v) { x = v; tab.style.transform = 'translateX(' + v + 'px)'; line.style.transform = 'scale(' + (60 + v) / 60 + ',' + clamp(60 / (60 + v), .4, 1.6) + ')'; }
+      function soft(d) { return d < 0 ? -16 * (1 - 1 / (-d / 30 + 1)) : d < 40 ? d : 40 + 46 * (1 - 1 / ((d - 40) / 60 + 1)); }
+      function back() { stop(); stop = spring(x, 0, paint); }
+      drag(tab, function () { stop(); }, function (dx) { paint(soft(dx)); }, back);
+      tab.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 110 : e.key === 'ArrowLeft' ? -60 : 0; if (!d) return; e.preventDefault(); stop(); paint(soft(d)); });
+      tab.addEventListener('keyup', function (e) { if (e.key.indexOf('Arrow') === 0) back(); });
+      tab.addEventListener('blur', function () { if (x) back(); });
+    });
+    each('dim', function (box) {
+      var r = box.querySelector('.rx-range'), sky = box.querySelector('.rx-sky');
+      function paint() {
+        var u = r.value / 100, c = [[11, 21, 48], [62, 88, 178], [171, 193, 242]], k = u < .5 ? 0 : 1, t = (u - k * .5) * 2;
+        sky.style.background = 'rgb(' + c[k].map(function (a, i) { return Math.round(a + (c[k + 1][i] - a) * t); }) + ')';
+      }
+      r.addEventListener('input', paint); paint();
+    });
+    each('drop', function (box) {
+      var tile = box.querySelector('.rx-tile'), slot = box.querySelector('.rx-slot'), placed = false, hot, x0, y0;
+      function target() { return slot.offsetLeft + slot.offsetWidth / 2 - tile.offsetLeft - tile.offsetWidth / 2; }
+      function put(v) { placed = v; slot.classList.remove('rx-lit'); tile.style.transform = v ? 'translate(' + target() + 'px,0)' : ''; tile.setAttribute('aria-label', v ? '图片卡，已放进框，按回车或向左键拿回' : '图片卡，按回车或向右键放进框'); }
+      drag(tile, function () { x0 = placed ? target() : 0; y0 = 0; hot = placed; tile.classList.add('rx-held'); },
+        function (dx, dy) { var x = x0 + dx, y = y0 + dy; hot = Math.hypot(x - target(), y) < 48; slot.classList.toggle('rx-lit', hot); tile.style.transform = 'translate(' + x + 'px,' + y + 'px)'; },
+        function () { tile.classList.remove('rx-held'); put(hot); });
+      tile.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); put(true); } else if (e.key === 'ArrowLeft') { e.preventDefault(); put(false); } });
+      tile.addEventListener('click', function (e) { if (e.detail === 0) put(!placed); });
+      put(false);
+    });
+    each('fav', function (box) {
+      var b = box.querySelector('.rx-btn'), on = false;
+      b.addEventListener('click', function () { on = !on; b.setAttribute('aria-pressed', on); b.textContent = on ? '★ 已收藏' : '☆ 收藏'; });
+    });
+    each('submit', function (box) {
+      var b = box.querySelector('.rx-btn'), busy = false;
+      b.addEventListener('click', function () {
+        if (busy) return; busy = true;
+        b.innerHTML = '<i class="rx-spin" aria-hidden="true"></i>正在提交';
+        setTimeout(function () { b.textContent = '✓ 已提交'; setTimeout(function () { b.textContent = '提交'; busy = false; }, 2000); }, 1700);
+      });
+    });
+    each('hold', function (box) {
+      var b = box.querySelector('.rx-btn'), fill = box.querySelector('.rx-fill'), p = 0, id = 0, done = false;
+      function paint() { fill.style.clipPath = 'inset(0 ' + (100 - p * 100) + '% 0 0 round 20px)'; }
+      function down() {
+        if (done || id) return;
+        var t0 = performance.now() - p * 900;
+        id = requestAnimationFrame(function step(t) {
+          p = clamp((t - t0) / 900, 0, 1); paint();
+          if (p < 1) { id = requestAnimationFrame(step); return; }
+          id = 0; done = true; b.classList.add('rx-gone');
+          setTimeout(function () { b.classList.remove('rx-gone'); p = 0; paint(); done = false; }, 1400);
+        });
+      }
+      function up() { if (!id) return; cancelAnimationFrame(id); id = 0; p = 0; paint(); }
+      b.addEventListener('pointerdown', function (e) { b.setPointerCapture(e.pointerId); down(); });
+      b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('blur', up);
+      b.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) down(); } });
+      b.addEventListener('keyup', up);
+      b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    });
+    each('undo', function (box) {
+      var rows = all(box, '.rx-row'), toast = box.querySelector('.rx-toast'), back = box.querySelector('.rx-back'), S = 40;
+      function lay() { var n = 0; rows.forEach(function (r) { if (!r.classList.contains('rx-out')) r.style.top = n++ * S + 'px'; }); }
+      rows.forEach(function (r) {
+        r.querySelector('.rx-x').addEventListener('click', function (e) { r.classList.add('rx-out'); lay(); toast.classList.add('rx-up'); if (e.detail === 0) back.focus({ preventScroll: true }); });
+      });
+      back.addEventListener('click', function (e) {
+        var gone = rows.filter(function (r) { return r.classList.contains('rx-out'); });
+        gone.forEach(function (r) { r.style.transition = 'none'; r.style.top = rows.indexOf(r) * S + 'px'; void r.offsetWidth; r.style.transition = ''; r.classList.remove('rx-out'); });
+        lay(); toast.classList.remove('rx-up');
+        if (e.detail === 0 && gone[0]) gone[0].querySelector('.rx-x').focus({ preventScroll: true });
+      });
+      lay();
+    });
+    ['panel', 'pop'].forEach(function (name) {
+      each(name, function (box) {
+        var b = box.querySelector('.rx-btn');
+        function set(v) { box.classList.toggle('rx-open', v); b.setAttribute('aria-expanded', v); }
+        b.addEventListener('click', function () { set(!box.classList.contains('rx-open')); });
+        box.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); b.focus(); } });
+      });
+    });
+    each('new', function (box) {
+      var b = box.querySelector('.rx-btn'), added = null;
+      b.addEventListener('click', function () {
+        if (added) { added.remove(); added = null; b.textContent = '添加一条'; return; }
+        added = document.createElement('div'); added.className = 'rx-row rx-enter'; added.textContent = '周日读书会';
+        box.insertBefore(added, b); b.textContent = '撤回这条';
+      });
+    });
+    each('skeleton', function (box) {
+      var card = box.querySelector('.rx-card'), t = 0;
+      function load() {
+        clearTimeout(t); card.classList.remove('rx-done'); card.classList.add('rx-loading'); card.setAttribute('aria-busy', 'true');
+        t = setTimeout(function () { card.classList.remove('rx-loading'); card.classList.add('rx-done'); card.removeAttribute('aria-busy'); }, 900);
+      }
+      box.querySelector('.rx-btn').addEventListener('click', load); load();
+    });
+  }
+  init();
+})();
+</script>

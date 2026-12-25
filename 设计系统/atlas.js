@@ -111,14 +111,14 @@
     if (key === shown) return; shown = key;
     const fill = () => {
       if (!k) { body.innerHTML = `<div class="ux28-meta">${IDS.length} 颗星 · ${CODES.length} 个星团</div><h2>知识星图</h2>
-        <p class="ux28-q">每个星团是一个领域，每颗星是一个概念，航线连起相关的概念。滚轮拉近能看到每颗星的名字；指到一颗星看它是什么；点它，跃迁过去看清每条航线。</p>
+        <p class="ux28-q">每个星团是一个领域，每颗星是一个概念，连线连起相关的概念。滚轮拉近能看到每颗星的名字；指到一颗星看它是什么；点它，就能看清它的每条连线。</p>
         <p class="ux28-hint">星越亮，连着的概念越多；空心星是编写中。</p>`; return; }
       const n = N[k], rel = [...nb[k].keys()].sort();
       let route = '';
       if (sel && hotRel) { const rr = nb[sel].get(hotRel), [a, b] = rr.from === sel ? [sel, hotRel] : [hotRel, sel];
-        route = `<div class="ux28-route"><b>航线：${esc(N[a].title)} → ${esc(N[b].title)}</b>${esc(rr.why)}</div>`; }
+        route = `<div class="ux28-route"><b>连线：${esc(N[a].title)} → ${esc(N[b].title)}</b>${esc(rr.why)}</div>`; }
       body.innerHTML = `<div class="ux28-meta">${k} · ${esc(n.area)} · ${n.status === 'pub' ? '已上线' : '编写中'}${sel === k ? ' · 已锁定' : ''}</div><h2>${esc(n.title)}</h2><p class="ux28-q">${esc(n.q)}</p>${route}
-        <div class="ux28-rel">${rel.length ? `${rel.length} 条航线${sel === k ? '：指到亮起的星看原因' : ' · 点击跃迁过去'}<ul>${rel.slice(0, 9).map(x => `<li>${esc(N[x].title)}</li>`).join('')}${rel.length > 9 ? `<li>…共 ${rel.length} 个</li>` : ''}</ul>` : '暂无航线'}</div>
+        <div class="ux28-rel">${rel.length ? `${rel.length} 条连线${sel === k ? '：指到亮起的星看原因' : ' · 点一下点开'}<ul>${rel.slice(0, 9).map(x => `<li>${esc(N[x].title)}</li>`).join('')}${rel.length > 9 ? `<li>…共 ${rel.length} 个</li>` : ''}</ul>` : '暂无连线'}</div>
         <a class="ux28-go" href="${SITE + n.url}">${n.status === 'pub' ? '阅读这篇' : '看领域提纲'}<span class="ux28-a" aria-hidden="true">→</span></a>${sel === k ? '<p class="ux28-hint">Esc 或点空白处返回星系</p>' : ''}`;
     };
     if (RM) return fill();
@@ -338,7 +338,7 @@
   let kb = null;
   const DIRS = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
   const describe = k => { const n = N[k], rr = sel && k !== sel && nb[sel].get(k);
-    return `${n.title}，${n.area}，${n.status === 'pub' ? '已上线' : '编写中'}，${deg(k)} 条航线${k === sel ? '，已锁定，回车打开' : ''}${rr ? `。航线原因：${rr.why}` : ''}`; };
+    return `${n.title}，${n.area}，${n.status === 'pub' ? '已上线' : '编写中'}，${deg(k)} 条连线${k === sel ? '，已锁定，回车打开' : ''}${rr ? `。连线原因：${rr.why}` : ''}`; };
   sky.addEventListener('keydown', e => {
     if (e.target !== sky || e.defaultPrevented) return;
     ptr = null; sky.classList.remove('ux28-has-ptr');
@@ -358,7 +358,7 @@
       hot = kb; hotT0 = performance.now(); if (sel) hotRel = kb !== sel && nb[sel].has(kb) ? kb : null; card(); say(describe(kb));
     } else if (e.key === 'Enter' || e.key === ' ') {
       if (!kb) return; e.preventDefault();
-      if (kb === sel) location.href = SITE + N[kb].url; else { jump(kb); say(`已跃迁到 ${N[kb].title}，${deg(kb)} 条航线。锁定后左右键依次切换相关星，回车打开`); }
+      if (kb === sel) location.href = SITE + N[kb].url; else { jump(kb); say(`已点开 ${N[kb].title}，${deg(kb)} 条连线。锁定后左右键依次切换相关星，回车打开`); }
     } else if (e.key === '+' || e.key === '=' || e.key === '-') {
       e.preventDefault(); tgt.dist = clamp(tgt.dist * (e.key === '-' ? 1.25 : .8), DMIN, DMAX);
     }
@@ -370,7 +370,7 @@
 
   // ---- 文字版：读屏与手机用；点一项 = 跃迁过去 ----
   const list = document.getElementById('list');
-  list.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b || !hasNode(b.dataset.k)) return; kb = b.dataset.k; ptr = null; hot = null; hotRel = null; sky.classList.remove('ux28-has-ptr'); jump(kb); sky.scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' }); sky.focus({ preventScroll: true }); say(`已跃迁到 ${N[kb].title}`); });
+  list.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b || !hasNode(b.dataset.k)) return; kb = b.dataset.k; ptr = null; hot = null; hotRel = null; sky.classList.remove('ux28-has-ptr'); jump(kb); sky.scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' }); sky.focus({ preventScroll: true }); say(`已点开 ${N[kb].title}`); });
   const syncList = () => list.querySelectorAll('[data-k]').forEach(b => b.toggleAttribute('aria-current', b.dataset.k === sel));
   if (matchMedia('(max-width: 859px)').matches) document.getElementById('all').open = true;
 
@@ -381,6 +381,19 @@
     RM = reduce.matches || /nomotion/.test(location.search);
     if (RM) { spin = 0; snapCamera(); moveStars(0); draw(); }
   });
+  // 从首页“拧开”过来：一次性标记，读完即清
+  const arrive = () => {
+    let flag = null;
+    try { flag = sessionStorage.getItem('unscrew-dive'); sessionStorage.removeItem('unscrew-dive'); } catch (e) {}
+    if (!flag) return;
+    const root = document.documentElement;
+    root.classList.add('un-arrive');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      root.classList.add('is-in');
+      document.querySelector('.kn-tabs')?.focus({ preventScroll: true });
+    }));
+  };
+  if (document.prerendering) document.addEventListener('prerenderingchange', arrive, { once: true }); else arrive();
   const focusId = new URLSearchParams(location.search).get('focus');
   if (focusId && hasNode(focusId)) { kb = focusId; jump(focusId); say(describe(focusId)); }
 

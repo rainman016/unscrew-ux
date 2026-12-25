@@ -77,15 +77,15 @@
   function route(url) {
     const u = new URL(url, location.href), file = u.pathname.split('/').pop();
     const area = /^area-(\d\d)\.html$/.exec(file), article = /^(\d\d-\d\d)\.html$/.exec(file);
-    if (area) return { kind: 'area', area: area[1], branch: 1, rank: +area[1], depth: 1 };
-    if (article) return { kind: 'article', id: article[1], area: article[1].slice(0,2), branch: 1, depth: 2 };
-    const branch = ['path.html', 'library.html', 'atlas.html', 'lab.html', 'resources.html'].indexOf(file);
-    return { kind: file === 'index.html' ? 'home' : file === 'fitts.html' ? 'demo' : 'root', branch: branch < 0 ? (file === 'fitts.html' ? 3 : 0) : branch, depth: file === 'fitts.html' ? 2 : 0 };
+    if (area) return { kind: 'area', area: area[1], branch: 0, rank: +area[1], depth: 1 };
+    if (article) return { kind: 'article', id: article[1], area: article[1].slice(0,2), branch: 0, depth: 2 };
+    // 顺序照眼前的顶栏与页签：首页｜总览 星图 学习路径 参考资料｜动手试；领域页、知识页算在总览名下
+    const order = ['library.html', 'atlas.html', 'path.html', 'resources.html', 'lab.html'], branch = order.indexOf(file);
+    return { kind: file === 'index.html' ? 'home' : file === 'fitts.html' ? 'demo' : 'root', branch: file === 'index.html' ? -1 : branch < 0 ? (file === 'fitts.html' ? order.indexOf('lab.html') : 0) : branch, depth: file === 'fitts.html' ? 2 : 0 };
   }
   function classify(to, link) {
     const from = location.href, a = route(from), b = route(to);
     const tx = { from, to, mode: 'drill', area: b.area || a.area, id: b.id || a.id, sourceScroll: scrollY };
-    if (link?.closest('[data-mini-demo]') && b.kind === 'article') return { ...tx, mode:'knob' };
     if (link?.id === 'capLink' && b.kind === 'article') return { ...tx, mode: 'hero' };
     if (link?.closest('.pillnav') || (a.kind === 'area' && b.kind === 'area')) return { ...tx, mode: 'peer', slide: Math.sign(a.kind === 'area' && b.kind === 'area' ? b.rank-a.rank : b.branch-a.branch) || 1 };
     if (b.kind === 'home' || b.depth < a.depth) return { ...tx, mode: 'back', back: true };
@@ -133,10 +133,6 @@
       }
     } else if (tx.mode === 'article' || tx.mode === 'cross') {
       name(outgoing && document.querySelector('[data-journey-origin]') ? '[data-journey-origin]' : `[data-article-title="${tx.id}"]`, 'rux-article-title');
-    } else if (tx.mode === 'knob') {
-      const mini = document.querySelector(`[data-mini-demo] a[href*="${tx.id}"]`)?.closest('[data-mini-demo]');
-      assign(mini?.querySelector('[data-knob]') || document.querySelector('#demo [data-knob]'), 'rux-demo-knob');
-      name(`[data-article-title="${tx.id}"]`, 'rux-article-title');
     } else if (tx.mode === 'hero') {
       root.dataset.journeyFreeze = 'true';
       document.querySelectorAll('[data-fragment]').forEach(el => assign(el, 'rux-fragment-' + el.dataset.fragment));
@@ -155,6 +151,8 @@
     }, () => { clear(); root.dataset.journeyPhase = 'skipped'; }).catch(() => {});
   }
   addEventListener('pageswap', e => {
+    // 首页“拧开”落星图：自己铺深色过渡，不做页间滑动
+    if (read('unscrew-dive')) { quiet(e.viewTransition)?.skipTransition(); write('rux:transition', null); return; }
     const to = e.activation?.entry?.url, tx = to ? infer(to, e.activation) : null;
     write('rux:transition', tx);
     if (tx && !tx.back) write('rux:arrival', tx);
@@ -164,7 +162,9 @@
     const tx = read('rux:transition');
     if (!tx || !samePage(tx.to, location.href)) { quiet(e.viewTransition)?.skipTransition(); return; }
     mountFigure();
-    if (tx.back && Number.isFinite(tx.sourceScroll)) scrollTo({ top: tx.sourceScroll, behavior: 'instant' });
+    // 从首页盖子走的那一趟，回不回原位置由盖子脚本决定（点“首页”要落在页顶）
+    const byLid = tx.sourceFocus === 'un-knob' || window.ruxLidBack; window.ruxLidBack = false;
+    if (!byLid && tx.back && Number.isFinite(tx.sourceScroll)) scrollTo({ top: tx.sourceScroll, behavior: 'instant' });
     prepare(tx, e.viewTransition, false);
     write('rux:transition', null);
   });
@@ -261,7 +261,7 @@
     };
     links.forEach((a,i) => a.addEventListener('click',e => {
       if(e.button!==0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
-      e.preventDefault(); const top=Math.max(0,Math.min(sections[i].getBoundingClientRect().top+scrollY-offset(),root.scrollHeight-innerHeight));
+      e.preventDefault(); const top=Math.max(0,Math.min(sections[i].getBoundingClientRect().top+scrollY-(sections[i].hasAttribute('data-flush')?0:offset()),root.scrollHeight-innerHeight));
       pending={top,section:sections[i]}; history.replaceState(history.state,'',a.hash); scrollTo({top,behavior:reduced()?'instant':'smooth'}); update();
     }));
     addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(update);},{passive:true});

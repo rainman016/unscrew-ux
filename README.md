@@ -1,11 +1,11 @@
 <h1 align="center">Unscrew UX（拧开 UX）</h1>
 
-<p align="center">可以拆开看的设计原理：一个开源的中文 UI / UX 知识网站。目前是<b>预览版</b>。</p>
+<p align="center">可以拆开看的设计原理：一个开源的界面设计知识库（中文，UI / UX）。目前是<b>预览版</b>。</p>
 
 <p align="center"><b>在线阅读：<a href="https://rainman016.github.io/unscrew-ux/">https://rainman016.github.io/unscrew-ux/</a></b></p>
 
 <p align="center">
-  <a href="https://rainman016.github.io/unscrew-ux/"><img src="docs/images/home.webp" width="100%" alt="首页开场：标题“好设计，拆开看。”，周围散落着一张活动卡片拆出的碎片"></a>
+  <a href="https://rainman016.github.io/unscrew-ux/"><img src="docs/images/home.webp" width="100%" alt="首页开场：标题“界面设计知识库”，周围散落着一张活动卡片拆出的碎片"></a>
 </p>
 
 ## 看一看
@@ -27,8 +27,8 @@
       <br><b>知识页</b><br>先给核心结论，再展开机制、做法和适用条件。
     </td>
     <td width="50%" valign="top">
-      <a href="https://rainman016.github.io/unscrew-ux/fitts.html"><img src="docs/images/lab.webp" width="100%" alt="Lab 演示：调节距离和目标宽度，观察指向难度指数的变化"></a>
-      <br><b>Lab 演示</b><br>改变距离和宽度，看指向难度怎样变化。
+      <a href="https://rainman016.github.io/unscrew-ux/lab.html"><img src="docs/images/lab.webp" width="100%" alt="动手试页：页头的‘复制全部代码’按钮和‘拖一拖’一组动效卡片"></a>
+      <br><b>动手试</b><br>12 个演示设计原理的小动效，可以拖、按、移上去看；代码能一键全部复制（外观比页面简单）。
     </td>
   </tr>
   <tr>
@@ -37,8 +37,8 @@
       <br><b>知识星图</b><br>每篇知识是一颗星，顺着相互关系找下一篇。
     </td>
     <td width="50%" valign="top">
-      <a href="https://rainman016.github.io/unscrew-ux/resources.html"><img src="docs/images/resources.webp" width="100%" alt="参考资源页：按证据类型分组的来源列表，左侧有一滴蓝色水银标记当前条目"></a>
-      <br><b>参考资源</b><br>各篇引用的来源汇总在一页，能回到引用它的知识页。
+      <a href="https://rainman016.github.io/unscrew-ux/resources.html"><img src="docs/images/resources.webp" width="100%" alt="参考资料页：按证据类型分组的来源列表，左侧有一滴蓝色水银标记当前条目"></a>
+      <br><b>参考资料</b><br>各篇引用的来源汇总在一页，能回到引用它的知识页。
     </td>
   </tr>
 </table>
@@ -51,9 +51,9 @@
 
 ## 内容和特色
 
-- **46 篇中文知识页，分八个领域**：知识地图、视觉设计基础、交互设计基础、UX 与可用性、信息架构与流程、设计模式与规范、研究与验证、参考资源。
+- **46 篇中文知识页，分八个领域**：知识地图、视觉设计基础、交互设计基础、UX 与可用性、信息架构与流程、设计模式与规范、研究与验证、索引与书单。
 - **写清依据和边界**：每篇都写明来源、证据类型和适用条件，大部分带“速览”。
-- **动手看原理**：首页开场点几下，看设计原理怎样把碎片组成界面；视觉层级、Gestalt、Fitts 定律配有可以动手调的演示。
+- **动手看原理**：首页开场点几下，看设计原理怎样把碎片组成界面；视觉层级、Gestalt、Fitts 定律配有可以动手调的演示；动手试页有 12 个交互小动效。
 - **几种找内容的方式**：七天入门路径、知识库、知识星图，或按 `/` 直接搜索。
 - **结构简单**：正文是 Markdown，网页由 Python 脚本生成，只用标准库。
 
@@ -91,7 +91,7 @@ python 设计系统/校验原型.py
 1. 本站用 Umami 云端服务统计访问和点击。它用访客 IP、浏览器信息和一个定期更换（默认每月）的随机值算出匿名编号来区分访客。统计记录里不保存 IP；Umami 及其服务商的运行和安全日志可能记录 IP。
 2. 收集：访问的页面、来源网站、浏览器和设备类型、屏幕尺寸、语言、大致地区，以及页面上的点击（首页入口、领域和文章、翻页与站内跳转、外链的网站域名、打开搜索和点开的结果、演示操作、是否滚到文末）。
 3. 不使用 Cookie；不收集搜索框里输入的字、姓名、账号和鼠标轨迹。
-4. 字体从 Google Fonts 加载，访问时 Google 会看到你的 IP。读过哪些页、显示偏好和返回位置只保存在你自己的浏览器里，不上传。
+4. 字体从 Google Fonts 加载，访问时 Google 会看到你的 IP。读过哪些页、看过的提示和过场、显示偏好和返回位置只保存在你自己的浏览器里，不上传。
 5. 内容由 AI 辅助起草，经人工审核。
 
 统计数据按免费档保留 6 个月。装了广告拦截插件时统计脚本可能被拦，不影响使用网站。

@@ -38,8 +38,8 @@
 
     const click = event => {
       let el;
-      /* E1 首页入口（点小旋钮打开演示时走的是 .mini-open 的 click） */
-      for (const [selector, item] of [['.door-cta', 'start'], ['.scroll-cue', 'scroll-cue'], ['.mini-open', 'demo-card'], ['#capLink', 'cap-link']]) {
+      /* E1 首页入口 */
+      for (const [selector, item] of [['.door-cta', 'start'], ['.scroll-cue', 'scroll-cue'], ['#capLink', 'cap-link']]) {
         if (hit(event, selector)) send('e1-home-entry', { item });
       }
       /* E2 首页领域卡 */
@@ -78,7 +78,6 @@
       if (hit(event, '#dplay')) demo('spin', 'spin');
       if (hit(event, '[data-continue]')) demo('continue', 'continue');
       if (hit(event, '[data-reset-progress]')) demo('reset', 'reset');
-      if (page === 'lab' && (el = hit(event, 'a.demo-card'))) demo(file(el.pathname), 'open');
     };
     on('click', click);
 
@@ -105,7 +104,7 @@
     const adjust = event => {
       const el = hit(event, CONTROL);
       if (!el || !touched.has(el)) return;
-      const name = el.id || el.dataset.h || el.dataset.g || el.dataset.f || el.closest('[data-mini-demo]')?.dataset.miniDemo || 'control';
+      const name = el.id || el.dataset.h || el.dataset.g || el.dataset.f || 'control';
       if (counted.has(name)) return;
       counted.add(name);
       demo(name, 'adjust');
