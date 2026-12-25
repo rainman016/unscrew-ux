@@ -23,7 +23,7 @@ ROOT = RUX.parent
 OUT = ROOT / '原型'
 (OUT / 'library').mkdir(parents=True, exist_ok=True)
 
-ASSET = {n: (RUX / n).read_text(encoding='utf-8') for n in ['tokens.css', 'rux.css', 'site.css', 'demos.js', 'site.js', 'journey.js', 'track.js', 'home-interactions.js', 'backdrop-home.js', 'backdrop-pages.js', 'backdrop-lab.js', 'backdrop-resources.js', 'cursor.js', 'atlas.js', 'library.js', 'backdrop-library.js', 'glance.js', '示例/lab.js']}
+ASSET = {n: (RUX / n).read_text(encoding='utf-8') for n in ['tokens.css', 'rux.css', 'site.css', 'demos.js', 'site.js', 'journey.js', 'track.js', 'home-interactions.js', 'backdrop-home.js', 'backdrop-pages.js', 'backdrop-resources.js', 'cursor.js', 'atlas.js', 'library.js', 'backdrop-library.js', 'glance.js', 'guide.js', 'unscrew.js', '示例/lab.js', 'fx.css', 'fx.html', 'fx.js', 'fx-copy.html']}
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;700'
          '&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">')
@@ -32,14 +32,14 @@ SITE_CONFIG = json.loads((RUX / '站点配置.json').read_text(encoding='utf-8')
 STATS = ('<script defer src="{umami_src}" data-website-id="{umami_website_id}" data-domains="{umami_domain}"'
          ' data-exclude-search="true" data-exclude-hash="true"></script>').format(
              **{k: html.escape(v, quote=True) for k, v in SITE_CONFIG.items()})
-FOOTER = ('<footer class="footer"><span>Unscrew UX · 开源 UI/UX 知识库 · 代码 MIT · 内容 CC BY 4.0</span>'
+FOOTER = ('<footer class="footer"><span>Unscrew UX · 开源界面设计知识库 · 代码 MIT · 内容 CC BY 4.0</span>'
           f'<span>预览版 · <a href="{html.escape(SITE_CONFIG["repo_url"], quote=True)}#隐私说明" target="_blank" rel="noopener">统计说明</a></span>'
           '<span class="footer-privacy">本站用 Umami 匿名统计访问和点击，不使用 Cookie，不记录姓名、账号等身份信息。</span></footer>')
 AREAS = {
     '00': ('知识地图', '概念关系与学习顺序'), '01': ('视觉设计基础', '层级、排版、色彩、网格、间距与 Gestalt'),
     '02': ('交互设计基础', 'Fitts、Hick、可供性、反馈、状态与动效'), '03': ('UX 与可用性', '十大原则、认知负荷、一致性与可访问性'),
     '04': ('信息架构与流程', '分类命名、导航、用户流程'), '05': ('设计模式与规范', '设计系统、组件、表单与反馈模式'),
-    '06': ('研究与验证', '访谈、可用性测试、证据判断'), '07': ('参考资源', '规范、论文、书籍索引'),
+    '06': ('研究与验证', '访谈、可用性测试、证据判断'), '07': ('索引与书单', '规范、论文、书籍索引'),
 }
 
 # ---------------------------------------------------------------- 读取清单与页名
@@ -275,17 +275,16 @@ def source_entry(x):
             f'<div class="source-bibliography">{bibliography}</div></div>'
             f'<p class="source-type">证据类型：{html.escape(x["type"])}</p>'
             f'<p class="source-check">{html.escape(x["verification"])}{date}</p>{access}'
-            f'<div class="source-links">{original}<a href="../resources.html#{slug(x)}">在资源页查看</a></div></div>')
+            f'<div class="source-links">{original}<a href="../resources.html#{slug(x)}">在参考资料页查看</a></div></div>')
 
 
 # ---------------------------------------------------------------- 页面外壳
-def nav(base, current):
-    items = [('path.html', '学习路径'), ('library.html', '知识库'), ('atlas.html', '星图'),
-             ('lab.html', 'Lab'), ('resources.html', '资源')]
+def nav(base, current, help_key=False):
+    items = [('index.html', '首页'), ('library.html', '知识库'), ('lab.html', '动手试')]
     links = ''.join(f'<a href="{base}{u}"{" aria-current=\"page\"" if current == t else ""}>{t}</a>' for u, t in items)
     return (f'<header class="topnav"><a class="logo" href="{base}index.html" aria-label="Unscrew UX"><i aria-hidden="true"></i><span class="logo-wordmark">Unscrew UX</span></a>'
             f'<nav class="pillnav" aria-label="主导航">{links}</nav>'
-            f'<button class="search-key" type="button"><kbd>/</kbd>搜索知识</button></header>')
+            f'<div class="top-tools">{HELP_KEY if help_key else ""}<button class="search-key" type="button"><kbd>/</kbd>搜索知识</button></div></header>')
 
 CURSOR_HTML = '''<div class="cross h" id="crossH" aria-hidden="true"></div>
 <div class="cross v" id="crossV" aria-hidden="true"></div>
@@ -293,9 +292,17 @@ CURSOR_HTML = '''<div class="cross h" id="crossH" aria-hidden="true"></div>
 <div class="cur" id="curDot" aria-hidden="true"><div class="cur-dot"></div></div>
 <div class="cur" id="curTip" aria-hidden="true"><div class="cur-tip" id="tip">点击 · 接近</div></div>'''
 
+HELP_KEY = '<button class="help-key" type="button" aria-label="显示本页提示" aria-pressed="false">?</button>'
+TABS = [('library', '总览'), ('atlas', '星图'), ('path', '学习路径'), ('resources', '参考资料')]
+
+
+def tabs(current):
+    links = ''.join(f'<a href="{key}.html" data-tab="{key}"{' aria-current="page"' if key == current else ''}>{text}</a>' for key, text in TABS)
+    return f'<nav class="kn-tabs" aria-label="知识库的四种看法" tabindex="-1">{links}<i class="kn-mark" aria-hidden="true"></i></nav>'
+
+
 # UX44 Lab 与资源页的背景层：节点放在 body 开头，脚本装在 site.js 之后，只装这两页
 BACKDROP_NODES = {
-    'lab': '<canvas class="ux44-field" id="ux44-field" aria-hidden="true"></canvas>\n',
     'resources': '<div class="ux44-res" id="ux44-res" aria-hidden="true" hidden><div class="ux44-tint"></div><div class="ux44-clip"><div class="ux44-rail"></div><canvas class="ux44-drop"></canvas></div></div>\n',
 }
 
@@ -316,12 +323,12 @@ def page(title, body, base, current='', data=None, demos=False, body_class='', e
 <script>{ASSET["journey.js"]}</script>
 </head>
 <body{f' class="{html.escape(body_class, quote=True)}"' if body_class else ""}>
-{BACKDROP_NODES.get(backdrop, '')}{nav(base, current)}
+{BACKDROP_NODES.get(backdrop, '')}{nav(base, current, 'RUX_GUIDE' in data)}
 {body}
 {FOOTER}
 <script>window.RUX_BASE={json.dumps(base)};{js}</script>
 {"<script>" + ASSET["demos.js"] + "</script>" if demos else ""}{''.join('<script>' + ASSET[name] + '</script>' for name in extra_js)}
-<script>{ASSET["site.js"]}</script>{backdrop_js}
+<script>{ASSET["site.js"]}</script>{"<script>" + ASSET["guide.js"] + "</script>" if "RUX_GUIDE" in data else ""}{backdrop_js}
 {"<script>" + ASSET["atlas.js"] + "</script>" if body_class == "is-space" else ""}{"<script>" + ASSET["library.js"] + "</script><script>" + ASSET["backdrop-library.js"] + "</script>" if body_class == "is-library" else ""}{CURSOR_HTML if cursor else ""}
 {"<script>" + ASSET["cursor.js"] + "</script>" if cursor else ""}
 <script>{ASSET["track.js"]}</script>
@@ -739,11 +746,13 @@ def main():
     if path_source is None:
         raise SystemExit('学习路径生成失败：内容/ 中未找到 00-03')
     try:
-        plan, path_intro = parse_learning_path(path_source)
+        plan, _ = parse_learning_path(path_source)
     except ValueError as error:
         raise SystemExit(f'学习路径解析失败：{error}') from error
 
     all_sources, reasons, index, library_cards = [], {}, [], []
+    order = list(dict.fromkeys(r['id'] for day in plan for r in day['required'] if topics[r['id']]['status'] == 'pub'))
+    guide = lambda name: {'RUX_GUIDE': {'page': name, 'order': order if name == 'library' else []}}
     for fm, secs in published:
         out, toc = build_article(fm, secs, topics, all_sources, reasons)
         (OUT / 'library' / f'{fm["id"]}.html').write_text(out, encoding='utf-8', newline='\n')
@@ -812,11 +821,12 @@ def main():
     library_data = {**data, 'RUX_LIBRARY': {'cards': library_cards,
                     'wip': sum(t['status'] != 'pub' for t in topics.values()),
                     'areas': [[code, name] for code, (name, _) in AREAS.items()]}}
-    body = '''<div id="ux44-water" aria-hidden="true" hidden><canvas></canvas></div><div class="ux44-number" aria-hidden="true"><span class="is-on"></span><span></span></div>
+    body = f'''<div id="ux44-water" aria-hidden="true" hidden><canvas></canvas></div><div class="ux44-number" aria-hidden="true"><span class="is-on"></span><span></span></div>
 <span class="ux44-domain" aria-hidden="true"></span>
-<div class="ux29-head"><div class="ux29-heading"><span class="eyebrow">LIBRARY</span><h1>知识库</h1></div><div class="ux29-actions">  <div class="seg" role="group" aria-label="布局"><span class="blk" aria-hidden="true"></span>
+<div class="ux29-head"><div class="kn-head"><div class="kn-row">{tabs('library')}<a class="nav-link kn-first" href="path.html"><span data-first-label>第一次来？从头开始读</span><span class="arrow fwd" aria-hidden="true">→</span></a></div>
+<h1 class="sr-only">知识库总览</h1><p class="page-line">每篇一句结论，排在一起就是总览。</p><div class="kn-tipslot"></div></div><div class="ux29-actions">  <div class="seg" role="group" aria-label="布局"><span class="blk" aria-hidden="true"></span>
     <button type="button" data-mode="queue" aria-pressed="true">队列</button><button type="button" data-mode="strip" aria-pressed="false">卡带</button><button type="button" data-mode="grid" aria-pressed="false">网格</button></div>
-  <button type="button" class="play" id="play"><span class="lbl">▶ 播放演示</span><span class="bar" aria-hidden="true"></span></button>
+  <button type="button" class="play" id="play"><span class="lbl">▶ 自动翻看</span><span class="bar" aria-hidden="true"></span></button>
 </div></div>
 <main class="main" id="main">
   <h2 class="gtitle" id="gtitle" aria-hidden="true"></h2>
@@ -828,7 +838,6 @@ def main():
     <div class="dstage" id="dstage">
       <div class="dh"><b>演示</b><span>扭结演示</span></div>
       <svg id="knotSvg" viewBox="0 0 600 450" aria-hidden="true"></svg>
-      <p class="ph late">占位：这里用二维线描代替三维扭结</p>
       <button type="button" class="nav-link x late" id="dclose" aria-label="关闭演示">×</button>
       <button type="button" class="nav-link dplay late" id="dplay" hidden>▶ 播放旋转</button>
     </div>
@@ -852,7 +861,7 @@ def main():
 <div class="ux44-meter ux44-meter-fallback" aria-hidden="true" hidden><i class="ux44-meter-track"><i class="ux44-meter-fill"></i></i></div>
 <span class="ux44-count" aria-hidden="true" hidden></span>
 '''
-    (OUT / 'library.html').write_text(page('知识库 · Unscrew UX', body, '', '知识库', library_data, body_class='is-library'), encoding='utf-8', newline='\n')
+    (OUT / 'library.html').write_text(page('知识库 · Unscrew UX', body, '', '知识库', {**library_data, **guide('library')}, body_class='is-library'), encoding='utf-8', newline='\n')
 
     # 学习路径：主题、清单、复读和自查均来自 00-03 正文。
     def path_reading(reading, required):
@@ -873,11 +882,21 @@ def main():
         days += f'''<li class="day glass"><span class="d">{day['day']}</span><div class="day-body"><h3>{html.escape(day['title'])}</h3>
 <p class="day-lead">{html.escape(day['lead'])}</p><h4>必读</h4><ol>{required}</ol>{extension}
 <div class="path-selfcheck"><h4>读完自查</h4><p>{html.escape(day['question'])}</p></div></div></li>'''
-    body = f'''<main class="page"><div class="page-head"><span class="eyebrow">LEARNING PATH</span><h1>七天入门路径</h1>
-<p>{html.escape(path_intro)}读过的会自动打勾（只记录在你自己的浏览器里）。</p></div>
+    # 七天之后：路径页没列的已发布篇目按领域列出；不带 data-id，不进“已读”计数
+    listed = {r['id'] for day in plan for r in day['required'] + day['extension']}
+    rest = [t for t in topics.values() if t['status'] == 'pub' and t['id'] not in listed]
+    after = ''
+    if rest:
+        groups_html = ''.join(
+            f'<h4>{AREAS[code][0]}</h4><ol>' + ''.join(path_reading({'id': t['id'], 'title': t['title'], 'reread': False}, False) for t in rest if t['area'] == code) + '</ol>'
+            for code in AREAS if any(t['area'] == code for t in rest))
+        after = (f'<div class="day glass day-after"><span class="d">之后</span><div class="day-body"><h3>七天之后 · {len(rest)} 篇</h3>'
+                 f'<p class="day-lead">不用按顺序读，遇到问题再查。</p>{groups_html}</div></div>')
+    body = f'''<main class="page"><div class="kn-above">{tabs('path')}</div><div class="page-head"><span class="eyebrow">LEARNING PATH</span><h1>七天入门路径</h1>
+<p>照这个顺序读就行，读过会打勾（只记在你的浏览器里）。</p></div>
 <div class="path-progress glass"><span>已读</span><div class="bar"><i data-progress-bar></i></div><b data-progress-label>0 / 0</b><a class="btn primary small" data-continue href="#">开始</a><button class="btn secondary small" type="button" data-reset-progress>清空进度</button></div>
-<ol class="days" data-path>{days}</ol></main>'''
-    (OUT / 'path.html').write_text(page('学习路径 · Unscrew UX', body, '', '学习路径', data), encoding='utf-8', newline='\n')
+<ol class="days" data-path>{days}</ol>{after}</main>'''
+    (OUT / 'path.html').write_text(page('学习路径 · Unscrew UX', body, '', '知识库', {**data, **guide('path')}), encoding='utf-8', newline='\n')
 
     # UX28 知识星图（graph 的生成逻辑保持不变）
     graph = {'nodes': {}, 'edges': {}}
@@ -908,23 +927,22 @@ def main():
                 continue
             node = graph['nodes'][pid]
             related = list(neighbours[pid])
-            detail = ('' if node['status'] == 'pub' else '编写中 · ') + f'{len(related)} 条航线'
+            detail = ('' if node['status'] == 'pub' else '编写中 · ') + f'{len(related)} 条连线'
             if related:
                 detail += '：' + '、'.join(graph['nodes'][other]['title'] for other in related[:4]) + (' 等' if len(related) > 4 else '')
             rows.append(f'<li><button type="button" data-k="{pid}">{html.escape(node["title"])}<small>{html.escape(detail)}</small></button></li>')
         star_sections.append(f'<section><h3><span>{code}</span>{html.escape(area_name)}</h3><ul>{"".join(rows)}</ul></section>')
     body = f'''<main>
-<header class="ux28-top"><span class="ux28-eb">KNOWLEDGE ATLAS</span><h1>知识星图</h1>
-<span class="ux28-tip">滚轮拉近拉远 · 拖动旋转 · 指到星看卡片 · 点击跃迁过去 · Esc 返回</span></header>
+<header class="ux28-top"><div>{tabs('atlas')}<h1 class="sr-only">知识星图</h1><p class="page-line">每篇写下和谁有关、为什么，连起来就是星图。</p></div></header>
 <div class="ux28-sky" id="sky" tabindex="0" role="group" aria-roledescription="星系图" aria-label="知识星图：{len(AREAS)} 个星团，{len(graph['nodes'])} 颗星" aria-describedby="skyHelp">
 <canvas aria-hidden="true"></canvas><div class="ux28-dot" id="dot" aria-hidden="true"></div>
 <div class="ux28-hud" aria-hidden="true">视野 <b id="hudName">全星系</b><span class="ux28-bar"><i id="hudDot"></i></span></div>
 <aside class="ux28-card" id="card"><div class="ux28-body"></div></aside>
-<p id="skyHelp" class="ux28-sr-only">方向键在星之间移动，回车跃迁过去，锁定后左右键依次切换相关星，再按回车打开这篇，Esc 返回，加号减号拉近拉远。下方文字版列出全部星与航线。</p>
+<p id="skyHelp" class="ux28-sr-only">方向键在星之间移动，回车点开，锁定后左右键依次切换相关星，再按回车打开这篇，Esc 返回，加号减号拉近拉远。下方文字版列出全部星与连线。</p>
 <p id="sr" class="ux28-sr-only" aria-live="polite" aria-atomic="true"></p></div>
 <details class="ux28-all" id="all"><summary>文字版：按星团列出全部 {len(graph['nodes'])} 颗星</summary><div class="ux28-list" id="list">{"".join(star_sections)}</div></details>
 </main>'''
-    (OUT / 'atlas.html').write_text(page('知识星图 · Unscrew UX', body, '', '星图', {**data, 'RUX_GRAPH': graph}, body_class='is-space'), encoding='utf-8', newline='\n')
+    (OUT / 'atlas.html').write_text(page('知识星图 · Unscrew UX', body, '', '知识库', {**data, 'RUX_GRAPH': graph, **guide('atlas')}, body_class='is-space'), encoding='utf-8', newline='\n')
 
     # 资源页
     groups = {}
@@ -934,17 +952,20 @@ def main():
         e = g.setdefault(key, {'x': x, 'used': []})
         e['used'].append((pid, title, x['id']))
     desc = {'研究': '原始研究与研究综述', '规范': '官方标准与平台规范', '启发式': '专业机构总结的经验法则', '经验': '从业者的个人经验', '其他': ''}
-    secs = ''
+    secs, chips = '', []
+    anchors = {'研究': 'res-research', '规范': 'res-standard', '启发式': 'res-heuristic', '经验': 'res-experience', '其他': 'res-other'}
     for gname in ['研究', '规范', '启发式', '经验', '其他']:
         if gname not in groups:
             continue
         items = ''.join(f'<div class="res-item glass" id="{k}">{e["x"]["html"]}<div class="used">被引用于：' +
                         ''.join(f'<a href="library/{p}.html#src-{sid}">{p} {t}（{sid}）</a>' for p, t, sid in e['used']) + '</div></div>'
                         for k, e in groups[gname].items())
-        secs += f'<section class="res-group"><h2>{gname}</h2><p>{desc[gname]} · {len(groups[gname])} 条</p>{items}</section>'
-    body = f'''<main class="page"><div class="page-head"><span class="eyebrow">RESOURCES</span><h1>参考资源</h1>
-<p>从已发布知识页的"参考依据"自动汇总，按证据类型分组。每条都能回到引用它的知识页。</p></div>{secs}</main>'''
-    (OUT / 'resources.html').write_text(page('参考资源 · Unscrew UX', body, '', '资源', data, backdrop='resources'), encoding='utf-8', newline='\n')
+        secs += f'<section class="res-group" id="{anchors[gname]}"><h2>{gname}</h2><p>{desc[gname]} · {len(groups[gname])} 条</p>{items}</section>'
+        chips.append(f'<a class="jump-chip" href="#{anchors[gname]}">{gname}<b>{len(groups[gname])}</b></a>')
+    jump = f'<div class="jump-row"><span>跳到：</span>{"".join(chips)}</div>' if len(chips) > 1 else ''
+    body = f'''<main class="page"><div class="kn-above">{tabs('resources')}</div><div class="page-head"><span class="eyebrow">RESOURCES</span><h1>参考资料</h1>
+<p>每篇记下依据，汇总到这里。</p>{jump}</div>{secs}</main>'''
+    (OUT / 'resources.html').write_text(page('参考资料 · Unscrew UX', body, '', '知识库', {**data, **guide('resources')}, backdrop='resources'), encoding='utf-8', newline='\n')
 
     # 首页与 Lab：读取设计稿源文件，改写链接并内联
     def adapt(src, base_links):
@@ -960,9 +981,12 @@ def main():
         backdrop = '<script src="backdrop-home.js"></script>'
         tail = '<script>' + ASSET['backdrop-home.js'] + '</script>' if backdrop in s else ''
         s = s.replace(backdrop + '\n', '')
+        if '<script src="unscrew.js"></script>' in s:
+            tail += '<script>' + ASSET['unscrew.js'] + '</script>'
+            s = s.replace('<script src="unscrew.js"></script>\n', '')
         s = s.replace('</head>', STATS + '<script>' + ASSET['journey.js'] + '</script></head>')
         s = re.sub(r'<footer class="footer">.*?</footer>', lambda _: FOOTER, s, count=1, flags=re.S)
-        s = re.sub(r'<header class="topnav".*?</header>', nav('', 'Lab' if src == 'lab.html' else '' ).replace('<header class="topnav">', '<header class="topnav" id="topnav">'), s, count=1, flags=re.S)
+        s = re.sub(r'<header class="topnav".*?</header>', nav('', '动手试' if src == 'lab.html' else '首页').replace('<header class="topnav">', '<header class="topnav" id="topnav">'), s, count=1, flags=re.S)
         for a, b in base_links:
             s = s.replace(a, b)
         if src != 'home.html' and 'data-demo=' in s:
@@ -982,21 +1006,10 @@ def main():
         ('<a class="tile" href="#"><i>图</i>', '<a class="tile" href="atlas.html"><i>图</i>'),
         ('<a class="tile" href="#"><i>&lt;/&gt;</i>开源', '<a class="tile" href="resources.html"><i>&lt;/&gt;</i>资源'),
         ('<a class="sticker" href="article.html">从 01-01 视觉层级开始', '<a class="sticker" href="path.html">开始七天入门路径'),
-        ('<a class="demo-card alt2" href="#">', '<a class="demo-card alt2" href="area-01.html#p-01-06">'),
         ('<a class="cap-link" id="capLink" href="article.html">', '<a class="cap-link" id="capLink" href="library/01-01.html">'),
         ('href="article.html"', 'href="library/01-01.html"'),
     ])
     home = re.sub(r'<li><a href="[^"]*"><span class="num">(\d\d)', r'<li><a href="area-\1.html"><span class="num">\1', home)
-    mini_cards = []
-    for pid, kind, extra, label, low, high, initial in [
-        ('01-01', 'hierarchy', '', '标题字号', 16, 32, 24),
-        ('02-01', 'fitts', 'alt', '目标宽度', 20, 100, 40),
-        ('01-06', 'groups', 'alt2', '信息组间距', 4, 28, 16)]:
-        href = f'library/{pid}.html#demo' if topics[pid]['status'] == 'pub' else f'area-{pid[:2]}.html#p-{pid}'
-        preview = '<span class="mini-title">设计入门分享会</span>' if kind == 'hierarchy' else '<i class="mini-target"></i>' if kind == 'fitts' else '<span class="mini-group"><i></i><i></i><i></i></span><span class="mini-group"><i></i><i></i><i></i></span>'
-        title = topics[pid]['title']
-        mini_cards.append(f'''<div class="demo-card mini-demo {extra}" data-mini-demo="{kind}"><a class="mini-open" id="mini-open-{pid}" href="{href}"><span class="n">{pid}</span><b data-article-title="{pid}">{title}</b><p>{topics[pid]["q"]}</p></a><div class="mini-preview" data-mini-preview aria-hidden="true">{preview}</div><div class="mini-controls"><div class="control-field"><span class="control-label" id="mini-label-{pid}">{label}</span><div class="control-value"><div class="knob" data-knob data-min="{low}" data-max="{high}" data-value="{initial}" data-unit="px" aria-labelledby="mini-label-{pid}"></div><output data-knob-out></output></div></div><small class="control-help">上下拖动、滚轮或方向键；点击旋钮{ "打开演示" if topics[pid]['status']=='pub' else "查看编写进度" }</small></div></div>''')
-    home = re.sub(r'<div class="demos">.*?</div>', '<div class="demos">'+''.join(mini_cards)+'</div>', home, count=1, flags=re.S)
     wall = []
     for code, (name, desc) in AREAS.items():
         items = [t for t in topics.values() if t['area'] == code]
@@ -1005,10 +1018,8 @@ def main():
         for t in preview_items:
             pub = t['status'] == 'pub'
             href = f'library/{t["id"]}.html' + ('#demo' if t['id'] == '01-06' else '') if pub else f'area-{code}.html#p-{t["id"]}'
-            state = '已发布' if pub else '编写中'
-            preview.append(f'<li><a id="preview-{t["id"]}" href="{href}"><span class="preview-id">{t["id"]}</span><span class="preview-title" data-article-title="{t["id"]}" title="{html.escape(t["title"], quote=True)}">{html.escape(t["title"])}</span><span class="wall-status" aria-label="{state}" title="{state}">{"●" if pub else "○"}</span></a></li>')
-        published = sum(t['status'] == 'pub' for t in items)
-        wall.append(f'''<li class="wall-card" data-wall-card><i class="journey-pin" data-area-pin="{code}" aria-hidden="true"><span class="pin-head"></span></i><div class="wall-assembly"><div class="wall-turn"><button type="button" class="wall-face journey-card" id="area-card-{code}" data-area-card="{code}" data-wall-front aria-expanded="false" aria-controls="wall-back-{code}" aria-label="翻看{name}知识预览"><span class="num"><span data-area-number="{code}">{code}</span><span>{published} / {len(items)} 已发布</span></span><span class="name" data-area-title="{code}">{name}</span><span class="desc">{desc}</span><span class="wall-turn-hint">转过来看</span></button><div class="wall-back" id="wall-back-{code}" data-wall-back inert><span class="wall-watermark" data-area-number="{code}" aria-hidden="true">{code}</span><div class="wall-back-heading"><b data-area-title="{code}">{name}</b><button type="button" class="wall-close" aria-label="收起{name}">↶</button></div><ol aria-label="{name}知识预览">{"".join(preview)}</ol><div class="wall-back-footer"><small>● 已发布 ○ 编写中</small><a id="enter-area-{code}" href="area-{code}.html">进入领域 →</a></div></div></div></div></li>''')
+            preview.append(f'<li><a id="preview-{t["id"]}" href="{href}"><span class="preview-id">{t["id"]}</span><span class="preview-title" data-article-title="{t["id"]}" title="{html.escape(t["title"], quote=True)}">{html.escape(t["title"])}</span></a></li>')
+        wall.append(f'''<li class="wall-card" data-wall-card><i class="journey-pin" data-area-pin="{code}" aria-hidden="true"><span class="pin-head"></span></i><div class="wall-assembly"><div class="wall-turn"><button type="button" class="wall-face journey-card" id="area-card-{code}" data-area-card="{code}" data-wall-front aria-expanded="false" aria-controls="wall-back-{code}" aria-label="翻看{name}知识预览"><span class="num"><span data-area-number="{code}">{code}</span></span><span class="name" data-area-title="{code}">{name}</span><span class="desc">{desc}</span><span class="wall-turn-hint">转过来看</span></button><div class="wall-back" id="wall-back-{code}" data-wall-back inert><span class="wall-watermark" data-area-number="{code}" aria-hidden="true">{code}</span><div class="wall-back-heading"><b data-area-title="{code}">{name}</b><button type="button" class="wall-close" aria-label="收起{name}">↶</button></div><ol aria-label="{name}知识预览">{"".join(preview)}</ol><div class="wall-back-footer"><a id="enter-area-{code}" href="area-{code}.html">进入领域 →</a></div></div></div></div></li>''')
     home = re.sub(r'<ul class="keys">.*?</ul>', '<ul class="keys wall">'+''.join(wall)+'</ul>', home, count=1, flags=re.S)
     (OUT / 'index.html').write_text(home, encoding='utf-8', newline='\n')
     lab = adapt('lab.html', nav_fix + [
@@ -1017,9 +1028,8 @@ def main():
     ])
     (OUT / 'fitts.html').write_text(lab, encoding='utf-8', newline='\n')
 
-    demo_cards = ''.join(f'<a class="demo-card {"alt" if pid == "02-01" else ""}" href="library/{pid}.html#demo"><span class="n">{pid}</span><b>{topics[pid]["title"]}</b><p>{topics[pid]["q"]}</p></a>' for pid in ['01-01', '02-01'])
-    body = f'''<main class="page"><div class="page-head"><span class="eyebrow">LAB</span><h1>原理演示合集</h1><p>先读学习问题，再动手改变变量。演示入口统一回到对应知识页的演示区。</p></div><div class="demos">{demo_cards}</div><p><a class="journey-back" href="fitts.html">打开完整 Fitts 指向演示 →</a></p></main>'''
-    (OUT / 'lab.html').write_text(page('Lab 演示合集 · Unscrew UX', body, '', 'Lab', data, backdrop='lab'), encoding='utf-8', newline='\n')
+    body = '<style>' + ASSET['fx.css'] + '</style>\n<main class="page fx-page">' + ASSET['fx.html'] + '</main><script type="application/json" id="fx-copy">' + json.dumps(ASSET['fx-copy.html'], ensure_ascii=False).replace('</', '<\\/') + '</script>'
+    (OUT / 'lab.html').write_text(page('动手试 · Unscrew UX', body, '', '动手试', data, extra_js=['fx.js']), encoding='utf-8', newline='\n')
 
     leftovers = []
     for f in OUT.rglob('*.html'):

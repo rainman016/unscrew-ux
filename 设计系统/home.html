@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unscrew UX · 可以拆开看的设计原理</title>
+<title>Unscrew UX · 界面设计知识库</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
@@ -77,14 +77,14 @@
 </header>
 
 <main>
-  <nav class="home-progress" data-progress-nav aria-label="首页进度"><i class="ruler-track" aria-hidden="true"><i class="ruler-diamond"></i></i><a href="#hero"><span><b>01</b> 开场</span></a><a href="#areas"><span><b>02</b> 八个领域</span></a><a href="#try"><span><b>03</b> 动手拧一拧</span></a><a href="#outro"><span><b>04</b> 开始学习</span></a></nav>
+  <nav class="home-progress" data-progress-nav aria-label="首页进度"><i class="ruler-track" aria-hidden="true"><i class="ruler-diamond"></i></i><a href="#hero"><span><b>01</b> 开场</span></a><a href="#areas"><span><b>02</b> 八个领域</span></a><a href="#try"><span><b>03</b> 进入知识库</span></a><a href="#outro"><span><b>04</b> 开始学习</span></a></nav>
   <section class="hero" id="hero" aria-label="开场演示：拆解、组装、透视">
     <div class="stage" id="stage" tabindex="0" role="button" aria-label="点击或按空格，让界面碎片按下一条设计原理重新组织">
       <div class="card-shadow" id="card"></div>
       <div class="grid-flash" id="grid"></div>
     </div>
     <div class="xr" id="xr" aria-hidden="true"></div>
-    <div class="hint" id="hint"><b>好设计，<em>拆开</em>看。</b><span>点一下，看设计原理怎样把碎片变成界面</span></div>
+    <div class="hint" id="hint"><b>界面设计<br class="g-m"><em>知识库</em></b><span>点一下，看设计原理怎样把碎片变成界面</span></div>
     <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="caption" aria-live="polite">
       <div class="step" id="step">0 / 5</div>
@@ -97,7 +97,7 @@
   <div class="wrap">
     <div id="ux44-paper" aria-hidden="true"><canvas></canvas><canvas class="ux44-paper-static" hidden></canvas><div class="ux44-shadows"></div></div>
     <section class="section" id="areas">
-      <div class="section-head"><h2>八个领域，<span class="keep">46 篇知识</span></h2><p>按编号顺序学，或者按 / 直接搜索。每篇都写明来源、证据类型和适用边界。</p></div>
+      <div class="section-head"><h2>八个领域</h2><p>按编号顺序学，或者按 / 直接搜索。每篇都写明来源、证据类型和适用边界。</p></div>
       <ul class="keys">
         <li><a href="#"><span class="num">00<span>3 篇</span></span><span class="name">知识地图</span><span class="desc">UI、UX 与交互设计的关系，从哪里开始学</span></a></li>
         <li><a id="area-card-01" class="journey-card" data-journey="area" data-area-card="01" href="area-01.html"><i class="journey-pin" data-area-pin="01" aria-hidden="true"></i><span class="num"><span data-area-number="01">01</span><span>6 篇</span></span><span class="name" data-area-title="01">视觉设计基础</span><span class="desc">层级、排版、色彩、网格、间距与 Gestalt</span></a></li>
@@ -106,26 +106,28 @@
         <li><a href="#"><span class="num">04<span>4 篇</span></span><span class="name">信息架构与流程</span><span class="desc">分类命名、导航、用户流程</span></a></li>
         <li><a href="#"><span class="num">05<span>7 篇</span></span><span class="name">设计模式与规范</span><span class="desc">设计系统、组件、表单、反馈模式</span></a></li>
         <li><a href="#"><span class="num">06<span>6 篇</span></span><span class="name">研究与验证</span><span class="desc">访谈、可用性测试、证据判断</span></a></li>
-        <li><a href="#"><span class="num">07<span>4 篇</span></span><span class="name">参考资源</span><span class="desc">规范、论文、书籍索引</span></a></li>
+        <li><a href="#"><span class="num">07<span>4 篇</span></span><span class="name">索引与书单</span><span class="desc">规范、论文、书籍索引</span></a></li>
       </ul>
     </section>
-
-    <section class="section" id="try">
-      <div class="section-head"><h2>动手拧一拧</h2><p>演示不是装饰：每个都对应一篇知识，并写明它没有证明什么。</p></div>
-      <div class="demos">
-        <a class="demo-card" href="article.html#s1"><span class="n">01-01</span><b>视觉层级</b><p>拧旋钮改变字号、字重和间距，看主次怎样变化，对比度实时判定。</p></a>
-        <a class="demo-card alt" href="library/02-01.html#demo"><span class="n">02-01</span><b>Fitts 定律</b><p>调目标的距离和宽度，亲手点一点，看难度指数怎样变化。</p></a>
-        <a class="demo-card alt2" href="#"><span class="soon">即将上线</span><span class="n">01-06</span><b>Gestalt 分组</b><p>改变间距、相似度和边框，看元素怎样被"看成一组"。</p></a>
-      </div>
-    </section>
-
   </div>
 
-  <section class="outro" id="outro" aria-labelledby="outro-title"><canvas id="door-art" aria-hidden="true"></canvas><div class="door-copy"><div class="door-lines"><span class="door-over">04 — 开始学习</span><h2 class="door-title" id="outro-title">从第一篇开始，<br>把好设计拆开看。</h2><p class="door-desc">七个阅读单元，每个单元两到四篇，按顺序读完就有一套入门框架。</p></div><a class="door-cta" href="path.html">开始七天入门路径
+  <section class="un-sec" id="try" data-flush aria-labelledby="un-title">
+    <div class="un-slot" id="un-slot"><div class="un-stage" id="un-stage">
+      <canvas id="un-gl" aria-hidden="true"></canvas><canvas id="un-flat" aria-hidden="true" hidden></canvas>
+      <div class="un-copy" id="un-copy"><div class="section-head"><h2 id="un-title">进入知识库</h2><p>按住中间的旋钮，<br>一层层拧开它。</p></div></div>
+      <div class="un-cap" id="un-cap" aria-hidden="true"><svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M 150 71 A 58 58 0 0 0 54 66"/><path d="M 52 50 L 53 67 L 70 68"/><path d="M 50 129 A 58 58 0 0 0 146 134"/><path d="M 148 150 L 147 133 L 130 132"/></svg><b>拧开</b></div>
+      <a class="un-knob" id="un-knob" href="atlas.html" role="button" draggable="false" aria-label="拧开，进入知识库星图。按住拧开，点一下自动拧开"></a>
+      <div class="un-hint" id="un-hint">按住拧开　·　点一下自动开</div>
+      <button class="un-skip" id="un-skip" type="button" hidden>跳过动画 →</button>
+      <p class="sr-only" id="un-live" aria-live="polite"></p>
+    </div></div>
+  </section>
+
+  <section class="outro" id="outro" aria-labelledby="outro-title"><canvas id="door-art" aria-hidden="true"></canvas><div class="door-copy"><div class="door-lines"><span class="door-over">04 — 开始学习</span><h2 class="door-title" id="outro-title">从第一篇开始。</h2><p class="door-desc">照排好的顺序读，读完就有一套入门框架。</p></div><a class="door-cta" href="path.html">开始七天入门路径
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 14.5c1 1.4 2.4 2 4 2s3-.6 4-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="10" r="1.3" fill="currentColor"/><circle cx="15" cy="10" r="1.3" fill="currentColor"/></svg>
     </a></div></section>
 </main>
-<footer class="footer"><span>Unscrew UX · 开源 UI/UX 知识库 · 代码 MIT · 内容 CC BY 4.0</span><span>预览版 · <a href="https://github.com/rainman016/unscrew-ux#隐私说明" target="_blank" rel="noopener">统计说明</a></span><span class="footer-privacy">本站用 Umami 匿名统计访问和点击，不使用 Cookie，不记录姓名、账号等身份信息。</span></footer>
+<footer class="footer"><span>Unscrew UX · 开源界面设计知识库 · 代码 MIT · 内容 CC BY 4.0</span><span>预览版 · <a href="https://github.com/rainman016/unscrew-ux#隐私说明" target="_blank" rel="noopener">统计说明</a></span><span class="footer-privacy">本站用 Umami 匿名统计访问和点击，不使用 Cookie，不记录姓名、账号等身份信息。</span></footer>
 
 <div class="cross h" id="crossH" aria-hidden="true"></div>
 <div class="cross v" id="crossV" aria-hidden="true"></div>
@@ -179,7 +181,10 @@
     const cx = (W - cw) / 2, cy = Math.max(metric('--hero-top-clearance'), Math.min((H - ch) / 2 - metric('--space-topnav-padding'), H - metric('--space-dots-bottom-2') - ch));
     const pos = {};
     if (s === 0) {
-      const inCenter = (x, y, p) => x + p.w > W * .2 && x < W * .8 && y + p.h > H * .3 && y < H * .64;
+      const range = document.createRange(); range.selectNodeContents(document.querySelector('#hint b'));
+      const text = range.getBoundingClientRect(), area = hero.getBoundingClientRect(), gap = metric('--s-5');
+      const left = Math.min(W * .2, text.left - area.left - gap), right = Math.max(W * .8, text.right - area.left + gap);
+      const inCenter = (x, y, p) => x + p.w > left && x < right && y + p.h > H * .3 && y < H * .64;
       els.forEach(p => {
         let x, y, n = 0;
         do { x = rand(metric('--space-topnav-padding'), W - p.w - metric('--space-topnav-padding')); y = rand(metric('--hero-scatter-top'), H - p.h - metric('--knob-drag-distance')); n++; } while (inCenter(x, y, p) && n < 50);
@@ -324,5 +329,6 @@
 })();
 </script>
 <script src="backdrop-home.js"></script>
+<script src="unscrew.js"></script>
 </body>
 </html>

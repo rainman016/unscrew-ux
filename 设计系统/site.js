@@ -173,7 +173,7 @@
     const cont = document.querySelector('[data-continue]');
     if (cont) {
       if (next) { cont.href = next.querySelector('a').href; cont.textContent = (done ? '继续学习：' : '从第一篇开始：') + next.querySelector('a').textContent + ' →'; }
-      else { cont.textContent = '已发布的都读完了，去 Lab 玩玩 →'; cont.href = BASE + 'lab.html'; }
+      else { cont.textContent = '都读完了，去动手试试 →'; cont.href = BASE + 'lab.html'; }
     }
     const reset = document.querySelector('[data-reset-progress]');
     if (reset) reset.addEventListener('click', () => { store.set('rux-visited', []); location.reload(); });

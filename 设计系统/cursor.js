@@ -9,7 +9,7 @@
     const crossH=document.getElementById('crossH'),crossV=document.getElementById('crossV');
     const theme=getComputedStyle(document.documentElement),token=k=>parseFloat(theme.getPropertyValue(k));
     const reduce=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover: hover) and (pointer: fine)');
-    const zones='#hero,#areas,#try,#outro,[data-demo]:not([data-cursor-scope="children"]),[data-cursor-demo]';
+    const zones='#hero,#areas,#outro,[data-demo]:not([data-cursor-scope="children"]),[data-cursor-demo]';
     let x=0,y=0,shown=false,dragging=null,knob=null,activeZone=null,step=+(stage?.dataset.step||0);
     const enabled=()=>fine.matches&&!reduce.matches&&!document.hidden;
     const hide=()=>{activeZone?.classList.remove('cursor-zone');activeZone=null;body.classList.remove('cursor-in','cursor-text','cursor-grip','cursor-dragging');body.dataset.cursorMode='';crossH?.classList.remove('on');crossV?.classList.remove('on');};

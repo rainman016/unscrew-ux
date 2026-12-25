@@ -96,6 +96,7 @@
   --dur-1: 120ms;  /* 按压、悬停反馈 */
   --dur-2: 240ms;  /* 状态切换 */
   --dur-3: 480ms;  /* 布局移动 */
+  --tip-delay: 600ms;  /* 一次性提示出现前的等待 */
   --ease-out: cubic-bezier(.2, .7, .2, 1);
   --ease-spring: cubic-bezier(.34, 1.56, .64, 1); /* 只用于小物件的回弹 */
 
@@ -280,11 +281,6 @@
   --knob-sweep: 270deg;
   --knob-drag-distance: 160px;
   --knob-click-slop: 5px;
-  --mini-preview-height: 112px;
-  --mini-title-size: 28px;
-  --mini-target-size: 40px;
-  --mini-group-gap: 16px;
-  --mini-dot-size: 12px;
   --inline-fitts-height: 280px;
   --caption-duration: var(--dur-2);
   --caption-line-stagger: 40ms;
@@ -388,9 +384,7 @@
   --fs-section-head-h2-font-size: 36px;
   --size-keys-a-min-height: 168px;
   --fs-keys-name-font-size: 20px;
-  --size-demo-card-min-height: 220px;
   --fs-demo-card-b-font-size: 24px;
-  --demo-card-soon-background-tone: rgba(255,255,255,.18);
   --fs-trust-h3-font-size: 19px;
   --space-toc-top: 88px;
   --shadow-paper: inset 0 1px 0 #fff, var(--shadow-1);
@@ -916,27 +910,7 @@
   --ux44-rail-line: color-mix(in srgb, var(--klein) 18%, transparent);
   --ux44-rail-width: 1px;
   /* Lab 点阵：强度、间距与静止点 */
-  --ux44-field-power: 1.22;
-  --ux44-field-grid: 16px;
-  --ux44-field-dot-size: 2.8px;      /* 着色器点大小；发热再加 dot-grow */
-  --ux44-field-dot-grow: 6.5px;
-  --ux44-field-dot-alpha: .26;
-  --ux44-field-still-radius: 1.1px;  /* 普通画布静帧的点半径 */
   /* Lab 按压坑、悬停与冲击波 */
-  --ux44-field-pit: 112px;
-  --ux44-field-pit-push: 105px;
-  --ux44-field-hover: 66px;
-  --ux44-field-hover-core: 4px;
-  --ux44-field-hover-push: 11px;
-  --ux44-field-hover-heat: .1;
-  --ux44-field-spring-speed: 18;
-  --ux44-field-spring-damping: .52;
-  --ux44-field-band: 29px;
-  --ux44-field-wave-time: 950ms;
-  --ux44-field-wave-decay: .45;
-  --ux44-field-wave-max: 10;
-  --ux44-field-wave-push: 16px;
-  --ux44-field-wave-heat: .82;
   /* 资源页阅读尺：页边分档、水银与高光 */
   --ux44-drop-power: .75;
   --ux44-drop-margin: 28px;          /* 页边不小于它用宽轨 */
@@ -966,4 +940,16 @@
   --ux44-gloss-y: .38;
   --ux44-gloss-width: .26;
   --ux44-gloss-height: .21;
+}
+
+/* 动手试·原则动效库（只这一页用） */
+:root {
+  --fx-page-width: 1152px; --fx-card-radius: 24px; --fx-well-radius: 16px; --fx-tilt-max: 5.5deg;
+  --fx-well-top: #D8E3FA; --fx-well-bottom: #E1E9FB; --fx-base: #C4D3F4;
+  --fx-edge-1: #E3EAF9; --fx-edge-2: #B4C4E9; --fx-edge-3: #BCCBEC;
+  --fx-paper-low: #F5F8FF; --fx-paper-page: #F8FAFF;
+  --fx-key-top: #22305A; --fx-key-bottom: #0F1A3A; --fx-key-depth: #050A1C;
+  --fx-track: #A9BFF0; --fx-screen: #8FA8E6; --fx-scrim: #5E7BD0;
+  --fx-sky-dusk: #3E58B2; --fx-sky-day: #ABC1F2; --fx-mark: #5572D4;
+  --fx-shade: #1E3CA0; --fx-shade-night: #09103C;       /* 纸件与按键的投影色 */
 }

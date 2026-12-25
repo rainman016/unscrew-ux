@@ -105,6 +105,7 @@
   --dur-1: 120ms;  /* 按压、悬停反馈 */
   --dur-2: 240ms;  /* 状态切换 */
   --dur-3: 480ms;  /* 布局移动 */
+  --tip-delay: 600ms;  /* 一次性提示出现前的等待 */
   --ease-out: cubic-bezier(.2, .7, .2, 1);
   --ease-spring: cubic-bezier(.34, 1.56, .64, 1); /* 只用于小物件的回弹 */
 
@@ -289,11 +290,6 @@
   --knob-sweep: 270deg;
   --knob-drag-distance: 160px;
   --knob-click-slop: 5px;
-  --mini-preview-height: 112px;
-  --mini-title-size: 28px;
-  --mini-target-size: 40px;
-  --mini-group-gap: 16px;
-  --mini-dot-size: 12px;
   --inline-fitts-height: 280px;
   --caption-duration: var(--dur-2);
   --caption-line-stagger: 40ms;
@@ -397,9 +393,7 @@
   --fs-section-head-h2-font-size: 36px;
   --size-keys-a-min-height: 168px;
   --fs-keys-name-font-size: 20px;
-  --size-demo-card-min-height: 220px;
   --fs-demo-card-b-font-size: 24px;
-  --demo-card-soon-background-tone: rgba(255,255,255,.18);
   --fs-trust-h3-font-size: 19px;
   --space-toc-top: 88px;
   --shadow-paper: inset 0 1px 0 #fff, var(--shadow-1);
@@ -925,27 +919,7 @@
   --ux44-rail-line: color-mix(in srgb, var(--klein) 18%, transparent);
   --ux44-rail-width: 1px;
   /* Lab 点阵：强度、间距与静止点 */
-  --ux44-field-power: 1.22;
-  --ux44-field-grid: 16px;
-  --ux44-field-dot-size: 2.8px;      /* 着色器点大小；发热再加 dot-grow */
-  --ux44-field-dot-grow: 6.5px;
-  --ux44-field-dot-alpha: .26;
-  --ux44-field-still-radius: 1.1px;  /* 普通画布静帧的点半径 */
   /* Lab 按压坑、悬停与冲击波 */
-  --ux44-field-pit: 112px;
-  --ux44-field-pit-push: 105px;
-  --ux44-field-hover: 66px;
-  --ux44-field-hover-core: 4px;
-  --ux44-field-hover-push: 11px;
-  --ux44-field-hover-heat: .1;
-  --ux44-field-spring-speed: 18;
-  --ux44-field-spring-damping: .52;
-  --ux44-field-band: 29px;
-  --ux44-field-wave-time: 950ms;
-  --ux44-field-wave-decay: .45;
-  --ux44-field-wave-max: 10;
-  --ux44-field-wave-push: 16px;
-  --ux44-field-wave-heat: .82;
   /* 资源页阅读尺：页边分档、水银与高光 */
   --ux44-drop-power: .75;
   --ux44-drop-margin: 28px;          /* 页边不小于它用宽轨 */
@@ -977,6 +951,18 @@
   --ux44-gloss-height: .21;
 }
 
+/* 动手试·原则动效库（只这一页用） */
+:root {
+  --fx-page-width: 1152px; --fx-card-radius: 24px; --fx-well-radius: 16px; --fx-tilt-max: 5.5deg;
+  --fx-well-top: #D8E3FA; --fx-well-bottom: #E1E9FB; --fx-base: #C4D3F4;
+  --fx-edge-1: #E3EAF9; --fx-edge-2: #B4C4E9; --fx-edge-3: #BCCBEC;
+  --fx-paper-low: #F5F8FF; --fx-paper-page: #F8FAFF;
+  --fx-key-top: #22305A; --fx-key-bottom: #0F1A3A; --fx-key-depth: #050A1C;
+  --fx-track: #A9BFF0; --fx-screen: #8FA8E6; --fx-scrim: #5E7BD0;
+  --fx-sky-dusk: #3E58B2; --fx-sky-day: #ABC1F2; --fx-mark: #5572D4;
+  --fx-shade: #1E3CA0; --fx-shade-night: #09103C;       /* 纸件与按键的投影色 */
+}
+
 /* RUX 组件样式 v0.2 · 只引用 tokens.css 里的变量，不写死颜色 */
 * { box-sizing: border-box; }
 html { background: var(--bg); color: var(--ink); }
@@ -993,10 +979,10 @@ body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-event
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 @keyframes drift { to { transform: translate3d(3%, -2%, 0) scale(1.06); } }
 /* 磨砂玻璃面板 */
-.glass, .pillnav, .search-key, .btn.secondary, .keys a, .caption, .toc-card, .panel, .device-screen, .demo-card.alt2 {
+.glass, .pillnav, .search-key, .btn.secondary, .keys a, .caption, .toc-card, .panel, .device-screen {
   background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--shadow-glass); border: 1px solid var(--glass-border-tone); }
 /* 标题字体可切换 */
-h1, h2, h3, .logo, .hint b, .keys .name, .demo-card b, .cap-text b, .outro h2, .panel .q { font-family: var(--font-display); }
+h1, h2, h3, .logo, .hint b, .keys .name, .cap-text b, .outro h2, .panel .q { font-family: var(--font-display); }
 a { color: inherit; }
 :focus-visible { outline: var(--table-focus-width) solid var(--klein); outline-offset: var(--table-focus-offset); border-radius: var(--wall-pin-compression); }
 .mono { font-family: var(--font-mono); }
@@ -1095,7 +1081,7 @@ a { color: inherit; }
 .cross.on { opacity: .75; }
 
 .hint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 15; pointer-events: none; text-align: center; transition: opacity var(--dur-hint); width: 90%; }
-.hint b { display: block; font-size: var(--fs-3xl); font-weight: var(--fw-strong); letter-spacing: .01em; line-height: 1; }
+.hint b { display: block; font-size: var(--fs-3xl); font-weight: var(--fw-strong); letter-spacing: .01em; line-height: 1; word-break: keep-all; /* UX57：窄屏只在标点后断行 */ }
 .hint b em { font-style: normal; color: var(--klein); }
 .hint span { display: inline-block; margin-top: var(--space-hint-span-margin-top); font-size: var(--fs-btn-font-size); color: var(--ink-2); background: var(--surface); padding: var(--s-2) var(--s-4); border-radius: var(--r-pill); box-shadow: var(--shadow-1); animation: pulse var(--dur-hint-span) ease-in-out infinite; }
 .hint span::before { content: "● "; color: var(--klein); }
@@ -1128,18 +1114,6 @@ a { color: inherit; }
 .keys .num span { color: var(--ink-3); }
 .keys .name { font-size: var(--fs-keys-name-font-size); font-weight: var(--fw-strong); letter-spacing: .01em; align-self: end; line-height: 1.3; }
 .keys .desc { font-size: var(--fs-step-font); color: var(--ink-2); line-height: 1.6; margin-top: var(--s-1); }
-.demos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-3); }
-.demo-card { display: block; background: var(--klein); color: var(--on-klein); border-radius: var(--r-lg); padding: var(--s-5); text-decoration: none; min-height: var(--size-demo-card-min-height); position: relative; overflow: hidden;
-  transition: transform var(--dur-2) var(--ease-spring); }
-.demo-card:hover { transform: translateY(var(--space-mv-before-left-offset)); }
-.demo-card .n { font: 500 var(--fs-xs) var(--font-mono); opacity: .85; }
-.demo-card b { display: block; font-size: var(--fs-demo-card-b-font-size); font-weight: var(--fw-strong); margin: var(--space-pillnav-a-padding) 0; letter-spacing: .01em; }
-.demo-card p { margin: 0; font-size: var(--fs-sm); line-height: 1.7; opacity: .92; max-width: 18em; }
-.demo-card .soon { position: absolute; right: var(--s-4); top: var(--s-4); font: 500 var(--fs-tag-font) var(--font-mono); background: var(--demo-card-soon-background-tone); padding: var(--space-pillnav-gap) var(--s-2); border-radius: var(--r-pill); }
-.demo-card.alt { background: var(--ink); }
-.demo-card.alt2 { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-1); }
-.demo-card.alt2 .n { color: var(--klein); opacity: 1; }
-.demo-card.alt2 .soon { background: var(--surface-2); color: var(--ink-2); }
 .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s-3); padding: var(--s-8) clamp(var(--s-4), 3vw, var(--space-topnav-padding)) var(--s-6); margin-top: var(--s-9); font-size: var(--fs-step-font); color: var(--ink-2); border-top: 1px solid var(--line); }
 
 /* ---------- 知识详情页（收敛版：纸面安静，演示保留手感） ---------- */
@@ -1277,7 +1251,7 @@ input[type="range"].tactile::-moz-range-thumb { width: var(--s-5); height: var(-
   .toc { position: static; padding-top: 0; }
 }
 @media (max-width: 860px) {
-  .device, .instrument .inner, .compare, .demos { grid-template-columns: 1fr; }
+  .device, .instrument .inner, .compare { grid-template-columns: 1fr; }
   .knobs { border-left: 0; border-top: 1px solid var(--line); }
   .keys { grid-template-columns: repeat(2, 1fr); }
   .section-head { flex-direction: column; align-items: start; }
@@ -1901,27 +1875,13 @@ html[data-journey-mode="peer"]::view-transition-new(rux-counter) { animation: co
 @media (max-width: 640px) { .wall { gap: var(--s-5) var(--s-3); } .wall .wall-face, .wall-back { padding-inline: var(--s-3); } .wall-back-footer { flex-wrap: wrap; } .wall-back ol a { gap: var(--s-1); } }
 @media (prefers-reduced-motion: reduce) { .wall-assembly { transform: none; } .wall-turn { transition: none; transform: none; filter: none !important; } .wall-card.is-flipped .wall-turn { transform: none; } .wall-back { transform: none; } .wall-face[inert], .wall-back[inert] { visibility: hidden; } }
 
-/* UX04：只动预览内容和旋钮，不移动卡片。 */
-.mini-demo:hover { transform: none; }
-.mini-open { color: inherit; text-decoration: none; display: block; }
-.mini-open:hover b { text-decoration: underline; }
-.mini-preview { height: var(--mini-preview-height); margin: var(--s-5) 0; padding: var(--s-3); border-radius: var(--r-md); background: var(--surface); color: var(--ink); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.mini-title { font: var(--fw-strong) var(--mini-title-size)/var(--lh-tight) var(--font-display); }
-.mini-target { width: var(--mini-target-size); height: var(--s-8); background: var(--ink); border-radius: var(--r-sm); }
-.mini-demo[data-mini-demo="groups"] .mini-preview { gap: var(--mini-group-gap); }
-.mini-group { display: flex; gap: var(--s-1); }
-.mini-group i { width: var(--mini-dot-size); height: var(--mini-dot-size); background: var(--klein); border-radius: 50%; }
-.mini-controls { display: flex; align-items: center; gap: var(--s-4); font-size: var(--fs-sm); }
-.mini-controls small { display: block; font-size: var(--fs-xs); line-height: var(--lh-body); }
-.mini-controls .knob-cell { color: var(--ink); background: var(--surface); padding: var(--s-2); border-radius: var(--r-md); flex: none; }
-.mini-controls .knob { touch-action: none; }
 .inline-fitts { margin-block: var(--s-6); scroll-margin-top: var(--journey-nav-offset); }
 .inline-fitts .f-stage { height: var(--inline-fitts-height); min-height: var(--inline-fitts-height); }
 .inline-fitts .readouts { margin-top: var(--s-3); }
 .inline-fitts .readouts span { font-size: var(--fs-lg); }
 .inline-fitts-controls { display: flex; flex-wrap: wrap; gap: var(--s-5); align-items: center; margin-block: var(--s-5); }
 .inline-fitts-controls > label { flex: 1; min-width: 0; }
-@media (max-width: 640px) { .inline-fitts .readouts { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .readouts { grid-template-columns: 1fr; } } /* UX58：Fitts 独立页与内嵌演示同一手机版式 */
 
 /* UX02：只替换说明卡内部，保持上方碎片逻辑。 */
 .caption { overflow: hidden; }
@@ -1981,9 +1941,6 @@ html:has(.home-page) { overflow-x: clip; }
 .control-value output { flex: none; min-width: var(--control-readout-width); padding: var(--s-1); border-radius: var(--r-sm); background: var(--surface-2); color: var(--ink); text-align: center; font: var(--fs-xs)/var(--lh-tight) var(--font-mono); }
 .inline-fitts-controls.control-fields { display: grid; align-items: start; }
 .inline-fitts-controls > button { justify-self: start; }
-.mini-controls { display: block; }
-.mini-controls .control-field { padding: var(--s-3); border-radius: var(--r-md); background: var(--surface); }
-.mini-controls .control-help { margin-top: var(--s-2); }
 @media (max-width:640px) { .control-fields, .knobs.control-fields { grid-template-columns: 1fr; } }
 
 /* UX22：距离、颜色、形状与共同区域各自独立；静态图复用同一舞台。 */
@@ -2293,7 +2250,6 @@ body.is-library .dstage svg { position: absolute; inset: var(--ux29-cursor-card-
 body.is-library .dstage .dh { position: absolute; left: var(--s-5); top: var(--ux29-demo-caption-top); display: flex; gap: var(--s-3); align-items: baseline; }
 body.is-library .dstage .dh b { font: var(--ux29-weight-500) var(--fs-xs) var(--font-mono); color: var(--ink-3); }
 body.is-library .dstage .dh span { font: var(--fw-strong) var(--fs-md)/var(--ux29-lh-1-3) var(--font-display); }
-body.is-library .dstage .ph { position: absolute; left: var(--s-5); bottom: var(--s-4); margin: 0; font: var(--ux29-weight-500) var(--fs-xs)/var(--ux29-lh-1-5) var(--font-mono); color: var(--ink-3); }
 body.is-library .dstage .x { position: absolute; right: var(--s-4); top: var(--s-3); width: var(--nav-link-height); height: var(--nav-link-height); padding: 0; justify-content: center; font-size: var(--ux29-preview-pad); }
 body.is-library .dstage .dplay { position: absolute; right: var(--s-4); bottom: var(--s-3); }
 body.is-library .dstage .late { opacity: 0; transition: opacity var(--dur-2) var(--ease-out); }
@@ -2403,16 +2359,13 @@ body.is-library .panel h2, body.is-library .dside h2, body.is-library .ti { colo
 
 /* UX44 首页背景：蓝调纸雕与结尾“光的入口”。全部限定在首页，颜色与尺寸见 tokens.css 末节。 */
 .home-page main > .wrap:has(#ux44-paper) { position: relative; }
-.home-page :is(#areas, #try) { position: relative; z-index: 1; }
+.home-page #areas { position: relative; z-index: 1; padding-bottom: var(--s-9); }
 .home-page #ux44-paper { position: absolute; top: 0; left: 50%; transform: translateX(-50%); overflow: hidden; pointer-events: none; z-index: 0; }
 .home-page #ux44-paper canvas, .home-page .ux44-shadows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .home-page #ux44-paper [hidden] { display: none; }
 .home-page .ux44-shadows i { position: absolute; display: block; border-radius: var(--r-md); transform-origin: 50% var(--wall-pin-top); transition: opacity var(--dur-2); }
 @media (width > 860px) {
-  .home-page #try { padding-top: calc(var(--s-9) + var(--ux44-try-lead)); }
-  .home-page #try .section-head { margin-bottom: calc(var(--s-5) + var(--ux44-try-gap)); }
 }
-@media (860px < width < 960px) { .home-page #try .section-head { margin-bottom: calc(var(--s-5) + var(--ux44-try-gap-mid)); } }
 .home-page #outro { min-height: var(--ux44-outro-min-height); height: 100svh; margin-top: var(--s-6); padding: 0; text-align: left; color: var(--surface); position: relative; isolation: isolate; overflow: hidden; background: var(--ink); }
 .home-page #door-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .home-page .door-copy { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
@@ -2489,14 +2442,128 @@ body.is-library[data-background="library"]:has(.seg [data-mode="queue"][aria-pre
 body.is-library[data-background="library"]:has(.seg [data-mode="queue"][aria-pressed="true"]) #stage .card.a-06:not(.is-current):not(.is-lifted) .pv { background-color: var(--ux44-lib-tint-06); }
 body.is-library[data-background="library"]:has(.seg [data-mode="queue"][aria-pressed="true"]) #stage .card.a-07:not(.is-current):not(.is-lifted) .pv { background-color: var(--ux44-lib-tint-07); }
 }
-/* UX44 Lab 与资源页背景（backdrop-pages.js、backdrop-lab.js、backdrop-resources.js） */
-.ux44-field { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-.ux44-field[hidden], .ux44-res[hidden] { display: none; }
+/* UX44 Lab 与资源页背景（backdrop-pages.js、backdrop-resources.js） */
+.ux44-res[hidden] { display: none; }
 .ux44-res { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: clip; }
 .ux44-tint { position: absolute; left: 0; top: 0; background: var(--klein-soft); opacity: 0; transition: opacity var(--dur-1) var(--ease-out); }
 .ux44-clip { position: absolute; inset: 0; }
 .ux44-rail { position: absolute; width: var(--ux44-rail-width); background: var(--ux44-rail-line); }
 .ux44-drop { position: absolute; left: 0; top: 0; }
+
+/* ---------- 访客指引：顶栏三栏、“？”、知识库页签、常驻句、提示、跳转、动手试 ---------- */
+.topnav { display: grid; grid-template-columns: 1fr auto 1fr; column-gap: var(--s-3); align-items: center; }
+.topnav .logo { justify-self: start; }
+.topnav .pillnav { grid-column: 2; justify-self: center; }
+.topnav .pillnav a { min-width: calc(var(--s-9) - var(--s-4)); text-align: center; }
+.top-tools { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: var(--s-2); }
+.help-key { width: 36px; height: 36px; flex: none; border-radius: 50%; border: 1px solid var(--glass-border); background: var(--glass); box-shadow: var(--shadow-1); color: var(--ink-2); font: 600 var(--fs-md)/1 var(--font-sans); cursor: pointer; --ring: var(--klein); }
+.help-key:hover { color: var(--ink); background: var(--surface); }
+.help-key:focus-visible { outline: 2px solid var(--klein); outline-offset: 2px; }
+.help-key[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ring); }
+.help-key.is-flash, .guide-tip.is-flash { animation: guide-ring var(--dur-3) var(--ease-out); }
+@keyframes guide-ring { 0% { box-shadow: 0 0 0 2px var(--ring); } 60% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--ring) 35%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+body.is-space .help-key { background: var(--ux28-glass); color: var(--console-ink); border-color: var(--ux28-line); --ring: var(--console-ink); }
+body.is-space .help-key:focus-visible { outline-color: var(--console-ink); }
+
+.kn-tabs { position: relative; display: flex; gap: var(--s-5); }
+.kn-tabs a { display: flex; align-items: center; min-height: var(--nav-link-height); font-size: var(--fs-md); font-weight: 500; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+.kn-tabs a:hover { color: var(--ink); }
+.kn-tabs a[aria-current] { color: var(--ink); font-weight: 700; }
+.kn-tabs a:focus-visible { outline: 2px solid var(--klein); }
+.kn-mark { position: absolute; left: 0; bottom: 6px; width: 0; height: 2px; background: var(--klein); transition: transform var(--dur-2) var(--ease-out), width var(--dur-2) var(--ease-out); }
+.kn-above { margin-bottom: var(--s-5); }
+.kn-head { min-width: 0; }
+.kn-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
+.kn-first { white-space: nowrap; }
+body.is-library .kn-first[hidden] { display: none; }   /* 要压过 body.is-library .nav-link 的 display */
+.page-line { margin: var(--s-1) 0 0; font-size: var(--fs-sm); color: var(--ink-2); }
+.kn-tipslot { display: none; }
+body.is-space .kn-tabs a { color: var(--console-dim); }
+body.is-space .kn-tabs a:hover, body.is-space .kn-tabs a[aria-current] { color: var(--console-ink); }
+body.is-space .kn-tabs a:focus-visible { outline-color: var(--console-ink); }
+body.is-space .kn-mark { background: var(--console-ink); }
+body.is-space .page-line { color: var(--console-dim); }
+
+.page-head { position: relative; }
+.guide-tip { display: flex; align-items: center; gap: var(--s-2); width: max-content; max-width: calc(100vw - var(--s-6)); min-height: 40px; padding: var(--s-1) var(--s-2) var(--s-1) var(--s-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-pill); box-shadow: var(--shadow-1); font-size: var(--fs-sm); font-weight: 500; line-height: var(--lh-tight); color: var(--ink); opacity: 0; translate: 0 8px; transition: opacity var(--dur-2) var(--ease-out), translate var(--dur-2) var(--ease-out); --ring: var(--klein); }
+.page-head .guide-tip p, .guide-tip span { margin: 0; }
+.guide-tip i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--klein); }
+.guide-tip button { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; color: var(--ink-3); font-size: var(--fs-md); cursor: pointer; }
+.guide-tip button:focus-visible { outline: 2px solid var(--klein); }
+.guide-tip.is-on { opacity: 1; translate: 0 0; }
+.guide-tip.is-off { opacity: 0; translate: 0 6px; pointer-events: none; }
+.guide-tip.in-head { position: absolute; left: 0; top: calc(100% + var(--s-1)); z-index: 5; }
+.guide-tip.at-bottom { position: fixed; left: 50%; bottom: calc(var(--s-8) + var(--s-7)); transform: translateX(-50%); z-index: 45; }
+body.is-space .guide-tip { background: color-mix(in srgb, var(--console) 72%, transparent); -webkit-backdrop-filter: blur(var(--s-3)); backdrop-filter: blur(var(--s-3)); border-color: var(--ux28-line); color: var(--console-ink); --ring: var(--console-ink); }
+body.is-space .guide-tip.at-bottom { bottom: 28px; }
+body.is-space .guide-tip i { background: var(--console-ink); }
+body.is-space .guide-tip button { color: var(--console-ink); }
+body.is-space .guide-tip button:focus-visible { outline-color: var(--console-ink); }
+body:has(.cmdk-backdrop.open) .guide-tip { visibility: hidden; }
+
+.jump-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-top: var(--s-4); font-size: var(--fs-sm); color: var(--ink-2); }
+.jump-chip { display: inline-flex; align-items: center; gap: var(--s-2); height: var(--nav-link-height); padding: 0 var(--s-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-pill); box-shadow: var(--shadow-1); font-weight: 500; color: var(--ink); text-decoration: none; transition: transform var(--dur-1), border-color var(--dur-1); }
+.jump-chip b { font: 500 var(--fs-xs) var(--font-mono); color: var(--ink-3); }
+.jump-chip:hover { transform: translateY(var(--nav-link-lift)); border-color: var(--klein); color: var(--ink); text-decoration: none; }
+.jump-chip:focus-visible { outline: 2px solid var(--klein); outline-offset: 2px; }
+.res-group { scroll-margin-top: calc(var(--ux28-topnav-height) + var(--s-4)); }
+.res-group h2 { position: relative; width: fit-content; }
+
+.day-after { margin-top: var(--s-3); }
+.day-after ol { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); margin-bottom: var(--s-4); }
+.day-after li a { font-weight: 400; }
+[data-reset-progress][hidden] { display: none; }
+[data-reset-progress] { animation: guide-fade var(--dur-2) var(--ease-out); }
+@keyframes guide-fade { from { opacity: 0; } }
+
+.wall-back-footer a { margin-left: auto; }
+br.g-m { display: none; }
+
+@media (max-width: 640px) {
+  .topnav { column-gap: var(--s-1); }
+  .topnav .logo-wordmark { display: none; }
+  .topnav .pillnav a { min-width: 0; padding-inline: var(--s-3); }
+  br.g-m { display: inline; }
+  .kn-tabs { gap: var(--s-4); }
+  .kn-first { width: 100%; justify-content: center; }
+  .kn-tipslot { display: block; height: 40px; margin-top: var(--s-2); }
+}
+
+/* ---------- 首页第三段：拧开 ---------- */
+.home-page .wrap:has(#ux44-paper) { margin-bottom: 0; }
+.un-sec { position: relative; }
+.un-slot { height: 100vh; min-height: 640px; position: relative; }
+.un-stage { position: absolute; inset: 0; overflow: hidden; }
+.un-stage.un-full { position: fixed; z-index: 60; }
+.un-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.un-stage canvas[hidden] { display: none; }
+.un-stage.un-fade::after { content: ''; position: absolute; inset: 0; z-index: 8; background: var(--space); animation: guide-fade .22s linear both; }
+.un-copy { position: absolute; left: clamp(var(--s-6), 8vw, 120px); top: 150px; pointer-events: none; z-index: 2; }
+.un-copy .section-head { display: block; margin: 0; }
+.un-copy .section-head h2 { margin: 0 0 var(--s-3); }
+.un-knob { position: absolute; z-index: 3; left: 58%; top: 54%; width: 272px; height: 272px; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle, var(--klein) 0 38%, var(--ux44-paper-3) 39% 59%, var(--ux44-paper-2) 60% 79%, var(--ux44-paper-1) 80% 100%); box-shadow: var(--shadow-1); cursor: pointer; }
+.un-stage.is-live .un-knob { left: 0; top: 0; translate: none; background: none; box-shadow: none; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.un-stage.is-live .un-knob:active { cursor: grabbing; }
+.un-stage.is-still .un-knob { cursor: pointer; touch-action: auto; }
+.un-knob:focus-visible { outline: 3px solid var(--klein); outline-offset: 8px; }
+.un-knob[hidden] { display: none; }
+.un-cap { position: absolute; z-index: 2; left: 0; top: 0; width: 200px; height: 200px; pointer-events: none; color: var(--surface); }
+.un-cap svg { position: absolute; inset: 0; }
+.un-cap b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 30px/1 var(--font-display); }
+.un-hint { position: absolute; z-index: 2; left: 0; top: 0; translate: -50% 0; white-space: nowrap; font-size: var(--fs-sm); font-weight: 500; padding: var(--s-2) var(--s-4); border-radius: var(--r-pill); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-1); pointer-events: none; transition: opacity var(--dur-2); }
+.un-stage:not(.is-live) :is(.un-cap, .un-hint) { display: none; }
+.un-skip { position: absolute; z-index: 9; right: 40px; bottom: var(--s-6); min-height: var(--nav-link-height); border: 1px solid color-mix(in srgb, var(--ux44-dust) 50%, transparent); background: color-mix(in srgb, var(--ink) 82%, transparent); color: var(--surface); font: 500 var(--fs-sm)/1 var(--font-sans); padding: var(--s-3) var(--s-4); border-radius: var(--r-pill); cursor: pointer; }
+.un-skip[hidden] { display: none; }
+.home-page .topnav { transition: opacity .35s, background var(--dur-2), box-shadow var(--dur-2); }
+.home-page .topnav.un-dim { opacity: 0; pointer-events: none; }
+html.un-arrive, html.un-arrive body { background: var(--space); }
+html.un-arrive body > :is(main, header, footer) { opacity: 0; transform: scale(1.15); transform-origin: 50% 40vh; }
+html.un-arrive.is-in body > :is(main, header, footer) { opacity: 1; transform: none; transition: opacity var(--dur-3) var(--ease-out), transform var(--dur-3) var(--ease-out); }
+@media (max-width: 860px) {
+  .un-slot { height: auto; min-height: 640px; }
+  .un-copy { top: calc(var(--ux28-topnav-height) + var(--s-4)); left: var(--s-5); }
+}
 </style>
 <script>/* UX01：已确认的 A/B/C/E 样板。作为 head 中的普通脚本注册 pagereveal，
    其余 DOM 初始化在 DOMContentLoaded；不拦截跨页导航，不依赖第三方库。 */
@@ -2577,15 +2644,15 @@ body.is-library[data-background="library"]:has(.seg [data-mode="queue"][aria-pre
   function route(url) {
     const u = new URL(url, location.href), file = u.pathname.split('/').pop();
     const area = /^area-(\d\d)\.html$/.exec(file), article = /^(\d\d-\d\d)\.html$/.exec(file);
-    if (area) return { kind: 'area', area: area[1], branch: 1, rank: +area[1], depth: 1 };
-    if (article) return { kind: 'article', id: article[1], area: article[1].slice(0,2), branch: 1, depth: 2 };
-    const branch = ['path.html', 'library.html', 'atlas.html', 'lab.html', 'resources.html'].indexOf(file);
-    return { kind: file === 'index.html' ? 'home' : file === 'fitts.html' ? 'demo' : 'root', branch: branch < 0 ? (file === 'fitts.html' ? 3 : 0) : branch, depth: file === 'fitts.html' ? 2 : 0 };
+    if (area) return { kind: 'area', area: area[1], branch: 0, rank: +area[1], depth: 1 };
+    if (article) return { kind: 'article', id: article[1], area: article[1].slice(0,2), branch: 0, depth: 2 };
+    // 顺序照眼前的顶栏与页签：首页｜总览 星图 学习路径 参考资料｜动手试；领域页、知识页算在总览名下
+    const order = ['library.html', 'atlas.html', 'path.html', 'resources.html', 'lab.html'], branch = order.indexOf(file);
+    return { kind: file === 'index.html' ? 'home' : file === 'fitts.html' ? 'demo' : 'root', branch: file === 'index.html' ? -1 : branch < 0 ? (file === 'fitts.html' ? order.indexOf('lab.html') : 0) : branch, depth: file === 'fitts.html' ? 2 : 0 };
   }
   function classify(to, link) {
     const from = location.href, a = route(from), b = route(to);
     const tx = { from, to, mode: 'drill', area: b.area || a.area, id: b.id || a.id, sourceScroll: scrollY };
-    if (link?.closest('[data-mini-demo]') && b.kind === 'article') return { ...tx, mode:'knob' };
     if (link?.id === 'capLink' && b.kind === 'article') return { ...tx, mode: 'hero' };
     if (link?.closest('.pillnav') || (a.kind === 'area' && b.kind === 'area')) return { ...tx, mode: 'peer', slide: Math.sign(a.kind === 'area' && b.kind === 'area' ? b.rank-a.rank : b.branch-a.branch) || 1 };
     if (b.kind === 'home' || b.depth < a.depth) return { ...tx, mode: 'back', back: true };
@@ -2633,10 +2700,6 @@ body.is-library[data-background="library"]:has(.seg [data-mode="queue"][aria-pre
       }
     } else if (tx.mode === 'article' || tx.mode === 'cross') {
       name(outgoing && document.querySelector('[data-journey-origin]') ? '[data-journey-origin]' : `[data-article-title="${tx.id}"]`, 'rux-article-title');
-    } else if (tx.mode === 'knob') {
-      const mini = document.querySelector(`[data-mini-demo] a[href*="${tx.id}"]`)?.closest('[data-mini-demo]');
-      assign(mini?.querySelector('[data-knob]') || document.querySelector('#demo [data-knob]'), 'rux-demo-knob');
-      name(`[data-article-title="${tx.id}"]`, 'rux-article-title');
     } else if (tx.mode === 'hero') {
       root.dataset.journeyFreeze = 'true';
       document.querySelectorAll('[data-fragment]').forEach(el => assign(el, 'rux-fragment-' + el.dataset.fragment));
@@ -2655,6 +2718,8 @@ body.is-library[data-background="library"]:has(.seg [data-mode="queue"][aria-pre
     }, () => { clear(); root.dataset.journeyPhase = 'skipped'; }).catch(() => {});
   }
   addEventListener('pageswap', e => {
+    // 首页“拧开”落星图：自己铺深色过渡，不做页间滑动
+    if (read('unscrew-dive')) { quiet(e.viewTransition)?.skipTransition(); write('rux:transition', null); return; }
     const to = e.activation?.entry?.url, tx = to ? infer(to, e.activation) : null;
     write('rux:transition', tx);
     if (tx && !tx.back) write('rux:arrival', tx);
@@ -2664,7 +2729,9 @@ body.is-library[data-background="library"]:has(.seg [data-mode="queue"][aria-pre
     const tx = read('rux:transition');
     if (!tx || !samePage(tx.to, location.href)) { quiet(e.viewTransition)?.skipTransition(); return; }
     mountFigure();
-    if (tx.back && Number.isFinite(tx.sourceScroll)) scrollTo({ top: tx.sourceScroll, behavior: 'instant' });
+    // 从首页盖子走的那一趟，回不回原位置由盖子脚本决定（点“首页”要落在页顶）
+    const byLid = tx.sourceFocus === 'un-knob' || window.ruxLidBack; window.ruxLidBack = false;
+    if (!byLid && tx.back && Number.isFinite(tx.sourceScroll)) scrollTo({ top: tx.sourceScroll, behavior: 'instant' });
     prepare(tx, e.viewTransition, false);
     write('rux:transition', null);
   });
@@ -2761,7 +2828,7 @@ body.is-library[data-background="library"]:has(.seg [data-mode="queue"][aria-pre
     };
     links.forEach((a,i) => a.addEventListener('click',e => {
       if(e.button!==0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
-      e.preventDefault(); const top=Math.max(0,Math.min(sections[i].getBoundingClientRect().top+scrollY-offset(),root.scrollHeight-innerHeight));
+      e.preventDefault(); const top=Math.max(0,Math.min(sections[i].getBoundingClientRect().top+scrollY-(sections[i].hasAttribute('data-flush')?0:offset()),root.scrollHeight-innerHeight));
       pending={top,section:sections[i]}; history.replaceState(history.state,'',a.hash); scrollTo({top,behavior:reduced()?'instant':'smooth'}); update();
     }));
     addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(update);},{passive:true});
@@ -2787,7 +2854,7 @@ body.is-library[data-background="library"]:has(.seg [data-mode="queue"][aria-pre
 </script>
 </head>
 <body>
-<header class="topnav"><a class="logo" href="../index.html" aria-label="Unscrew UX"><i aria-hidden="true"></i><span class="logo-wordmark">Unscrew UX</span></a><nav class="pillnav" aria-label="主导航"><a href="../path.html">学习路径</a><a href="../library.html" aria-current="page">知识库</a><a href="../atlas.html">星图</a><a href="../lab.html">Lab</a><a href="../resources.html">资源</a></nav><button class="search-key" type="button"><kbd>/</kbd>搜索知识</button></header>
+<header class="topnav"><a class="logo" href="../index.html" aria-label="Unscrew UX"><i aria-hidden="true"></i><span class="logo-wordmark">Unscrew UX</span></a><nav class="pillnav" aria-label="主导航"><a href="../index.html">首页</a><a href="../library.html" aria-current="page">知识库</a><a href="../lab.html">动手试</a></nav><div class="top-tools"><button class="search-key" type="button"><kbd>/</kbd>搜索知识</button></div></header>
 <div class="reader">
   <aside class="toc" data-toc aria-label="本页章节"><p>本页章节</p><ol><li><a href="#s1">定义与解决的问题</a></li><li><a href="#s2">作用机制</a></li><li><a href="#s3">设计启示</a><ol><li><a href="#s3-1" style="padding-left:var(--space-caption-bottom);font-size:var(--fs-cmdk-item-t-small-font-size)">1. 先写清用户要达成的结果</a></li><li><a href="#s3-2" style="padding-left:var(--space-caption-bottom);font-size:var(--fs-cmdk-item-t-small-font-size)">2. 同时看入口外观与操作过程</a></li><li><a href="#s3-3" style="padding-left:var(--space-caption-bottom);font-size:var(--fs-cmdk-item-t-small-font-size)">3. 沿任务检查必要的服务衔接</a></li><li><a href="#s3-4" style="padding-left:var(--space-caption-bottom);font-size:var(--fs-cmdk-item-t-small-font-size)">4. 用使用证据判断方案</a></li></ol></li><li><a href="#s4">适用条件与常见误用</a></li><li><a href="#s5">关联知识</a></li><li><a href="#s6">参考依据</a></li></ol></aside>
   <article class="paper">
@@ -2808,7 +2875,7 @@ body.is-library[data-background="library"]:has(.seg [data-mode="queue"][aria-pre
 <p>在投影仪例子中，可以观察用户能否完成预约，也要核对能否按约定领取。界面上的按钮文字、流程中的改期入口与现场规则之间存在关联，不能只按术语把问题分开处理。<button class="tag" type="button" data-cite="S1 S2 S3" aria-expanded="false" aria-controls="source-card" aria-haspopup="dialog">推断·S1、S2、S3</button></p>
 <h3 id="s2-3">3. 本站八个区域，是学习视角的分工</h3>
 <p><strong>八个区域从基础概念、界面与流程，一直覆盖到验证和来源查阅。</strong>下表依据本站任务书整理，用于选择阅读入口，不代表行业存在统一的八分法。</p>
-<div class="table-scroll" role="region" tabindex="0" aria-label="表格：区域"><table><thead><tr><th>区域</th><th>在学习中负责什么</th><th>阅读入口</th></tr></thead><tbody><tr><td>00 知识地图</td><td>理清概念关系，找到需要学习的部分</td><td><a href="../library/00-02.html">00-02 知识结构总览</a></td></tr><tr><td>01 视觉设计基础</td><td>组织界面中可见的信息与阅读重点</td><td><a href="../library/01-01.html">01-01 视觉层级</a></td></tr><tr><td>02 交互设计基础</td><td>理解操作、回应与状态变化</td><td><a href="../library/02-08.html">02-08 交互状态</a></td></tr><tr><td>03 UX 与可用性</td><td>明确体验目标与使用质量的判断依据</td><td><a href="../library/03-01.html">03-01 UX 与可用性的定义</a></td></tr><tr><td>04 信息架构与流程</td><td>组织内容，让任务中的步骤彼此衔接</td><td><a href="../library/04-03.html">04-03 用户流程与任务流程</a></td></tr><tr><td>05 设计模式与规范</td><td>将常见问题沉淀为可复用的设计做法</td><td><a href="../library/05-01.html">05-01 设计系统</a></td></tr><tr><td>06 研究与验证</td><td>了解用户，检查判断与方案是否成立</td><td><a href="../library/06-01.html">06-01 研究问题与方法选择</a></td></tr><tr><td>07 参考资源</td><td>查阅原始依据，辨别建议的来源与边界</td><td><a href="../library/07-01.html">07-01 官方规范索引</a></td></tr></tbody></table></div><h2 id="s3"><span class="sec">03</span>设计启示</h2><h3 id="s3-1">1. 先写清用户要达成的结果</h3>
+<div class="table-scroll" role="region" tabindex="0" aria-label="表格：区域"><table><thead><tr><th>区域</th><th>在学习中负责什么</th><th>阅读入口</th></tr></thead><tbody><tr><td>00 知识地图</td><td>理清概念关系，找到需要学习的部分</td><td><a href="../library/00-02.html">00-02 知识结构总览</a></td></tr><tr><td>01 视觉设计基础</td><td>组织界面中可见的信息与阅读重点</td><td><a href="../library/01-01.html">01-01 视觉层级</a></td></tr><tr><td>02 交互设计基础</td><td>理解操作、回应与状态变化</td><td><a href="../library/02-08.html">02-08 交互状态</a></td></tr><tr><td>03 UX 与可用性</td><td>明确体验目标与使用质量的判断依据</td><td><a href="../library/03-01.html">03-01 UX 与可用性的定义</a></td></tr><tr><td>04 信息架构与流程</td><td>组织内容，让任务中的步骤彼此衔接</td><td><a href="../library/04-03.html">04-03 用户流程与任务流程</a></td></tr><tr><td>05 设计模式与规范</td><td>将常见问题沉淀为可复用的设计做法</td><td><a href="../library/05-01.html">05-01 设计系统</a></td></tr><tr><td>06 研究与验证</td><td>了解用户，检查判断与方案是否成立</td><td><a href="../library/06-01.html">06-01 研究问题与方法选择</a></td></tr><tr><td>07 索引与书单</td><td>查阅原始依据，辨别建议的来源与边界</td><td><a href="../library/07-01.html">07-01 官方规范索引</a></td></tr></tbody></table></div><h2 id="s3"><span class="sec">03</span>设计启示</h2><h3 id="s3-1">1. 先写清用户要达成的结果</h3>
 <p><strong>从任务出发，再确定需要哪些界面和交互。</strong>与“做一个预约页”相比，“让用户借到合适设备并知道如何领取”更能帮助团队判断哪些内容不可缺少。<button class="tag" type="button" data-cite="S1 S3" aria-expanded="false" aria-controls="source-card" aria-haspopup="dialog">启发式·S1、S3</button></p>
 <h3 id="s3-2">2. 同时看入口外观与操作过程</h3>
 <p><strong>看清按钮之后，还要检查按下去会发生什么。</strong>从选择、提交到结果，逐步检查操作是否可理解、能否继续；反馈和错误处理细节分别见 <a href="../library/02-07.html">02-07 反馈</a>、<a href="../library/03-06.html">03-06 错误预防与恢复</a>。<button class="tag" type="button" data-cite="S3" aria-expanded="false" aria-controls="source-card" aria-haspopup="dialog">启发式·S3</button></p>
@@ -2817,7 +2884,7 @@ body.is-library[data-background="library"]:has(.seg [data-mode="queue"][aria-pre
 <h3 id="s3-4">4. 用使用证据判断方案</h3>
 <p><strong>让目标用户尝试有代表性的任务，观察哪里成功、哪里遇到困难。</strong>截图评价可以帮助讨论表达，实际操作才能进一步暴露流程和理解问题。研究问题与方法的选择见 <a href="../library/06-01.html">06-01 研究问题与方法选择</a>。<button class="tag" type="button" data-cite="S2 S3" aria-expanded="false" aria-controls="source-card" aria-haspopup="dialog">启发式·S2、S3</button></p><h2 id="s4"><span class="sec">04</span>适用条件与常见误用</h2><p><strong>这些概念不是互斥的职责格子。</strong>UI 设计与交互设计都涉及名称、信息与行为表达，也都影响 UX；实际团队如何分工，需要结合工作内容，不能由几个缩写直接推出。<button class="tag" type="button" data-cite="S3 S4" aria-expanded="false" aria-controls="source-card" aria-haspopup="dialog">启发式·S3、S4</button><button class="tag" type="button" data-cite="S1" aria-expanded="false" aria-controls="source-card" aria-haspopup="dialog">推断·S1</button></p>
 <p><strong>UX 不只指视觉感受，可用性也不排除感受。</strong>Nielsen 对可用性的说明包含使用满意程度，Norman 与 Nielsen 的 UX 定义则覆盖更广的需求与服务经历。因此，不宜把两者简单分成“主观感受”和“客观操作”。<button class="tag" type="button" data-cite="S1 S2" aria-expanded="false" aria-controls="source-card" aria-haspopup="dialog">启发式·S1、S2</button></p>
-<p><strong>本站以数字产品为主要语境，但界面不限于屏幕，交互也不限于点击。</strong>语音等界面同样需要清楚的信息与回应；不同感知和操作方式的要求见 <a href="../library/03-07.html">03-07 可访问性基础</a>。<button class="tag" type="button" data-cite="S3 S4" aria-expanded="false" aria-controls="source-card" aria-haspopup="dialog">启发式·S3、S4</button>本页不展开岗位比较，也不把学习分区当作固定的工作先后顺序。</p><h2 id="s5"><span class="sec">05</span>关联知识</h2><ul class="related"><li><a href="00-02.html"><b>00-02 知识结构总览</b><span>查看知识区域之间更完整的联系。</span></a></li><li><a href="01-01.html"><b>01-01 视觉层级</b><span>进入界面信息如何表达的学习。</span></a></li><li><a href="02-08.html"><b>02-08 交互状态</b><span>理解操作过程中系统处于什么情况。</span></a></li><li><a href="03-01.html"><b>03-01 UX 与可用性的定义</b><span>进一步区分体验与使用质量。</span></a></li><li><a href="04-03.html"><b>04-03 用户流程与任务流程</b><span>将目标拆成可衔接的任务过程。</span></a></li><li><a href="05-01.html"><b>05-01 设计系统</b><span>理解常见做法如何复用与维护。</span></a></li><li><a href="06-01.html"><b>06-01 研究问题与方法选择</b><span>为判断寻找合适的证据。</span></a></li><li><a href="07-01.html"><b>07-01 官方规范索引</b><span>回到权威材料查阅具体要求。</span></a></li></ul><h2 class="references-heading"><button id="s6" class="references-toggle" type="button" data-references-toggle aria-expanded="false" aria-controls="references-list">参考依据 · 4 条来源</button></h2><div class="references-list" id="references-list" hidden><ul class="sources-list"><li id="src-S1"><div class="source-entry"><div class="source-heading"><b class="source-id">S1</b><div class="source-bibliography">Don Norman, Jakob Nielsen. <strong>The Definition of User Experience (UX)</strong>. Nielsen Norman Group, 1998-08-08。官方原文</div></div><p class="source-type">证据类型：启发式</p><p class="source-check">已核验 · <time class="source-date" datetime="2026-11-01">2026-11-01</time></p><div class="source-links"><a href="https://www.nngroup.com/articles/definition-user-experience/" target="_blank" rel="noopener">打开原文 ↗</a><a href="../resources.html#r-nngroup-com-articles-definition-user-experience">在资源页查看</a></div></div></li><li id="src-S2"><div class="source-entry"><div class="source-heading"><b class="source-id">S2</b><div class="source-bibliography">Jakob Nielsen. <strong>Usability 101: Introduction to Usability</strong>. Nielsen Norman Group, 2012-01-03，最近复核 2026-07-15。官方原文</div></div><p class="source-type">证据类型：启发式</p><p class="source-check">已核验 · <time class="source-date" datetime="2026-11-01">2026-11-01</time></p><div class="source-links"><a href="https://www.nngroup.com/articles/usability-101-introduction-to-usability/" target="_blank" rel="noopener">打开原文 ↗</a><a href="../resources.html#r-nngroup-com-articles-usability-101-introduction-to-usability">在资源页查看</a></div></div></li><li id="src-S3"><div class="source-entry"><div class="source-heading"><b class="source-id">S3</b><div class="source-bibliography">Yu Siang Teo. <strong>What is Interaction Design?</strong>. Interaction Design Foundation, 无日期（访问 2026-11-01）。机构原文</div></div><p class="source-type">证据类型：启发式</p><p class="source-check">已核验 · <time class="source-date" datetime="2026-11-01">2026-11-01</time></p><div class="source-links"><a href="https://ixdf.org/literature/article/what-is-interaction-design" target="_blank" rel="noopener">打开原文 ↗</a><a href="../resources.html#r-ixdf-org-literature-article-what-is-interaction-design">在资源页查看</a></div></div></li><li id="src-S4"><div class="source-entry"><div class="source-heading"><b class="source-id">S4</b><div class="source-bibliography">Interaction Design Foundation. <strong>User Interface (UI) Design</strong>. Interaction Design Foundation, 无日期（访问 2026-11-01）。定义与主文</div></div><p class="source-type">证据类型：启发式</p><p class="source-check">已核验 · <time class="source-date" datetime="2026-11-01">2026-11-01</time></p><div class="source-links"><a href="https://ixdf.org/literature/topics/ui-design" target="_blank" rel="noopener">打开原文 ↗</a><a href="../resources.html#r-ixdf-org-literature-topics-ui-design">在资源页查看</a></div></div></li></ul></div><details><summary>待验证事项与更新记录</summary><ul><li>待验证：投影仪借用示例尚未经过零基础读者试读，需检查是否有助于分清概念。</li><li>待验证：八个区域的入口能否帮助读者按问题选页，需要结合后续内容与导航验证。</li><li>2026-11-01：完成 v1 初稿；保留概念关系与分区入口，不展开各领域操作细节。</li></ul></details>
+<p><strong>本站以数字产品为主要语境，但界面不限于屏幕，交互也不限于点击。</strong>语音等界面同样需要清楚的信息与回应；不同感知和操作方式的要求见 <a href="../library/03-07.html">03-07 可访问性基础</a>。<button class="tag" type="button" data-cite="S3 S4" aria-expanded="false" aria-controls="source-card" aria-haspopup="dialog">启发式·S3、S4</button>本页不展开岗位比较，也不把学习分区当作固定的工作先后顺序。</p><h2 id="s5"><span class="sec">05</span>关联知识</h2><ul class="related"><li><a href="00-02.html"><b>00-02 知识结构总览</b><span>查看知识区域之间更完整的联系。</span></a></li><li><a href="01-01.html"><b>01-01 视觉层级</b><span>进入界面信息如何表达的学习。</span></a></li><li><a href="02-08.html"><b>02-08 交互状态</b><span>理解操作过程中系统处于什么情况。</span></a></li><li><a href="03-01.html"><b>03-01 UX 与可用性的定义</b><span>进一步区分体验与使用质量。</span></a></li><li><a href="04-03.html"><b>04-03 用户流程与任务流程</b><span>将目标拆成可衔接的任务过程。</span></a></li><li><a href="05-01.html"><b>05-01 设计系统</b><span>理解常见做法如何复用与维护。</span></a></li><li><a href="06-01.html"><b>06-01 研究问题与方法选择</b><span>为判断寻找合适的证据。</span></a></li><li><a href="07-01.html"><b>07-01 官方规范索引</b><span>回到权威材料查阅具体要求。</span></a></li></ul><h2 class="references-heading"><button id="s6" class="references-toggle" type="button" data-references-toggle aria-expanded="false" aria-controls="references-list">参考依据 · 4 条来源</button></h2><div class="references-list" id="references-list" hidden><ul class="sources-list"><li id="src-S1"><div class="source-entry"><div class="source-heading"><b class="source-id">S1</b><div class="source-bibliography">Don Norman, Jakob Nielsen. <strong>The Definition of User Experience (UX)</strong>. Nielsen Norman Group, 1998-08-08。官方原文</div></div><p class="source-type">证据类型：启发式</p><p class="source-check">已核验 · <time class="source-date" datetime="2026-11-01">2026-11-01</time></p><div class="source-links"><a href="https://www.nngroup.com/articles/definition-user-experience/" target="_blank" rel="noopener">打开原文 ↗</a><a href="../resources.html#r-nngroup-com-articles-definition-user-experience">在参考资料页查看</a></div></div></li><li id="src-S2"><div class="source-entry"><div class="source-heading"><b class="source-id">S2</b><div class="source-bibliography">Jakob Nielsen. <strong>Usability 101: Introduction to Usability</strong>. Nielsen Norman Group, 2012-01-03，最近复核 2026-07-15。官方原文</div></div><p class="source-type">证据类型：启发式</p><p class="source-check">已核验 · <time class="source-date" datetime="2026-11-01">2026-11-01</time></p><div class="source-links"><a href="https://www.nngroup.com/articles/usability-101-introduction-to-usability/" target="_blank" rel="noopener">打开原文 ↗</a><a href="../resources.html#r-nngroup-com-articles-usability-101-introduction-to-usability">在参考资料页查看</a></div></div></li><li id="src-S3"><div class="source-entry"><div class="source-heading"><b class="source-id">S3</b><div class="source-bibliography">Yu Siang Teo. <strong>What is Interaction Design?</strong>. Interaction Design Foundation, 无日期（访问 2026-11-01）。机构原文</div></div><p class="source-type">证据类型：启发式</p><p class="source-check">已核验 · <time class="source-date" datetime="2026-11-01">2026-11-01</time></p><div class="source-links"><a href="https://ixdf.org/literature/article/what-is-interaction-design" target="_blank" rel="noopener">打开原文 ↗</a><a href="../resources.html#r-ixdf-org-literature-article-what-is-interaction-design">在参考资料页查看</a></div></div></li><li id="src-S4"><div class="source-entry"><div class="source-heading"><b class="source-id">S4</b><div class="source-bibliography">Interaction Design Foundation. <strong>User Interface (UI) Design</strong>. Interaction Design Foundation, 无日期（访问 2026-11-01）。定义与主文</div></div><p class="source-type">证据类型：启发式</p><p class="source-check">已核验 · <time class="source-date" datetime="2026-11-01">2026-11-01</time></p><div class="source-links"><a href="https://ixdf.org/literature/topics/ui-design" target="_blank" rel="noopener">打开原文 ↗</a><a href="../resources.html#r-ixdf-org-literature-topics-ui-design">在参考资料页查看</a></div></div></li></ul></div><details><summary>待验证事项与更新记录</summary><ul><li>待验证：投影仪借用示例尚未经过零基础读者试读，需检查是否有助于分清概念。</li><li>待验证：八个区域的入口能否帮助读者按问题选页，需要结合后续内容与导航验证。</li><li>2026-11-01：完成 v1 初稿；保留概念关系与分区入口，不展开各领域操作细节。</li></ul></details>
     <nav class="pager" aria-label="翻页"><a class="nav-link pager-back" href="../path.html"><span class="arrow back" aria-hidden="true">←</span><span class="label"><small>上一篇</small>学习路径</span></a><span class="pager-count">第 1 篇 · 共 46 篇</span><a class="nav-link pager-fwd" href="00-02.html"><span class="label"><small>下一篇</small>00-02 知识结构总览</span><span class="arrow fwd" aria-hidden="true">→</span></a></nav>
   </article>
 </div>
@@ -2825,8 +2892,8 @@ body.is-library[data-background="library"]:has(.seg [data-mode="queue"][aria-pre
   <div class="source-card-header"><strong data-source-label>来源</strong><button class="source-close" type="button" data-source-close aria-label="关闭来源卡">×</button></div>
   <div class="source-card-body" data-source-body></div>
 </section>
-<template id="source-template-S1"><div class="source-entry"><div class="source-heading"><b class="source-id">S1</b><div class="source-bibliography">Don Norman, Jakob Nielsen. <strong>The Definition of User Experience (UX)</strong>. Nielsen Norman Group, 1998-08-08。官方原文</div></div><p class="source-type">证据类型：启发式</p><p class="source-check">已核验 · <time class="source-date" datetime="2026-11-01">2026-11-01</time></p><div class="source-links"><a href="https://www.nngroup.com/articles/definition-user-experience/" target="_blank" rel="noopener">打开原文 ↗</a><a href="../resources.html#r-nngroup-com-articles-definition-user-experience">在资源页查看</a></div></div></template><template id="source-template-S2"><div class="source-entry"><div class="source-heading"><b class="source-id">S2</b><div class="source-bibliography">Jakob Nielsen. <strong>Usability 101: Introduction to Usability</strong>. Nielsen Norman Group, 2012-01-03，最近复核 2026-07-15。官方原文</div></div><p class="source-type">证据类型：启发式</p><p class="source-check">已核验 · <time class="source-date" datetime="2026-11-01">2026-11-01</time></p><div class="source-links"><a href="https://www.nngroup.com/articles/usability-101-introduction-to-usability/" target="_blank" rel="noopener">打开原文 ↗</a><a href="../resources.html#r-nngroup-com-articles-usability-101-introduction-to-usability">在资源页查看</a></div></div></template><template id="source-template-S3"><div class="source-entry"><div class="source-heading"><b class="source-id">S3</b><div class="source-bibliography">Yu Siang Teo. <strong>What is Interaction Design?</strong>. Interaction Design Foundation, 无日期（访问 2026-11-01）。机构原文</div></div><p class="source-type">证据类型：启发式</p><p class="source-check">已核验 · <time class="source-date" datetime="2026-11-01">2026-11-01</time></p><div class="source-links"><a href="https://ixdf.org/literature/article/what-is-interaction-design" target="_blank" rel="noopener">打开原文 ↗</a><a href="../resources.html#r-ixdf-org-literature-article-what-is-interaction-design">在资源页查看</a></div></div></template><template id="source-template-S4"><div class="source-entry"><div class="source-heading"><b class="source-id">S4</b><div class="source-bibliography">Interaction Design Foundation. <strong>User Interface (UI) Design</strong>. Interaction Design Foundation, 无日期（访问 2026-11-01）。定义与主文</div></div><p class="source-type">证据类型：启发式</p><p class="source-check">已核验 · <time class="source-date" datetime="2026-11-01">2026-11-01</time></p><div class="source-links"><a href="https://ixdf.org/literature/topics/ui-design" target="_blank" rel="noopener">打开原文 ↗</a><a href="../resources.html#r-ixdf-org-literature-topics-ui-design">在资源页查看</a></div></div></template>
-<footer class="footer"><span>Unscrew UX · 开源 UI/UX 知识库 · 代码 MIT · 内容 CC BY 4.0</span><span>预览版 · <a href="https://github.com/rainman016/unscrew-ux#隐私说明" target="_blank" rel="noopener">统计说明</a></span><span class="footer-privacy">本站用 Umami 匿名统计访问和点击，不使用 Cookie，不记录姓名、账号等身份信息。</span></footer>
+<template id="source-template-S1"><div class="source-entry"><div class="source-heading"><b class="source-id">S1</b><div class="source-bibliography">Don Norman, Jakob Nielsen. <strong>The Definition of User Experience (UX)</strong>. Nielsen Norman Group, 1998-08-08。官方原文</div></div><p class="source-type">证据类型：启发式</p><p class="source-check">已核验 · <time class="source-date" datetime="2026-11-01">2026-11-01</time></p><div class="source-links"><a href="https://www.nngroup.com/articles/definition-user-experience/" target="_blank" rel="noopener">打开原文 ↗</a><a href="../resources.html#r-nngroup-com-articles-definition-user-experience">在参考资料页查看</a></div></div></template><template id="source-template-S2"><div class="source-entry"><div class="source-heading"><b class="source-id">S2</b><div class="source-bibliography">Jakob Nielsen. <strong>Usability 101: Introduction to Usability</strong>. Nielsen Norman Group, 2012-01-03，最近复核 2026-07-15。官方原文</div></div><p class="source-type">证据类型：启发式</p><p class="source-check">已核验 · <time class="source-date" datetime="2026-11-01">2026-11-01</time></p><div class="source-links"><a href="https://www.nngroup.com/articles/usability-101-introduction-to-usability/" target="_blank" rel="noopener">打开原文 ↗</a><a href="../resources.html#r-nngroup-com-articles-usability-101-introduction-to-usability">在参考资料页查看</a></div></div></template><template id="source-template-S3"><div class="source-entry"><div class="source-heading"><b class="source-id">S3</b><div class="source-bibliography">Yu Siang Teo. <strong>What is Interaction Design?</strong>. Interaction Design Foundation, 无日期（访问 2026-11-01）。机构原文</div></div><p class="source-type">证据类型：启发式</p><p class="source-check">已核验 · <time class="source-date" datetime="2026-11-01">2026-11-01</time></p><div class="source-links"><a href="https://ixdf.org/literature/article/what-is-interaction-design" target="_blank" rel="noopener">打开原文 ↗</a><a href="../resources.html#r-ixdf-org-literature-article-what-is-interaction-design">在参考资料页查看</a></div></div></template><template id="source-template-S4"><div class="source-entry"><div class="source-heading"><b class="source-id">S4</b><div class="source-bibliography">Interaction Design Foundation. <strong>User Interface (UI) Design</strong>. Interaction Design Foundation, 无日期（访问 2026-11-01）。定义与主文</div></div><p class="source-type">证据类型：启发式</p><p class="source-check">已核验 · <time class="source-date" datetime="2026-11-01">2026-11-01</time></p><div class="source-links"><a href="https://ixdf.org/literature/topics/ui-design" target="_blank" rel="noopener">打开原文 ↗</a><a href="../resources.html#r-ixdf-org-literature-topics-ui-design">在参考资料页查看</a></div></div></template>
+<footer class="footer"><span>Unscrew UX · 开源界面设计知识库 · 代码 MIT · 内容 CC BY 4.0</span><span>预览版 · <a href="https://github.com/rainman016/unscrew-ux#隐私说明" target="_blank" rel="noopener">统计说明</a></span><span class="footer-privacy">本站用 Umami 匿名统计访问和点击，不使用 Cookie，不记录姓名、账号等身份信息。</span></footer>
 <script>window.RUX_BASE="../";window.RUX_PAGE={"id": "00-01"};</script>
 <script>/* RUX 视觉方向设计稿 · 共享演示逻辑（一次性设计稿，非网站代码） */
 (function () {
@@ -3478,7 +3545,7 @@ body.is-library[data-background="library"]:has(.seg [data-mode="queue"][aria-pre
     const cont = document.querySelector('[data-continue]');
     if (cont) {
       if (next) { cont.href = next.querySelector('a').href; cont.textContent = (done ? '继续学习：' : '从第一篇开始：') + next.querySelector('a').textContent + ' →'; }
-      else { cont.textContent = '已发布的都读完了，去 Lab 玩玩 →'; cont.href = BASE + 'lab.html'; }
+      else { cont.textContent = '都读完了，去动手试试 →'; cont.href = BASE + 'lab.html'; }
     }
     const reset = document.querySelector('[data-reset-progress]');
     if (reset) reset.addEventListener('click', () => { store.set('rux-visited', []); location.reload(); });
@@ -3534,8 +3601,8 @@ body.is-library[data-background="library"]:has(.seg [data-mode="queue"][aria-pre
 
     const click = event => {
       let el;
-      /* E1 首页入口（点小旋钮打开演示时走的是 .mini-open 的 click） */
-      for (const [selector, item] of [['.door-cta', 'start'], ['.scroll-cue', 'scroll-cue'], ['.mini-open', 'demo-card'], ['#capLink', 'cap-link']]) {
+      /* E1 首页入口 */
+      for (const [selector, item] of [['.door-cta', 'start'], ['.scroll-cue', 'scroll-cue'], ['#capLink', 'cap-link']]) {
         if (hit(event, selector)) send('e1-home-entry', { item });
       }
       /* E2 首页领域卡 */
@@ -3574,7 +3641,6 @@ body.is-library[data-background="library"]:has(.seg [data-mode="queue"][aria-pre
       if (hit(event, '#dplay')) demo('spin', 'spin');
       if (hit(event, '[data-continue]')) demo('continue', 'continue');
       if (hit(event, '[data-reset-progress]')) demo('reset', 'reset');
-      if (page === 'lab' && (el = hit(event, 'a.demo-card'))) demo(file(el.pathname), 'open');
     };
     on('click', click);
 
@@ -3601,7 +3667,7 @@ body.is-library[data-background="library"]:has(.seg [data-mode="queue"][aria-pre
     const adjust = event => {
       const el = hit(event, CONTROL);
       if (!el || !touched.has(el)) return;
-      const name = el.id || el.dataset.h || el.dataset.g || el.dataset.f || el.closest('[data-mini-demo]')?.dataset.miniDemo || 'control';
+      const name = el.id || el.dataset.h || el.dataset.g || el.dataset.f || 'control';
       if (counted.has(name)) return;
       counted.add(name);
       demo(name, 'adjust');
